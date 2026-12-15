@@ -147,9 +147,12 @@ create policy "owner reads" on public.tareas
 create policy "owner creates" on public.tareas
   for insert with check (auth.uid() = user_id);`}
 };
-/* Laboratorios locales y seguros: XML, .mjs, Git (simulador) y Brevo (sin enviar).
+/* Laboratorios locales y seguros: JSON, XML, .mjs, Git (simulador) y Brevo (sin enviar).
    Nada de esto ejecuta Node, toca Git real, hace red ni pide llaves.
-   Límites honestos: la revisión XML básica (Node, o con DOCTYPE) no resuelve
+   Límites honestos: JSON se valida con JSON.parse, así que la posición del
+   error depende del navegador, una clave repetida no se detecta (gana la
+   última) y el aviso de secretos mira nombres de claves, no valores;
+   la revisión XML básica (Node, o con DOCTYPE) no resuelve
    DTD/entidades y puede marcar sintaxis si un atributo lleva ">" — en el navegador
    sin DOCTYPE manda DOMParser; la revisión .mjs es con regex, no un parser, así
    que texto dentro de cadenas puede dar falsos avisos; Git simula un repo en
@@ -171,7 +174,17 @@ es:{check:"Revisión local",xmlValid:"Bien formado ✓",xmlBad:"Todavía no es X
  senderName:"Nombre del remitente",senderEmail:"Correo del remitente",toEmail:"Correo destino",toName:"Nombre destino",subject:"Asunto",html:"HTML del correo",templateId:"ID de plantilla (opcional)",params:"Parámetros de plantilla (JSON)",
  templateHint:"Con ID de plantilla se usan templateId + params; sin él, htmlContent.",brevoPreview:"JSON que enviaría tu servidor",brevoValid:"Payload válido ✓ (no se ha enviado nada)",
  brevoErrors:{senderEmail:"El correo del remitente no parece válido.",toEmail:"El correo destino no parece válido.",subject:"Falta el asunto.",htmlOrTemplate:"Pon HTML o un ID de plantilla.",paramsJson:"Los parámetros no son JSON válido.",json:"Eso no es JSON válido."},
- secretWarn:"Parece que hay una llave o secreto en el texto. Bórralo: los secretos van en variables de entorno del servidor. Copiar y descargar quedan bloqueados hasta quitarlo."},
+ secretWarn:"Parece que hay una llave o secreto en el texto. Bórralo: los secretos van en variables de entorno del servidor. Copiar y descargar quedan bloqueados hasta quitarlo.",
+ jsonNote:"Local en tu navegador: nada se envía, se guarda ni se ejecuta. JSON no permite comentarios, comas finales ni comillas simples; si una clave se repite, JSON.parse se queda con la última y aquí no se detecta.",
+ jsonValid:"JSON válido ✓",jsonBad:"Todavía no es JSON válido",jsonEmpty:"Está vacío: escribe un objeto { } o una lista [ ].",
+ jsonSyntax:"Revisa la sintaxis cerca de donde marca el error.",position:"posición",line:"línea",column:"columna",
+ jsonHints:{trailingComma:"Puede sobrar una coma justo antes de } o ].",singleQuotes:"JSON usa comillas dobles, no simples.",comments:"JSON no permite comentarios // ni /* */.",unquotedKeys:"Cada clave va entre comillas dobles.",specialValues:"undefined, NaN e Infinity no existen en JSON; usa null si falta un valor."},
+ jsonFormat:"Formatear",jsonMinify:"Minificar",jsonMinified:"minificado",jsonStats:"Resumen",jsonTree:"Árbol (sin valores)",
+ jsonKeys:"claves",jsonItems:"elementos",jsonTotalKeys:"claves en total",jsonDepth:"profundidad",jsonNodes:"valores",jsonChars:"caracteres",
+ jsonTypes:{object:"objeto",array:"lista",string:"texto",number:"número",boolean:"booleano",null:"null"},
+ jsonTypesMany:{object:"objetos",array:"listas",string:"textos",number:"números",boolean:"booleanos",null:"null"},
+ jsonSecretWarn:"Hay claves que parecen secretos. Esto no se envía a ningún lado, pero no compartas este archivo ni lo subas a Git: los secretos van en variables de entorno del servidor.",
+ jsonTruncated:"Árbol recortado para que se pueda leer."},
 en:{check:"Local check",xmlValid:"Well-formed ✓",xmlBad:"Not valid XML yet",root:"Root",elements:"elements",
  xmlNote:"Local validation in your browser: nothing is sent or fetched. A DOCTYPE gets only the basic check, with no entities loaded.",
  xmlErrors:{empty:"It is empty.",syntax:"A tag or attribute is not shaped right (remember quotes on attributes).",mismatch:"A tag closes with a different name than it opened with.",unclosed:"Some tags are still unclosed.",multipleRoots:"XML allows a single root.",noRoot:"There is no root element.",outside:"There is text outside the root.",entity:"A bare & must be written &amp; (or use a valid entity).",parser:"The browser parser rejects it."},
@@ -185,7 +198,17 @@ en:{check:"Local check",xmlValid:"Well-formed ✓",xmlBad:"Not valid XML yet",ro
  senderName:"Sender name",senderEmail:"Sender email",toEmail:"Recipient email",toName:"Recipient name",subject:"Subject",html:"Email HTML",templateId:"Template ID (optional)",params:"Template params (JSON)",
  templateHint:"With a template ID it uses templateId + params; without one, htmlContent.",brevoPreview:"JSON your server would send",brevoValid:"Valid payload ✓ (nothing was sent)",
  brevoErrors:{senderEmail:"The sender email does not look valid.",toEmail:"The recipient email does not look valid.",subject:"The subject is missing.",htmlOrTemplate:"Add HTML or a template ID.",paramsJson:"The params are not valid JSON.",json:"That is not valid JSON."},
- secretWarn:"There seems to be a key or secret in the text. Delete it: secrets belong in server environment variables. Copy and download stay blocked until you remove it."}};
+ secretWarn:"There seems to be a key or secret in the text. Delete it: secrets belong in server environment variables. Copy and download stay blocked until you remove it.",
+ jsonNote:"Local in your browser: nothing is sent, saved, or run. JSON allows no comments, trailing commas, or single quotes; if a key repeats, JSON.parse keeps the last one and that is not detected here.",
+ jsonValid:"Valid JSON ✓",jsonBad:"Not valid JSON yet",jsonEmpty:"It is empty: write an object { } or a list [ ].",
+ jsonSyntax:"Check the syntax near where the error points.",position:"position",line:"line",column:"column",
+ jsonHints:{trailingComma:"There may be an extra comma right before } or ].",singleQuotes:"JSON uses double quotes, not single ones.",comments:"JSON allows no // or /* */ comments.",unquotedKeys:"Every key goes in double quotes.",specialValues:"undefined, NaN, and Infinity do not exist in JSON; use null for a missing value."},
+ jsonFormat:"Format",jsonMinify:"Minify",jsonMinified:"minified",jsonStats:"Summary",jsonTree:"Tree (no values)",
+ jsonKeys:"keys",jsonItems:"items",jsonTotalKeys:"keys in total",jsonDepth:"depth",jsonNodes:"values",jsonChars:"characters",
+ jsonTypes:{object:"object",array:"array",string:"string",number:"number",boolean:"boolean",null:"null"},
+ jsonTypesMany:{object:"objects",array:"arrays",string:"strings",number:"numbers",boolean:"booleans",null:"nulls"},
+ jsonSecretWarn:"Some keys look like secrets. Nothing here is sent anywhere, but do not share this file or put it in Git: secrets belong in server environment variables.",
+ jsonTruncated:"Tree trimmed so it stays readable."}};
 function validateXMLText(text){
  const errors=[],warnings=[],add=c=>{if(!errors.includes(c))errors.push(c)};
  let s=String(text==null?"":text).replace(/^\uFEFF/,"");
@@ -403,6 +426,76 @@ function brevoCheck(input){
  if(!payload.templateId&&!String(payload.htmlContent||"").trim())errors.push("htmlOrTemplate");
  return {valid:!errors.length&&!secret,secret,errors,warnings,payload};
 }
+/* JSON local: solo JSON.parse y un recorrido de lo ya parseado. El árbol y el
+   resumen llevan rutas, tipos y tamaños, nunca los valores. */
+function secretJSONKey(key){
+ const k=String(key).toLowerCase().replace(/[-_]/g,"");
+ return /(?:password|passwd|secret|token|apikey|privatekey|servicerole|authorization)$/.test(k)||k==="pwd"||k==="cookie";
+}
+function checkJSON(text){
+ const s=String(text==null?"":text);
+ const base={valid:false,value:null,formatted:null,pretty:null,minified:null,stats:null,
+  tree:[],treeTruncated:false,secretKeys:[],secret:false,warnings:[],errors:[],error:null};
+ if(!s.trim())return {...base,errors:["empty"],
+  error:{code:"empty",message:"",position:null,line:null,column:null,hints:[]}};
+ let value;
+ try{value=JSON.parse(s)}catch(e){
+  const message=String(e&&e.message||e);
+  const pm=message.match(/position (\d+)/i),position=pm?Number(pm[1]):null;
+  let line=null,column=null;
+  if(position!=null){
+   const before=s.slice(0,position);
+   line=before.split("\n").length;column=position-before.lastIndexOf("\n");
+  }else{
+   const lm=message.match(/line (\d+) column (\d+)/i);
+   if(lm){line=Number(lm[1]);column=Number(lm[2])}
+  }
+  /* Pistas sobre el texto sin cadenas: una URL o una comilla dentro de un
+     texto no debe dar un aviso falso. */
+  const bare=s.replace(/"(?:\\.|[^"\\])*"/g,'""'),hints=[];
+  if(/,\s*[\]}]/.test(bare))hints.push("trailingComma");
+  if(bare.includes("'"))hints.push("singleQuotes");
+  if(/\/\/|\/\*/.test(bare))hints.push("comments");
+  if(/(?:^|[{,])\s*[A-Za-z_$][\w$]*\s*:/m.test(bare))hints.push("unquotedKeys");
+  if(/\b(?:undefined|NaN|Infinity)\b/.test(bare))hints.push("specialValues");
+  const secretKeys=[...new Set([...s.matchAll(/"([^"]+)"\s*:/g)].map(m=>m[1]).filter(secretJSONKey))];
+  return {...base,secretKeys,secret:secretKeys.length>0,warnings:secretKeys.length?["secret"]:[],
+   errors:["syntax"],error:{code:"syntax",message,position,line,column,hints}};
+ }
+ const typeOf=v=>v===null?"null":Array.isArray(v)?"array":typeof v;
+ const types={object:0,array:0,string:0,number:0,boolean:0,null:0};
+ const tree=[],secretKeys=[];
+ let totalKeys=0,totalItems=0,depth=0,nodes=0,treeTruncated=false;
+ (function walk(v,path,level){
+  nodes++;
+  const type=typeOf(v);types[type]++;
+  const size=type==="object"?Object.keys(v).length:type==="array"?v.length:null;
+  if(tree.length<80)tree.push({path,type,size,depth:level});else treeTruncated=true;
+  if(size==null)return;
+  depth=Math.max(depth,level+1);
+  if(type==="object"){
+   totalKeys+=size;
+   Object.keys(v).forEach(k=>{
+    if(secretJSONKey(k)&&!secretKeys.includes(k))secretKeys.push(k);
+    walk(v[k],path+(/^[A-Za-z_$][\w$]*$/.test(k)?"."+k:"["+JSON.stringify(k)+"]"),level+1);
+   });
+  }else{
+   totalItems+=size;
+   v.forEach((item,i)=>walk(item,path+"["+i+"]",level+1));
+  }
+ })(value,"root",0);
+ const rootType=typeOf(value),formatted=JSON.stringify(value,null,2);
+ return {...base,valid:true,value,formatted,pretty:formatted,minified:JSON.stringify(value),
+  tree,treeTruncated,secretKeys,secret:secretKeys.length>0,warnings:secretKeys.length?["secret"]:[],
+  stats:{rootType,rootSize:rootType==="object"?Object.keys(value).length:rootType==="array"?value.length:null,
+   rootKeys:rootType==="object"?Object.keys(value):[],totalKeys,totalItems,depth,maxDepth:depth,
+   nodes,characters:s.length,types}};
+}
+function formatJSON(text,spaces){
+ const r=checkJSON(text);
+ return r.valid?JSON.stringify(r.value,null,spaces==null?2:spaces):null;
+}
+function minifyJSON(text){const r=checkJSON(text);return r.valid?r.minified:null}
 TEMPLATES.xml=(lang,kind)=>kind==="product"?`<?xml version="1.0" encoding="UTF-8"?>
 <!-- ${lang==="en"?"One root, every tag closed, attributes in quotes":"Una sola raíz, cada etiqueta cerrada, atributos entre comillas"} -->
 <product id="cafe-01" currency="USD">
@@ -457,6 +550,17 @@ TEMPLATES.brevo=lang=>lang==="en"
    subject:"Welcome, Ana",html:"<h1>Hi, Ana</h1>\n<p>Your account is ready.</p>",templateId:"",params:'{"name":"Ana"}'}
  :{senderName:"Mi App",senderEmail:"hola@ejemplo.com",toEmail:"ana@ejemplo.com",toName:"Ana",
    subject:"Bienvenida, Ana",html:"<h1>Hola, Ana</h1>\n<p>Tu cuenta ya está lista.</p>",templateId:"",params:'{"nombre":"Ana"}'};
+TEMPLATES.json=(lang,kind)=>JSON.stringify(kind==="package"
+ ?{name:lang==="en"?"my-app":"mi-app",version:"1.0.0",private:true,type:"module",
+   description:lang==="en"?"My first app with modules":"Mi primera app con módulos",
+   scripts:{start:"node app.mjs",test:"node --test"},keywords:["javascript","json"],dependencies:{}}
+ :lang==="en"
+ ?{name:"Ana",active:true,nickname:null,level:3,languages:["Spanish","English"],
+   profile:{city:"San Juan",darkMode:true},
+   tasks:[{id:1,title:"Learn JSON",done:true},{id:2,title:"Format a file",done:false}]}
+ :{nombre:"Ana",activa:true,apodo:null,nivel:3,idiomas:["español","inglés"],
+   perfil:{ciudad:"San Juan",modoOscuro:true},
+   tareas:[{id:1,titulo:"Aprender JSON",hecha:true},{id:2,titulo:"Formatear un archivo",hecha:false}]},null,2);
 function debounce(fn,ms){let h;return(...a)=>{clearTimeout(h);h=setTimeout(()=>fn(...a),ms)}}
 function render(el,ctx){
  const {lang,t}=ctx;let mode=ctx.mode||"web",file="html",width="100%";
@@ -464,10 +568,11 @@ function render(el,ctx){
  let conn={url:"",key:""}; // solo memoria de esta sesión; nunca localStorage
  let logs=[];
  let xmlKind="sitemap",xml=TEMPLATES.xml(lang,xmlKind),mjs=TEMPLATES.mjs(lang),brevo=TEMPLATES.brevo(lang);
+ let jsonKind="datos",jsonText=TEMPLATES.json(lang,jsonKind);
  let gitState=createGitState(),gitHistory=[];
  el.innerHTML=`
  <div class="edtabs" role="tablist" aria-label="${esc(t.editor)}">
-  ${[["web","HTML · CSS · JS"],["react","JSX · React"],["xml","XML"],["mjs",".mjs"],["supabase","Supabase"],["git","Git"],["brevo","Brevo"]].map(([m,n])=>`<button class="edtab" role="tab" data-mode="${m}" aria-selected="${m===mode}">${n}</button>`).join("")}
+  ${[["web","HTML · CSS · JS"],["react","JSX · React"],["json","JSON"],["xml","XML"],["mjs",".mjs"],["supabase","Supabase"],["git","Git"],["brevo","Brevo"]].map(([m,n])=>`<button class="edtab" role="tab" data-mode="${m}" aria-selected="${m===mode}">${n}</button>`).join("")}
   <span class="live" style="margin-left:auto"><i></i>${esc(t.livePreview)}</span>
  </div>
  <div class="mobiletabs"><button class="edtab" data-show="code">${esc(t.code)}</button><button class="edtab" data-show="preview">${esc(t.preview)}</button></div>
@@ -483,6 +588,7 @@ function render(el,ctx){
  function paint(){
   logs=[];
   if(mode==="supabase"){paintSupabase();return}
+  if(mode==="json"){paintJSON();return}
   if(mode==="xml"){paintXML();return}
   if(mode==="mjs"){paintMjs();return}
   if(mode==="git"){paintGit();return}
@@ -575,6 +681,62 @@ function render(el,ctx){
    <button class="iconbtn" data-lab="reset">${esc(t.reset)}</button>
    <button class="iconbtn" data-lab="copy">${esc(t.copy)}</button>
    <button class="iconbtn" data-lab="download">${esc(t.download)}</button></span>`;
+ }
+ function paintJSON(){
+  const L=LAB[lang]||LAB.es;
+  const dataName=lang==="en"?"data.json":"datos.json";
+  body.innerHTML=`<div class="split" data-show="code">
+   <div class="pane codepane"><div class="panebar">
+    ${[["datos",dataName],["package","package.json"]].map(([k,n])=>`<button class="filetab" data-json="${k}" aria-selected="${k===jsonKind}">${n}</button>`).join("")}
+    ${labActions()}</div>
+    <textarea class="code" id="edcode" spellcheck="false" aria-label="JSON"></textarea>
+    <div class="row" style="padding:.7rem 1rem;gap:.5rem">
+     <button class="iconbtn" data-lab="format">${esc(L.jsonFormat)}</button>
+     <button class="iconbtn" data-lab="minify">${esc(L.jsonMinify)}</button></div></div>
+   <div class="pane previewpane"><div class="panebar"><span class="live"><i></i>${esc(L.check)} · ${esc(t.auto)}</span></div>
+    <div id="labout" style="padding:1.1rem"></div></div></div>
+   <p class="muted small">${esc(L.jsonNote)}</p>`;
+  const ta=body.querySelector("#edcode");ta.value=jsonText;labTab(ta);
+  const summary=()=>{
+   const r=checkJSON(jsonText); // parse local; sin red y sin guardar nada
+   body.querySelectorAll('[data-lab="format"],[data-lab="minify"]').forEach(b=>{b.disabled=!r.valid});
+   const secret=r.secret?`<div class="warn">${esc(L.jsonSecretWarn)}
+     <p>${r.secretKeys.map(k=>`<span class="pill"><code>${esc(k)}</code></span>`).join(" ")}</p></div>`:"";
+   if(!r.valid){
+    const e=r.error||{};
+    const where=e.line!=null?`<p><span class="pill">${esc(L.line)} ${e.line} · ${esc(L.column)} ${e.column}${e.position!=null?` · ${esc(L.position)} ${e.position}`:""}</span></p>`:"";
+    body.querySelector("#labout").innerHTML=`${secret}
+     <div class="feedback bad"><b>${esc(L.jsonBad)}</b>
+     <p>${esc(e.code==="empty"?L.jsonEmpty:L.jsonSyntax)}</p>
+     ${(e.hints||[]).map(c=>`<p>${esc(L.jsonHints[c]||c)}</p>`).join("")}
+     ${e.message?`<p class="small"><code>${esc(e.message)}</code></p>`:""}</div>${where}`;
+    return;
+   }
+   const s=r.stats;
+   const size=s.rootSize==null?"":` · ${s.rootSize} ${esc(s.rootType==="array"?L.jsonItems:L.jsonKeys)}`;
+   body.querySelector("#labout").innerHTML=`${secret}
+    <div class="feedback good"><b>${esc(L.jsonValid)}</b></div>
+    <h3>${esc(L.jsonStats)}</h3>
+    <p><span class="pill">${esc(L.root)}: ${esc(L.jsonTypes[s.rootType]||s.rootType)}${size}</span>
+    <span class="pill">${s.totalKeys} ${esc(L.jsonTotalKeys)}</span>
+    <span class="pill">${esc(L.jsonDepth)} ${s.depth}</span>
+    <span class="pill">${s.nodes} ${esc(L.jsonNodes)}</span>
+    <span class="pill">${s.characters} ${esc(L.jsonChars)} · ${r.minified.length} ${esc(L.jsonMinified)}</span></p>
+    <p>${Object.keys(s.types).filter(k=>s.types[k]).map(k=>`<span class="pill">${s.types[k]} ${esc(s.types[k]===1?L.jsonTypes[k]:L.jsonTypesMany[k])}</span>`).join(" ")}</p>
+    <h3>${esc(L.jsonTree)}</h3>
+    <div class="codebox"><pre>${esc(r.tree.map(x=>"  ".repeat(x.depth)+x.path+": "+(L.jsonTypes[x.type]||x.type)+(x.size==null?"":" ("+x.size+")")).join("\n"))}</pre></div>
+    ${r.treeTruncated?`<p class="muted small">${esc(L.jsonTruncated)}</p>`:""}`;
+  };
+  const auto=debounce(summary,250);
+  ta.addEventListener("input",()=>{jsonText=ta.value;auto()});
+  body.querySelectorAll("[data-json]").forEach(b=>b.onclick=()=>{jsonKind=b.dataset.json;jsonText=TEMPLATES.json(lang,jsonKind);paint()});
+  const rewrite=text=>{if(text!=null){jsonText=text;ta.value=text;summary();ta.focus()}};
+  wireLab({reset:()=>{jsonText=TEMPLATES.json(lang,jsonKind);paint()},
+   copy:()=>navigator.clipboard&&navigator.clipboard.writeText(jsonText),
+   download:()=>labDownload(jsonKind==="package"?"package.json":dataName,jsonText),
+   format:()=>rewrite(formatJSON(jsonText)),
+   minify:()=>rewrite(minifyJSON(jsonText))});
+  summary();
  }
  function paintXML(){
   const L=LAB[lang]||LAB.es;
@@ -737,7 +899,7 @@ function render(el,ctx){
  el.querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>{const s=body.querySelector(".split");if(s)s.dataset.show=b.dataset.show});
  paint();
 }
-return {render,webDoc,reactDoc,supabaseDoc,debounce,TEMPLATES,LAB,validateXMLText,checkMjs,mjsCheck:checkMjs,createGitState,runGitCommand,gitSim,brevoPayload,brevoCheck};
+return {render,webDoc,reactDoc,supabaseDoc,debounce,TEMPLATES,LAB,checkJSON,jsonCheck:checkJSON,formatJSON,minifyJSON,validateXMLText,checkMjs,mjsCheck:checkMjs,createGitState,runGitCommand,gitSim,brevoPayload,brevoCheck};
 })();
 if(typeof module!=="undefined"&&module.exports)module.exports=CVEditor;
 if(typeof window!=="undefined")window.CVEditor=CVEditor;

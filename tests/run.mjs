@@ -9,14 +9,20 @@ const root=new URL("../",import.meta.url);
 const read=p=>readFileSync(new URL(p,root),"utf8");
 let n=0;const ok=(c,m)=>{assert(c,m);n++};
 /* Contenido */
-ok(CV.TRACKS.length===11,"11 rutas");
-ok(CV.CONCEPTS.length===220,"220 lecciones");
-for(const tr of CV.TRACKS)ok(CV.CONCEPTS.filter(c=>c.track===tr.id).length===20,tr.id+" 20 lecciones");
+ok(CV.TRACKS.length===18,"18 rutas");
+ok(CV.CONCEPTS.length===300,"300 lecciones");
+for(const tr of CV.TRACKS.slice(0,11))ok(CV.CONCEPTS.filter(c=>c.track===tr.id).length===20,tr.id+" 20 lecciones");
+for(const [id,nn] of Object.entries({ts:12,tools:12,security:12,sql:12,testing:10,algo:10,webapps:12})){
+ ok(CV.CONCEPTS.filter(c=>c.track===id).length===nn,id+" "+nn+" lecciones nuevas");
+ ok(CV.CONCEPTS.filter(c=>c.track===id).every(c=>c.steps&&c.steps.length===3&&c.steps.every(x=>x.es&&x.en)&&c.checkpoint.es&&c.checkpoint.en&&c.code.includes(c.key)),id+" paso a paso, reto y token bilingües");
+ for(const lv of [1,2,3])ok(CV.ITEMS.some(i=>i.track===id&&i.level===lv),id+" nivel "+lv+" en exámenes");
+}
+ok(CV.CAPSTONES.length===4&&CV.CAPSTONES.every(p=>p.title.es&&p.title.en&&p.goal.es&&p.goal.en&&p.steps.length>=6&&p.steps.every(x=>x.es&&x.en)),"4 proyectos guiados bilingües");
 const BASELINE=5008; /* total verificado antes de la expansión */
 ok(CV.ITEMS.length-BASELINE>5000,"más de 5000 prácticas nuevas: "+(CV.ITEMS.length-BASELINE));
-ok(CV.ITEMS.length===11952,"total exacto 11952: "+CV.ITEMS.length);
-ok(CV.PLAN.length===10&&CV.PLAN.every(x=>x.title.es&&x.title.en&&x.focus.es&&x.focus.en&&x.build.es&&x.build.en&&x.tracks.length),"plan original bilingüe de 10 etapas");
-ok(CV.COUNTS.tracks===11&&CV.COUNTS.types===14&&CV.COUNTS.projects===38,"conteos rutas/tipos/proyectos");
+ok(CV.ITEMS.length===12912,"total exacto 12912: "+CV.ITEMS.length);
+ok(CV.PLAN.length===14&&CV.PLAN.every(x=>x.title.es&&x.title.en&&x.focus.es&&x.focus.en&&x.build.es&&x.build.en&&x.tracks.length),"plan original bilingüe de 14 etapas");
+ok(CV.COUNTS.tracks===18&&CV.COUNTS.types===14&&CV.COUNTS.projects===63&&CV.COUNTS.capstones===4,"conteos rutas/tipos/proyectos");
 for(const id of ["html","css","js","json","jsx","react","xml","mjs","supabase","git","brevo"]){
  ok(CV.COUNTS.byTrack[id]>500,id+" banco de examen amplio");
  for(const lv of [1,2,3])ok(CV.ITEMS.some(i=>i.track===id&&i.level===lv),id+" nivel "+lv+" en exámenes");
@@ -68,6 +74,7 @@ vm.runInContext("const {TRACKS,CONCEPTS,ITEMS,COUNTS}=window.CV;",browserScope,{
 ok(browserScope.window.CV.ITEMS.length===CV.ITEMS.length,"data.js + editor.js + declaraciones de app.js sin colisión global");
 /* Reinicio de progreso: visible, bilingüe y con confirmación */
 const appsrc=read("assets/app.js");
+ok(appsrc.includes("stepByStep")&&appsrc.includes("CAPSTONES"),"paso a paso y proyectos guiados en la interfaz");
 ok(appsrc.includes('id="resetprogress"')&&appsrc.includes("Reiniciar progreso")&&appsrc.includes("Reset progress"),"botón de reiniciar progreso ES/EN");
 ok(appsrc.includes("window.confirm(T.resetProgressConfirm)"),"reinicio pide confirmación");
 ok(appsrc.includes("progress={lessons:{},answers:{},days:[]};save();viewHome(el)"),"reinicio borra lecciones, respuestas y racha y repinta");
@@ -84,7 +91,7 @@ ok(!/fetch\(/.test(edsrc),"editor sin fetch: JSON/Brevo/Git/XML/.mjs no envían 
 /* Páginas, SEO, enlaces, secretos */
 const pages=["index.html","en/index.html",...readdirSync(root).filter(f=>f.startsWith("aprender-")),
  ...readdirSync(new URL("en/",root)).filter(f=>f.startsWith("learn-")).map(f=>"en/"+f)];
-ok(pages.length===24,"24 páginas SEO: "+pages.length);
+ok(pages.length===38,"38 páginas SEO: "+pages.length);
 for(const p of pages){
  const h=read(p);
  ok(/<title>[^<]+<\/title>/.test(h)&&h.includes('name="description"')&&h.includes('rel="canonical"'),p+" SEO básico");
@@ -99,9 +106,9 @@ for(const p of pages){
  }
 }
 const sm=read("sitemap.xml");
-ok((sm.match(/<loc>/g)||[]).length===24,"sitemap 24 URLs");
+ok((sm.match(/<loc>/g)||[]).length===38,"sitemap 38 URLs");
 ok(read("robots.txt").includes("sitemap.xml"),"robots apunta al sitemap");
-ok(read("en/index.html").includes("11,952")&&read("en/index.html").includes("220 lessons")&&read("en/index.html").includes("learn-json.html"),"conteo real en portada EN"); /* index.html ES local no se toca: la copia de GitHub lleva la etiqueta de Google; sus conteos se editan allí con cuidado */
+ok(read("en/index.html").includes("12,912")&&read("en/index.html").includes("300 lessons")&&read("en/index.html").includes("learn-typescript.html")&&read("en/index.html").includes("learn-json.html"),"conteo real en portada EN"); /* index.html ES local no se toca: la copia de GitHub lleva la etiqueta de Google; sus conteos se editan allí con cuidado */
 const all=pages.map(read).join("")+read("assets/data.js")+read("assets/app.js")+edsrc;
 ok(!/(service_role\s*[:=]\s*['"][A-Za-z0-9]|sb_secret_|eyJhbGciOi|ghp_[A-Za-z0-9]|github_pat_)/.test(all),"sin secretos");
 console.log(`OK ${n} comprobaciones · ${CV.ITEMS.length} prácticas · ${CV.CONCEPTS.length} lecciones ·`,JSON.stringify(CV.COUNTS.byTrack),JSON.stringify(CV.COUNTS.byType));

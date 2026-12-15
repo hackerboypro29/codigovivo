@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aprende JSON · .json desde cero — lecciones, prácticas y editor en vivo | CódigoVivo</title>
+<meta name="description" content="El texto de datos de las APIs y la configuración: parse, fetch, validación, localStorage y jsonb, sin secretos. 20 lecciones con el porqué de cada patrón y 660 prácticas con explicación al instante. Gratis y sin cuenta.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/aprender-json.html">
+<link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-json.html">
+<link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-json.html">
+<link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-json.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Aprende JSON · .json desde cero — lecciones, prácticas y editor en vivo | CódigoVivo">
+<meta property="og:description" content="El texto de datos de las APIs y la configuración: parse, fetch, validación, localStorage y jsonb, sin secretos. 20 lecciones con el porqué de cada patrón y 660 prácticas con explicación al instante. Gratis y sin cuenta."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/aprender-json.html">
+<meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Aprende JSON · .json desde cero — lecciones, prácticas y editor en vivo | CódigoVivo","description":"El texto de datos de las APIs y la configuración: parse, fetch, validación, localStorage y jsonb, sin secretos. 20 lecciones con el porqué de cada patrón y 660 prácticas con explicación al instante. Gratis y sin cuenta.","url":"https://hackerboypro29.github.io/codigovivo/aprender-json.html","inLanguage":"es","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+</head>
+<body><header class="top"><div class="wrap topin"><a class="logo" href="./"><img src="./assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
+<nav class="main" style="display:flex"><a href="./#aprender/json">Aprender</a><a href="./#practicas/json">Prácticas</a><a href="./#editor">Editor en vivo</a><a href="https://hackerboypro29.github.io/codigovivo/en/learn-json.html">EN</a></nav></div></header>
+<main class="wrap"><section class="block">
+<span class="eyebrow"><span class="dot"></span>20 lecciones · 660 prácticas</span>
+<h1>Aprende <span class="grad">JSON · .json</span> entendiendo el porqué</h1>
+<p class="lead">El texto de datos de las APIs y la configuración: parse, fetch, validación, localStorage y jsonb, sin secretos.</p>
+<div class="cta"><a class="btn" href="./#aprender/json">Empezar las lecciones</a>
+<a class="btn ghost" href="./#practicas/json">Practicar ahora</a>
+<a class="btn ghost" href="./#editor">Editor con vista previa en vivo</a></div>
+<h2 style="margin-top:2.5rem">La ruta</h2><p>1) Sintaxis, tipos y archivos. 2) package.json, fetch y datos anidados. 3) Guardar y transformar. 4) Schema, jsonb, seguridad y producción.</p>
+<h2>Patrones que se repiten</h2><ul><li>Comillas dobles, solo datos: JSON no es JavaScript.</li><li>Texto que entra, parse; valor que sale, stringify.</li><li>Parsear no es validar: contrato en el borde.</li></ul>
+<article class="card detail" style="margin:1rem 0">
+<h2>Sintaxis y los seis tipos</h2><div class="codebox"><pre>{&quot;titulo&quot;:&quot;CSS&quot;,&quot;nivel&quot;:2,&quot;activo&quot;:true,&quot;nota&quot;:null}</pre></div>
+<h4>Qué es</h4><p>Texto estricto con solo seis tipos: string, número, booleano, null, objeto y array.</p>
+<h4>Por qué funciona así</h4><p>Una gramática mínima que cualquier lenguaje lee igual, sin ejecutar código.</p>
+<h4>Para qué se usa en la vida real</h4><p>APIs, archivos de configuración y datos entre programas.</p>
+<h4>Error común</h4><div class="err">Comillas simples, claves sin comillas o coma final, como en JavaScript.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>JSON no es JavaScript: comillas dobles y solo datos.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Objetos y arrays</h2><div class="codebox"><pre>{&quot;curso&quot;:&quot;JS&quot;,&quot;temas&quot;:[&quot;DOM&quot;,&quot;fetch&quot;],&quot;autor&quot;:{&quot;nombre&quot;:&quot;Ana&quot;}}</pre></div>
+<h4>Qué es</h4><p>El objeto nombra datos con claves; el array los ordena por posición.</p>
+<h4>Por qué funciona así</h4><p>Clave cuando importa el nombre, índice cuando importa el orden o la repetición.</p>
+<h4>Para qué se usa en la vida real</h4><p>Un perfil como objeto y sus mensajes como array de objetos.</p>
+<h4>Error común</h4><div class="err">Guardar una lista en claves tema1, tema2 en vez de un array.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Llaves nombran; corchetes enumeran.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Números, fechas e ids grandes</h2><div class="codebox"><pre>{&quot;precio&quot;:19.99,&quot;creado&quot;:&quot;2026-12-14T20:00:00Z&quot;,&quot;id&quot;:&quot;9007199254740993&quot;}</pre></div>
+<h4>Qué es</h4><p>Números sin comillas; las fechas viajan como texto ISO y los ids enormes como string.</p>
+<h4>Por qué funciona así</h4><p>JSON no tiene tipo fecha y un número JS pierde precisión tras 2^53.</p>
+<h4>Para qué se usa en la vida real</h4><p>Precios, marcas de tiempo e identificadores de APIs grandes.</p>
+<h4>Error común</h4><div class="err">Escribir 01, .5, NaN o mandar dinero como texto sin acuerdo.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Fecha = ISO con Z; id gigante = string.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>JSON.parse y JSON.stringify</h2><div class="codebox"><pre>const datos=JSON.parse(texto);
+const texto2=JSON.stringify(datos);</pre></div>
+<h4>Qué es</h4><p>parse convierte texto JSON en valores; stringify hace el camino contrario.</p>
+<h4>Por qué funciona así</h4><p>Por la red y el disco viaja texto; tu código trabaja con valores.</p>
+<h4>Para qué se usa en la vida real</h4><p>Leer una API, guardar estado y mandar un cuerpo POST.</p>
+<h4>Error común</h4><div class="err">Parsear algo que ya es objeto o stringify dos veces.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Texto que entra, parse; valor que sale, stringify.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Strings, escapes y Unicode</h2><div class="codebox"><pre>{&quot;saludo&quot;:&quot;Hola \&quot;mundo\&quot;&quot;,&quot;linea&quot;:&quot;uno\ndos&quot;,&quot;emoji&quot;:&quot;\u2728&quot;}</pre></div>
+<h4>Qué es</h4><p>Strings UTF-8 entre comillas dobles, con escapes para comilla, barra y controles.</p>
+<h4>Por qué funciona así</h4><p>El escape dice al parser qué comilla es contenido y cuál cierra.</p>
+<h4>Para qué se usa en la vida real</h4><p>Acentos, emojis, rutas y textos de usuarios con comillas.</p>
+<h4>Error común</h4><div class="err">Armar JSON concatenando strings a mano sin escapar.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Nunca pegues JSON a mano: stringify escapa por ti.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Archivos .json</h2><div class="codebox"><pre>datos/cursos.json
+{&quot;cursos&quot;:[{&quot;id&quot;:&quot;html&quot;,&quot;nivel&quot;:1}]}</pre></div>
+<h4>Qué es</h4><p>Un documento JSON por archivo, en UTF-8 y sin comentarios ni código.</p>
+<h4>Por qué funciona así</h4><p>Al ser solo datos, lo leen el navegador, Node, editores y otras herramientas.</p>
+<h4>Para qué se usa en la vida real</h4><p>Catálogos, traducciones, datos de ejemplo y ajustes del sitio.</p>
+<h4>Error común</h4><div class="err">Dejar comentarios // o una coma final en un .json estricto.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Si necesita comentarios o lógica, ya no es un .json puro.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>package.json y scripts</h2><div class="codebox"><pre>{&quot;name&quot;:&quot;mi-app&quot;,&quot;private&quot;:true,&quot;type&quot;:&quot;module&quot;,&quot;scripts&quot;:{&quot;dev&quot;:&quot;vite&quot;}}</pre></div>
+<h4>Qué es</h4><p>La ficha del proyecto Node: nombre, scripts, dependencias y tipo de módulo.</p>
+<h4>Por qué funciona así</h4><p>npm y Node leen la misma ficha para instalar, correr y resolver módulos.</p>
+<h4>Para qué se usa en la vida real</h4><p>Scripts del equipo, versiones y type module en cada proyecto.</p>
+<h4>Error común</h4><div class="err">Editar dependencias a mano y olvidar el archivo de bloqueo.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>package.json declara; el lockfile fija lo instalado.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Configuración: JSON y JSONC</h2><div class="codebox"><pre>{&quot;compilerOptions&quot;:{&quot;strict&quot;:true},&quot;include&quot;:[&quot;src&quot;]}</pre></div>
+<h4>Qué es</h4><p>Ajustes de herramientas en JSON; algunos, como tsconfig, aceptan JSONC con comentarios.</p>
+<h4>Por qué funciona así</h4><p>La herramienta valida claves conocidas, a menudo gracias a un $schema.</p>
+<h4>Para qué se usa en la vida real</h4><p>Editor, formato, despliegue, manifiesto web y compilador.</p>
+<h4>Error común</h4><div class="err">Suponer que todo .json acepta comentarios porque tsconfig sí.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Lee qué parser usa la herramienta antes de comentar.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>fetch y APIs JSON</h2><div class="codebox"><pre>const r=await fetch(&#39;/api/cursos&#39;);
+if(!r.ok) throw new Error(r.status);
+const datos=await r.json();</pre></div>
+<h4>Qué es</h4><p>fetch pide, r.ok confirma el estado y r.json() parsea el cuerpo.</p>
+<h4>Por qué funciona así</h4><p>Un 404 puede traer HTML: parsearlo como JSON explota lejos de la causa.</p>
+<h4>Para qué se usa en la vida real</h4><p>Listas, perfiles, búsquedas y envíos POST con application/json.</p>
+<h4>Error común</h4><div class="err">Llamar r.json() sin revisar r.ok ni el tipo de contenido.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Estado primero, JSON después.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Datos anidados y acceso seguro</h2><div class="codebox"><pre>datos?.autor?.perfil?.ciudad ?? &#39;Sin ciudad&#39;</pre></div>
+<h4>Qué es</h4><p>Objetos dentro de objetos y arrays, recorridos con ?. y valores por defecto.</p>
+<h4>Por qué funciona así</h4><p>Si falta un nivel intermedio, el punto normal lanza; ?. se detiene en undefined.</p>
+<h4>Para qué se usa en la vida real</h4><p>Respuestas de APIs con campos opcionales o incompletos.</p>
+<h4>Error común</h4><div class="err">Encadenar puntos profundos confiando en que todo existe.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Dato opcional, ?. y un ?? honesto.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>localStorage con JSON</h2><div class="codebox"><pre>localStorage.setItem(&#39;app:v2&#39;,JSON.stringify(estado));
+const estado=JSON.parse(localStorage.getItem(&#39;app:v2&#39;) ?? &#39;null&#39;);</pre></div>
+<h4>Qué es</h4><p>El navegador guarda solo strings, así que el estado entra y sale como JSON.</p>
+<h4>Por qué funciona así</h4><p>Una clave con versión permite migrar sin leer datos viejos como si fueran nuevos.</p>
+<h4>Para qué se usa en la vida real</h4><p>Preferencias, borradores, progreso y carritos sin cuenta.</p>
+<h4>Error común</h4><div class="err">Guardar secretos o parsear texto corrupto sin try/catch.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>localStorage es una libreta pública, no una caja fuerte.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Transformar datos de una API</h2><div class="codebox"><pre>const cursos=datos.items.map(x=&gt;({id:x.id,titulo:x.name,nivel:x.level??1}));</pre></div>
+<h4>Qué es</h4><p>Convertir la forma ajena en la tuya en el borde, con map, filter y defaults.</p>
+<h4>Por qué funciona así</h4><p>Si la API cambia un nombre, corriges un solo sitio y no cada pantalla.</p>
+<h4>Para qué se usa en la vida real</h4><p>Adaptadores de APIs, importaciones y datos para componentes.</p>
+<h4>Error común</h4><div class="err">Regar los nombres raros de la API por toda la interfaz.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Traduce en la puerta; adentro, tus nombres.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>JSON-LD para buscadores</h2><div class="codebox"><pre>&lt;script type=&quot;application/ld+json&quot;&gt;
+{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;Course&quot;,&quot;name&quot;:&quot;JSON&quot;}
+&lt;/script&gt;</pre></div>
+<h4>Qué es</h4><p>Datos estructurados en un script JSON que describe la página a las máquinas.</p>
+<h4>Por qué funciona así</h4><p>El buscador no adivina: @type y propiedades nombran qué es cada cosa.</p>
+<h4>Para qué se usa en la vida real</h4><p>Cursos, recetas, eventos, productos y preguntas frecuentes.</p>
+<h4>Error común</h4><div class="err">Prometer en JSON-LD datos que la página visible no muestra.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>JSON-LD honesto: lo mismo que ve la persona.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Indent, replacer y reviver</h2><div class="codebox"><pre>JSON.stringify(datos,[&#39;id&#39;,&#39;titulo&#39;],2);
+JSON.parse(texto,(k,v)=&gt;k===&#39;fecha&#39;?new Date(v):v);</pre></div>
+<h4>Qué es</h4><p>Opciones de stringify y parse para elegir campos, formatear y revivir tipos.</p>
+<h4>Por qué funciona así</h4><p>El replacer filtra al salir; el reviver reconstruye fechas al entrar.</p>
+<h4>Para qué se usa en la vida real</h4><p>Exportaciones legibles, datos públicos sin campos privados y fechas reales.</p>
+<h4>Error común</h4><div class="err">Esperar que undefined, funciones o BigInt sobrevivan a stringify.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Salida con replacer; entrada con reviver.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Validación y JSON Schema</h2><div class="codebox"><pre>{&quot;type&quot;:&quot;object&quot;,&quot;required&quot;:[&quot;id&quot;],&quot;properties&quot;:{&quot;nivel&quot;:{&quot;type&quot;:&quot;integer&quot;,&quot;minimum&quot;:1}}}</pre></div>
+<h4>Qué es</h4><p>Un contrato que exige tipos, campos y rangos antes de confiar en el dato.</p>
+<h4>Por qué funciona así</h4><p>JSON válido solo prueba la sintaxis, no que el contenido tenga sentido.</p>
+<h4>Para qué se usa en la vida real</h4><p>Cuerpos de API, webhooks, importaciones y configuración.</p>
+<h4>Error común</h4><div class="err">Creer que porque parseó, nivel es un número.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Parsear no es validar: contrato en el borde.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Supabase y jsonb</h2><div class="codebox"><pre>select datos-&gt;&gt;&#39;ciudad&#39; from perfiles
+where datos @&gt; &#39;{&quot;plan&quot;:&quot;pro&quot;}&#39;;</pre></div>
+<h4>Qué es</h4><p>Columnas jsonb de Postgres para datos flexibles, consultables con -&gt;, -&gt;&gt; y @&gt;.</p>
+<h4>Por qué funciona así</h4><p>-&gt;&gt; devuelve texto para comparar; @&gt; pregunta si contiene ese trozo.</p>
+<h4>Para qué se usa en la vida real</h4><p>Preferencias, metadatos variables y payloads de webhooks.</p>
+<h4>Error común</h4><div class="err">Meter en jsonb columnas que filtras y relacionas cada día.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Fijo y consultado, columna; variable, jsonb.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Seguridad: sin secretos</h2><div class="codebox"><pre>// público: {&quot;tema&quot;:&quot;oscuro&quot;}  ·  secreto: solo en el entorno del servidor</pre></div>
+<h4>Qué es</h4><p>Todo JSON del navegador o de un repo público se puede leer entero.</p>
+<h4>Por qué funciona así</h4><p>parse no ejecuta código, pero mezclar claves como __proto__ sin control sí daña.</p>
+<h4>Para qué se usa en la vida real</h4><p>Configuración pública segura, listas de campos permitidos y límites de tamaño.</p>
+<h4>Error común</h4><div class="err">Pegar una clave privada en config.json o usar eval para leer datos.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Si viaja al navegador, no es secreto.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>NDJSON, paginación y datos grandes</h2><div class="codebox"><pre>{&quot;id&quot;:1}
+{&quot;id&quot;:2}
+{&quot;id&quot;:3}</pre></div>
+<h4>Qué es</h4><p>Un JSON por línea para procesar en flujo, y páginas para no bajarlo todo.</p>
+<h4>Por qué funciona así</h4><p>Parsear un archivo enorme de golpe llena la memoria antes de pintar nada.</p>
+<h4>Para qué se usa en la vida real</h4><p>Registros, exportaciones, catálogos grandes y listas infinitas.</p>
+<h4>Error común</h4><div class="err">Descargar diez mil filas para mostrar veinte.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Grande = por líneas o por páginas.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Versionar y migrar datos</h2><div class="codebox"><pre>{&quot;version&quot;:2,&quot;preferencias&quot;:{&quot;tema&quot;:&quot;oscuro&quot;}}</pre></div>
+<h4>Qué es</h4><p>Un número de versión dentro del dato y migraciones pequeñas de forma a forma.</p>
+<h4>Por qué funciona así</h4><p>Los datos guardados sobreviven a tu código nuevo y llegan con la forma vieja.</p>
+<h4>Para qué se usa en la vida real</h4><p>localStorage, exportaciones, APIs públicas y jsonb antiguo.</p>
+<h4>Error común</h4><div class="err">Cambiar la forma y suponer que nadie tenía datos guardados.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Versión dentro del dato; migración al leer.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Errores, depuración y producción</h2><div class="codebox"><pre>try{ return JSON.parse(texto) }
+catch(e){ console.error(&#39;JSON inválido&#39;,e.message); return null }</pre></div>
+<h4>Qué es</h4><p>Atrapar el SyntaxError, mirar posición y contexto, y decidir un plan B.</p>
+<h4>Por qué funciona así</h4><p>Casi todo fallo es texto que no era JSON: HTML de error, corte o coma.</p>
+<h4>Para qué se usa en la vida real</h4><p>APIs caídas, archivos editados a mano y datos corruptos reales.</p>
+<h4>Error común</h4><div class="err">Esconder el error y seguir con datos inventados en silencio.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Mira el texto crudo antes de culpar al parser.</b></div>
+</article>
+<h2>Sigue aprendiendo</h2>
+<nav class="row"><a class="pill" href="aprender-html.html">HTML</a><a class="pill" href="aprender-css.html">CSS</a><a class="pill" href="aprender-javascript.html">JavaScript</a><a class="pill" href="aprender-jsx.html">JSX</a><a class="pill" href="aprender-react.html">React</a><a class="pill" href="aprender-xml.html">XML</a><a class="pill" href="aprender-mjs.html">.mjs</a><a class="pill" href="aprender-supabase.html">Supabase</a><a class="pill" href="aprender-git-github.html">Git · GitHub</a><a class="pill" href="aprender-brevo.html">Brevo</a></nav>
+</section></main>
+<footer><div class="wrap"><p>CódigoVivo — gratis, sin cuenta, en español e inglés.</p></div></footer>
+</body></html>

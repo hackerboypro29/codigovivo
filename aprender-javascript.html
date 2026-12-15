@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aprende JavaScript desde cero — lecciones, prácticas y editor en vivo | CódigoVivo</title>
-<meta name="description" content="Datos, funciones, DOM, eventos, arrays y código asíncrono que hace vivir la página. 12 lecciones con el porqué de cada patrón y 2176 prácticas con explicación al instante. Gratis y sin cuenta.">
+<meta name="description" content="Datos, funciones, DOM, eventos, arrays y código asíncrono que hace vivir la página. 20 lecciones con el porqué de cada patrón y 2224 prácticas con explicación al instante. Gratis y sin cuenta.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/aprender-javascript.html">
 <link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-javascript.html">
 <link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-javascript.html">
 <link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-javascript.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Aprende JavaScript desde cero — lecciones, prácticas y editor en vivo | CódigoVivo">
-<meta property="og:description" content="Datos, funciones, DOM, eventos, arrays y código asíncrono que hace vivir la página. 12 lecciones con el porqué de cada patrón y 2176 prácticas con explicación al instante. Gratis y sin cuenta."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/aprender-javascript.html">
+<meta property="og:description" content="Datos, funciones, DOM, eventos, arrays y código asíncrono que hace vivir la página. 20 lecciones con el porqué de cada patrón y 2224 prácticas con explicación al instante. Gratis y sin cuenta."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/aprender-javascript.html">
 <meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./assets/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Aprende JavaScript desde cero — lecciones, prácticas y editor en vivo | CódigoVivo","description":"Datos, funciones, DOM, eventos, arrays y código asíncrono que hace vivir la página. 12 lecciones con el porqué de cada patrón y 2176 prácticas con explicación al instante. Gratis y sin cuenta.","url":"https://hackerboypro29.github.io/codigovivo/aprender-javascript.html","inLanguage":"es","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Aprende JavaScript desde cero — lecciones, prácticas y editor en vivo | CódigoVivo","description":"Datos, funciones, DOM, eventos, arrays y código asíncrono que hace vivir la página. 20 lecciones con el porqué de cada patrón y 2224 prácticas con explicación al instante. Gratis y sin cuenta.","url":"https://hackerboypro29.github.io/codigovivo/aprender-javascript.html","inLanguage":"es","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
 </head>
 <body><header class="top"><div class="wrap topin"><a class="logo" href="./"><img src="./assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
 <nav class="main" style="display:flex"><a href="./#aprender/js">Aprender</a><a href="./#practicas/js">Prácticas</a><a href="./#editor">Editor en vivo</a><a href="https://hackerboypro29.github.io/codigovivo/en/learn-javascript.html">EN</a></nav></div></header>
 <main class="wrap"><section class="block">
-<span class="eyebrow"><span class="dot"></span>12 lecciones · 2176 prácticas</span>
+<span class="eyebrow"><span class="dot"></span>20 lecciones · 2224 prácticas</span>
 <h1>Aprende <span class="grad">JavaScript</span> entendiendo el porqué</h1>
 <p class="lead">Datos, funciones, DOM, eventos, arrays y código asíncrono que hace vivir la página.</p>
 <div class="cta"><a class="btn" href="./#aprender/js">Empezar las lecciones</a>
@@ -73,6 +73,15 @@ precio(100); // 121</pre></div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Verbo + cosa: calcularTotal, pintarLista.</b></div>
 </article>
 <article class="card detail" style="margin:1rem 0">
+<h2>Números y Math sin sorpresas</h2><div class="codebox"><pre>Math.round(19.995*100)/100;
+Number.isInteger(4.0); (0.1+0.2).toFixed(2)</pre></div>
+<h4>Qué es</h4><p>Decimales binarios, redondeo, enteros y límites seguros.</p>
+<h4>Por qué funciona así</h4><p>0.1 no existe exacto en binario; el dinero se cuenta en centavos enteros.</p>
+<h4>Para qué se usa en la vida real</h4><p>Precios, porcentajes, notas y contadores fiables.</p>
+<h4>Error común</h4><div class="err">Comparar 0.1+0.2 === 0.3 y culpar a JavaScript.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Dinero en centavos; mostrar con toFixed o Intl.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
 <h2>Arrays</h2><div class="codebox"><pre>const notas=[8,10,7];
 notas[0]; notas.length; [...notas,9];</pre></div>
 <h4>Qué es</h4><p>Listas ordenadas que empiezan en el índice 0.</p>
@@ -110,6 +119,52 @@ el.textContent=&#39;121 €&#39;;</pre></div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Evento → datos → pintar, en ese orden.</b></div>
 </article>
 <article class="card detail" style="margin:1rem 0">
+<h2>Fechas e Intl</h2><div class="codebox"><pre>new Intl.DateTimeFormat(&#39;es&#39;,{dateStyle:&#39;long&#39;}).format(new Date());
+new Intl.NumberFormat(&#39;es&#39;,{style:&#39;currency&#39;,currency:&#39;USD&#39;}).format(19.99)</pre></div>
+<h4>Qué es</h4><p>Fechas como instantes y formato humano según idioma y región.</p>
+<h4>Por qué funciona así</h4><p>Guardas un instante UTC y cada persona lo ve en su zona y formato.</p>
+<h4>Para qué se usa en la vida real</h4><p>Citas, precios, listas ordenadas y textos bilingües.</p>
+<h4>Error común</h4><div class="err">Guardar la fecha ya formateada y perder la zona horaria.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Guarda el instante; formatea al pintar.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Set y Map</h2><div class="codebox"><pre>const unicos=[...new Set(temas)];
+const porId=new Map(cursos.map(c=&gt;[c.id,c]));</pre></div>
+<h4>Qué es</h4><p>Set guarda valores sin repetir; Map busca por cualquier clave.</p>
+<h4>Por qué funciona así</h4><p>Buscar en Map no recorre la lista entera como find en un bucle.</p>
+<h4>Para qué se usa en la vida real</h4><p>Quitar duplicados, índices por id y contadores por clave.</p>
+<h4>Error común</h4><div class="err">Usar arrays con includes dentro de otro bucle grande.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Únicos, Set; por clave, Map.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Scope y closures</h2><div class="codebox"><pre>function contador(){let n=0;return ()=&gt;++n}
+const subir=contador();</pre></div>
+<h4>Qué es</h4><p>Una función recuerda las variables del sitio donde nació.</p>
+<h4>Por qué funciona así</h4><p>El closure mantiene viva esa mochila aunque la función externa terminó.</p>
+<h4>Para qué se usa en la vida real</h4><p>Contadores, estado privado, debounce y hooks de React.</p>
+<h4>Error común</h4><div class="err">Esperar que un closure vea el valor nuevo de otra copia.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>La función lleva su mochila de nacimiento.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Clases y prototipos</h2><div class="codebox"><pre>class Curso{constructor(titulo){this.titulo=titulo}
+ saludar(){return &#39;Curso: &#39;+this.titulo}}</pre></div>
+<h4>Qué es</h4><p>Moldes con constructor y métodos compartidos por prototipo.</p>
+<h4>Por qué funciona así</h4><p>Los métodos viven una vez en el prototipo, no copiados en cada objeto.</p>
+<h4>Para qué se usa en la vida real</h4><p>Errores propios, clientes de API y modelos con comportamiento.</p>
+<h4>Error común</h4><div class="err">Perder this al pasar un método suelto como callback.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Datos en la instancia; métodos en el prototipo.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>URL, búsqueda e historial</h2><div class="codebox"><pre>const u=new URL(location.href);
+u.searchParams.set(&#39;tema&#39;,&#39;json&#39;);
+history.replaceState(null,&#39;&#39;,u);</pre></div>
+<h4>Qué es</h4><p>Leer y escribir la dirección como datos, sin recargar la página.</p>
+<h4>Por qué funciona así</h4><p>La URL es estado compartible: quien recibe el enlace ve lo mismo.</p>
+<h4>Para qué se usa en la vida real</h4><p>Filtros, pestañas, búsquedas y enlaces profundos.</p>
+<h4>Error común</h4><div class="err">Partir la URL con split y expresiones frágiles.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Si se puede compartir, va en la URL.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
 <h2>map, filter, reduce, find</h2><div class="codebox"><pre>items.filter(i=&gt;i.ok).map(i=&gt;i.nombre)
 precios.reduce((s,p)=&gt;s+p,0);</pre></div>
 <h4>Qué es</h4><p>Transformar listas declarando la intención.</p>
@@ -138,8 +193,25 @@ import { total } from &#39;./precios.js&#39;;</pre></div>
 <h4>Error común</h4><div class="err">Un archivo de 4.000 líneas.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Un archivo, una responsabilidad, un nombre claro.</b></div>
 </article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Promesas en paralelo</h2><div class="codebox"><pre>const [a,b]=await Promise.all([cargarCursos(),cargarPerfil()]);</pre></div>
+<h4>Qué es</h4><p>Promise.all, allSettled y race para esperar varias cosas a la vez.</p>
+<h4>Por qué funciona así</h4><p>En serie sumas esperas; en paralelo manda la más lenta.</p>
+<h4>Para qué se usa en la vida real</h4><p>Paneles que cargan fuentes independientes y tiempos límite.</p>
+<h4>Error común</h4><div class="err">await tras await de pedidos que no dependen entre sí.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Independiente, en paralelo; dependiente, en serie.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Debounce y throttle</h2><div class="codebox"><pre>let t; entrada.addEventListener(&#39;input&#39;,e=&gt;{clearTimeout(t);
+ t=setTimeout(()=&gt;buscar(e.target.value),300)});</pre></div>
+<h4>Qué es</h4><p>Esperar a que la persona pare, o limitar cuántas veces corre algo.</p>
+<h4>Por qué funciona así</h4><p>Cada tecla no merece una petición; la última pausa sí.</p>
+<h4>Para qué se usa en la vida real</h4><p>Buscadores, autoguardado, scroll y redimensiones.</p>
+<h4>Error común</h4><div class="err">Llamar a la API en cada tecla sin cancelar lo anterior.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Debounce espera silencio; throttle pone ritmo.</b></div>
+</article>
 <h2>Sigue aprendiendo</h2>
-<nav class="row"><a class="pill" href="aprender-html.html">HTML</a><a class="pill" href="aprender-css.html">CSS</a><a class="pill" href="aprender-jsx.html">JSX</a><a class="pill" href="aprender-react.html">React</a><a class="pill" href="aprender-xml.html">XML</a><a class="pill" href="aprender-mjs.html">.mjs</a><a class="pill" href="aprender-supabase.html">Supabase</a><a class="pill" href="aprender-git-github.html">Git · GitHub</a><a class="pill" href="aprender-brevo.html">Brevo</a></nav>
+<nav class="row"><a class="pill" href="aprender-html.html">HTML</a><a class="pill" href="aprender-css.html">CSS</a><a class="pill" href="aprender-json.html">JSON · .json</a><a class="pill" href="aprender-jsx.html">JSX</a><a class="pill" href="aprender-react.html">React</a><a class="pill" href="aprender-xml.html">XML</a><a class="pill" href="aprender-mjs.html">.mjs</a><a class="pill" href="aprender-supabase.html">Supabase</a><a class="pill" href="aprender-git-github.html">Git · GitHub</a><a class="pill" href="aprender-brevo.html">Brevo</a></nav>
 </section></main>
 <footer><div class="wrap"><p>CódigoVivo — gratis, sin cuenta, en español e inglés.</p></div></footer>
 </body></html>

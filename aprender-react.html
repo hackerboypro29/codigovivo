@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aprende React desde cero — lecciones, prácticas y editor en vivo | CódigoVivo</title>
-<meta name="description" content="Componentes, estado, efectos, formularios, datos y arquitectura de aplicaciones reales. 12 lecciones con el porqué de cada patrón y 1032 prácticas con explicación al instante. Gratis y sin cuenta.">
+<meta name="description" content="Componentes, estado, efectos, formularios, datos y arquitectura de aplicaciones reales. 20 lecciones con el porqué de cada patrón y 1080 prácticas con explicación al instante. Gratis y sin cuenta.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/aprender-react.html">
 <link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-react.html">
 <link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-react.html">
 <link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-react.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Aprende React desde cero — lecciones, prácticas y editor en vivo | CódigoVivo">
-<meta property="og:description" content="Componentes, estado, efectos, formularios, datos y arquitectura de aplicaciones reales. 12 lecciones con el porqué de cada patrón y 1032 prácticas con explicación al instante. Gratis y sin cuenta."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/aprender-react.html">
+<meta property="og:description" content="Componentes, estado, efectos, formularios, datos y arquitectura de aplicaciones reales. 20 lecciones con el porqué de cada patrón y 1080 prácticas con explicación al instante. Gratis y sin cuenta."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/aprender-react.html">
 <meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./assets/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Aprende React desde cero — lecciones, prácticas y editor en vivo | CódigoVivo","description":"Componentes, estado, efectos, formularios, datos y arquitectura de aplicaciones reales. 12 lecciones con el porqué de cada patrón y 1032 prácticas con explicación al instante. Gratis y sin cuenta.","url":"https://hackerboypro29.github.io/codigovivo/aprender-react.html","inLanguage":"es","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Aprende React desde cero — lecciones, prácticas y editor en vivo | CódigoVivo","description":"Componentes, estado, efectos, formularios, datos y arquitectura de aplicaciones reales. 20 lecciones con el porqué de cada patrón y 1080 prácticas con explicación al instante. Gratis y sin cuenta.","url":"https://hackerboypro29.github.io/codigovivo/aprender-react.html","inLanguage":"es","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
 </head>
 <body><header class="top"><div class="wrap topin"><a class="logo" href="./"><img src="./assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
 <nav class="main" style="display:flex"><a href="./#aprender/react">Aprender</a><a href="./#practicas/react">Prácticas</a><a href="./#editor">Editor en vivo</a><a href="https://hackerboypro29.github.io/codigovivo/en/learn-react.html">EN</a></nav></div></header>
 <main class="wrap"><section class="block">
-<span class="eyebrow"><span class="dot"></span>12 lecciones · 1032 prácticas</span>
+<span class="eyebrow"><span class="dot"></span>20 lecciones · 1080 prácticas</span>
 <h1>Aprende <span class="grad">React</span> entendiendo el porqué</h1>
 <p class="lead">Componentes, estado, efectos, formularios, datos y arquitectura de aplicaciones reales.</p>
 <div class="cta"><a class="btn" href="./#aprender/react">Empezar las lecciones</a>
@@ -62,6 +62,15 @@
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Si depende de antes, usa función.</b></div>
 </article>
 <article class="card detail" style="margin:1rem 0">
+<h2>Subir el estado</h2><div class="codebox"><pre>// el buscador y la lista comparten &#39;texto&#39;:
+// el estado vive en el padre común</pre></div>
+<h4>Qué es</h4><p>Mover el estado al ancestro común de quienes lo necesitan.</p>
+<h4>Por qué funciona así</h4><p>Una sola fuente evita dos copias que se desincronizan.</p>
+<h4>Para qué se usa en la vida real</h4><p>Buscador con lista, pestañas y formularios por pasos.</p>
+<h4>Error común</h4><div class="err">Sincronizar hermanos con efectos que se persiguen.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>¿Quiénes lo leen? Su padre común lo guarda.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
 <h2>Estado con arrays y objetos</h2><div class="codebox"><pre>setItems(xs=&gt;[...xs,nuevo]);
 setUser(u=&gt;({...u,nombre:&#39;Ana&#39;}));</pre></div>
 <h4>Qué es</h4><p>Copias nuevas en vez de mutar lo guardado.</p>
@@ -94,6 +103,32 @@ if(error) return &lt;p&gt;{error}&lt;/p&gt;;</pre></div>
 <h4>Para qué se usa en la vida real</h4><p>Toda app con API o Supabase.</p>
 <h4>Error común</h4><div class="err">Pantalla blanca mientras carga.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Cargando, error, datos: el trío de la red.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Estado derivado, no duplicado</h2><div class="codebox"><pre>const visibles=cursos.filter(c=&gt;c.titulo.includes(texto));
+// sin useState ni useEffect para visibles</pre></div>
+<h4>Qué es</h4><p>Calcular al pintar lo que sale de props y estado existentes.</p>
+<h4>Por qué funciona así</h4><p>Lo derivado guardado en estado se queda viejo en cuanto algo cambia.</p>
+<h4>Para qué se usa en la vida real</h4><p>Filtros, totales, nombres completos y validaciones.</p>
+<h4>Error común</h4><div class="err">Un useEffect que copia props a estado en cada cambio.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Si se puede calcular, no se guarda.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>useRef y el DOM</h2><div class="codebox"><pre>const entrada=useRef(null);
+&lt;button onClick={()=&gt;entrada.current?.focus()}&gt;Buscar&lt;/button&gt;</pre></div>
+<h4>Qué es</h4><p>Una caja mutable que no repinta: nodos, temporizadores y valores previos.</p>
+<h4>Por qué funciona así</h4><p>Cambiar un ref no avisa a React; por eso no sirve para pintar.</p>
+<h4>Para qué se usa en la vida real</h4><p>Enfocar, medir, desplazar y guardar ids de intervalo.</p>
+<h4>Error común</h4><div class="err">Guardar en un ref lo que la pantalla debe mostrar.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Se pinta, estado; solo se recuerda, ref.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>key para reiniciar estado</h2><div class="codebox"><pre>&lt;Formulario key={usuarioId} usuario={usuario}/&gt;</pre></div>
+<h4>Qué es</h4><p>Cambiar la key le dice a React que es otra pieza y empieza de cero.</p>
+<h4>Por qué funciona así</h4><p>La identidad manda: misma key conserva estado, otra lo descarta.</p>
+<h4>Para qué se usa en la vida real</h4><p>Cambiar de usuario, de documento o reiniciar un juego.</p>
+<h4>Error común</h4><div class="err">Limpiar diez estados a mano en un efecto.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Otra identidad, otra key.</b></div>
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Context</h2><div class="codebox"><pre>const Tema=createContext(&#39;oscuro&#39;);
@@ -130,8 +165,45 @@ function reducer(estado,accion){ switch(accion.type){…} }</pre></div>
 <h4>Error común</h4><div class="err">Toda la lógica dentro de App.jsx.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Página orquesta, componente pinta, lib calcula.</b></div>
 </article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Hooks propios</h2><div class="codebox"><pre>function useLocal(clave,inicial){const [v,setV]=useState(()=&gt;leer(clave,inicial));
+ useEffect(()=&gt;localStorage.setItem(clave,JSON.stringify(v)),[clave,v]);return [v,setV]}</pre></div>
+<h4>Qué es</h4><p>Extraer lógica con estado a una función use… reutilizable.</p>
+<h4>Por qué funciona así</h4><p>Se comparte el comportamiento, no el estado: cada llamada tiene el suyo.</p>
+<h4>Para qué se usa en la vida real</h4><p>Datos locales, media queries, formularios y peticiones.</p>
+<h4>Error común</h4><div class="err">Llamar hooks en condiciones o dentro de bucles.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Misma lógica dos veces, hook propio.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>lazy y Suspense</h2><div class="codebox"><pre>const Panel=lazy(()=&gt;import(&#39;./Panel.jsx&#39;));
+&lt;Suspense fallback={&lt;p&gt;Cargando…&lt;/p&gt;}&gt;&lt;Panel/&gt;&lt;/Suspense&gt;</pre></div>
+<h4>Qué es</h4><p>Cargar código pesado solo cuando la pantalla lo pide.</p>
+<h4>Por qué funciona así</h4><p>El paquete inicial baja y la primera pintura llega antes.</p>
+<h4>Para qué se usa en la vida real</h4><p>Rutas, editores, gráficas y paneles de administración.</p>
+<h4>Error común</h4><div class="err">Partir en pedazos tan pequeños que mandan las peticiones.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Pesado y tardío, lazy con fallback honesto.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Límites de error</h2><div class="codebox"><pre>&lt;LimiteDeError fallback={&lt;p&gt;Algo falló aquí&lt;/p&gt;}&gt;
+ &lt;Grafica/&gt;
+&lt;/LimiteDeError&gt;</pre></div>
+<h4>Qué es</h4><p>Una cerca que atrapa el fallo de un subárbol y pinta un plan B.</p>
+<h4>Por qué funciona así</h4><p>Sin cerca, un componente roto se lleva la app entera a blanco.</p>
+<h4>Para qué se usa en la vida real</h4><p>Gráficas, widgets externos y secciones independientes.</p>
+<h4>Error común</h4><div class="err">Esperar que atrape errores de eventos o de fetch solo.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Falla la pieza, no la página.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Probar componentes</h2><div class="codebox"><pre>// pintar, buscar por rol, teclear, afirmar lo visible:
+// getByRole(&#39;button&#39;,{name:&#39;Guardar&#39;})</pre></div>
+<h4>Qué es</h4><p>Probar como persona: roles, texto y acciones, no entrañas.</p>
+<h4>Por qué funciona así</h4><p>Si la prueba usa el rol, también comprueba la accesibilidad.</p>
+<h4>Para qué se usa en la vida real</h4><p>Formularios, estados de error y flujos que no deben romperse.</p>
+<h4>Error común</h4><div class="err">Afirmar clases internas que cambian con cada rediseño.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Busca por rol; afirma lo que se ve.</b></div>
+</article>
 <h2>Sigue aprendiendo</h2>
-<nav class="row"><a class="pill" href="aprender-html.html">HTML</a><a class="pill" href="aprender-css.html">CSS</a><a class="pill" href="aprender-javascript.html">JavaScript</a><a class="pill" href="aprender-jsx.html">JSX</a><a class="pill" href="aprender-xml.html">XML</a><a class="pill" href="aprender-mjs.html">.mjs</a><a class="pill" href="aprender-supabase.html">Supabase</a><a class="pill" href="aprender-git-github.html">Git · GitHub</a><a class="pill" href="aprender-brevo.html">Brevo</a></nav>
+<nav class="row"><a class="pill" href="aprender-html.html">HTML</a><a class="pill" href="aprender-css.html">CSS</a><a class="pill" href="aprender-javascript.html">JavaScript</a><a class="pill" href="aprender-json.html">JSON · .json</a><a class="pill" href="aprender-jsx.html">JSX</a><a class="pill" href="aprender-xml.html">XML</a><a class="pill" href="aprender-mjs.html">.mjs</a><a class="pill" href="aprender-supabase.html">Supabase</a><a class="pill" href="aprender-git-github.html">Git · GitHub</a><a class="pill" href="aprender-brevo.html">Brevo</a></nav>
 </section></main>
 <footer><div class="wrap"><p>CódigoVivo — gratis, sin cuenta, en español e inglés.</p></div></footer>
 </body></html>

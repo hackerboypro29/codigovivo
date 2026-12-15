@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aprende Brevo desde cero — lecciones, prácticas y editor en vivo | CódigoVivo</title>
-<meta name="description" content="Correos transaccionales y de Auth con dominio verificado, plantillas, eventos y secretos en el servidor. 12 lecciones con el porqué de cada patrón y 624 prácticas con explicación al instante. Gratis y sin cuenta.">
+<meta name="description" content="Correos transaccionales y de Auth con dominio verificado, plantillas, eventos y secretos en el servidor. 20 lecciones con el porqué de cada patrón y 672 prácticas con explicación al instante. Gratis y sin cuenta.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/aprender-brevo.html">
 <link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-brevo.html">
 <link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-brevo.html">
 <link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-brevo.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Aprende Brevo desde cero — lecciones, prácticas y editor en vivo | CódigoVivo">
-<meta property="og:description" content="Correos transaccionales y de Auth con dominio verificado, plantillas, eventos y secretos en el servidor. 12 lecciones con el porqué de cada patrón y 624 prácticas con explicación al instante. Gratis y sin cuenta."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/aprender-brevo.html">
+<meta property="og:description" content="Correos transaccionales y de Auth con dominio verificado, plantillas, eventos y secretos en el servidor. 20 lecciones con el porqué de cada patrón y 672 prácticas con explicación al instante. Gratis y sin cuenta."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/aprender-brevo.html">
 <meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./assets/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Aprende Brevo desde cero — lecciones, prácticas y editor en vivo | CódigoVivo","description":"Correos transaccionales y de Auth con dominio verificado, plantillas, eventos y secretos en el servidor. 12 lecciones con el porqué de cada patrón y 624 prácticas con explicación al instante. Gratis y sin cuenta.","url":"https://hackerboypro29.github.io/codigovivo/aprender-brevo.html","inLanguage":"es","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Aprende Brevo desde cero — lecciones, prácticas y editor en vivo | CódigoVivo","description":"Correos transaccionales y de Auth con dominio verificado, plantillas, eventos y secretos en el servidor. 20 lecciones con el porqué de cada patrón y 672 prácticas con explicación al instante. Gratis y sin cuenta.","url":"https://hackerboypro29.github.io/codigovivo/aprender-brevo.html","inLanguage":"es","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
 </head>
 <body><header class="top"><div class="wrap topin"><a class="logo" href="./"><img src="./assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
 <nav class="main" style="display:flex"><a href="./#aprender/brevo">Aprender</a><a href="./#practicas/brevo">Prácticas</a><a href="./#editor">Editor en vivo</a><a href="https://hackerboypro29.github.io/codigovivo/en/learn-brevo.html">EN</a></nav></div></header>
 <main class="wrap"><section class="block">
-<span class="eyebrow"><span class="dot"></span>12 lecciones · 624 prácticas</span>
+<span class="eyebrow"><span class="dot"></span>20 lecciones · 672 prácticas</span>
 <h1>Aprende <span class="grad">Brevo</span> entendiendo el porqué</h1>
 <p class="lead">Correos transaccionales y de Auth con dominio verificado, plantillas, eventos y secretos en el servidor.</p>
 <div class="cta"><a class="btn" href="./#aprender/brevo">Empezar las lecciones</a>
@@ -72,6 +72,23 @@ const r=await fetch(&#39;https://api.brevo.com/v3/smtp/email&#39;,{
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Si el usuario puede ver el código, ahí no va la llave.</b></div>
 </article>
 <article class="card detail" style="margin:1rem 0">
+<h2>Asunto y preheader</h2><div class="codebox"><pre>// Asunto: Tu curso de JSON ya está listo
+// Preheader: 20 lecciones y prácticas nuevas</pre></div>
+<h4>Qué es</h4><p>Las dos líneas que deciden si el correo se abre.</p>
+<h4>Por qué funciona así</h4><p>La bandeja muestra asunto y el comienzo del texto si no das preheader.</p>
+<h4>Para qué se usa en la vida real</h4><p>Bienvenidas, avisos y novedades que sí se leen.</p>
+<h4>Error común</h4><div class="err">Asuntos con gritos, emojis en fila y promesas falsas.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Asunto promete; preheader completa.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Texto plano junto al HTML</h2><div class="codebox"><pre>{subject:&#39;Hola&#39;, htmlContent:&#39;&lt;p&gt;Hola&lt;/p&gt;&#39;, textContent:&#39;Hola&#39;}</pre></div>
+<h4>Qué es</h4><p>La misma carta en HTML y en texto, para cada cliente y filtro.</p>
+<h4>Por qué funciona así</h4><p>Algunos lectores y filtros desconfían de un correo solo imagen o solo HTML.</p>
+<h4>Para qué se usa en la vida real</h4><p>Accesibilidad, relojes, clientes estrictos y mejor entrega.</p>
+<h4>Error común</h4><div class="err">Mandar una imagen gigante sin una palabra de texto.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Dos versiones, mismo mensaje.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
 <h2>Secretos y entorno</h2><div class="codebox"><pre>if(!process.env.BREVO_API_KEY) throw new Error(&#39;Falta BREVO_API_KEY&#39;);
 // local: .env ignorado por Git
 // producción: secretos del servidor o de GitHub</pre></div>
@@ -113,6 +130,38 @@ const r=await fetch(&#39;https://api.brevo.com/v3/smtp/email&#39;,{
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Datos malos no se reintentan; red mala, con pausa y misma clave.</b></div>
 </article>
 <article class="card detail" style="margin:1rem 0">
+<h2>HTML de correo sin lágrimas</h2><div class="codebox"><pre>&lt;table role=&quot;presentation&quot; width=&quot;100%&quot;&gt;&lt;tr&gt;&lt;td style=&quot;padding:24px;font-family:Arial&quot;&gt;Hola&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</pre></div>
+<h4>Qué es</h4><p>Tablas, estilos en línea y ancho contenido, como pide el correo.</p>
+<h4>Por qué funciona así</h4><p>Cada cliente de correo recorta CSS distinto; lo en línea sobrevive.</p>
+<h4>Para qué se usa en la vida real</h4><p>Plantillas que se ven bien en Gmail, Outlook y móvil.</p>
+<h4>Error común</h4><div class="err">Pegar el CSS moderno de tu web y esperar Grid en Outlook.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Correo es 2005 con buen gusto.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Correos accesibles</h2><div class="codebox"><pre>&lt;html lang=&quot;es&quot;&gt;&lt;body&gt;&lt;h1&gt;Hola&lt;/h1&gt;&lt;img alt=&quot;Curso de JSON&quot; src=&quot;portada.png&quot;&gt;&lt;/body&gt;&lt;/html&gt;</pre></div>
+<h4>Qué es</h4><p>Idioma, encabezados, alt y contraste también dentro del correo.</p>
+<h4>Por qué funciona así</h4><p>Un lector de pantalla lee la carta como una página pequeña.</p>
+<h4>Para qué se usa en la vida real</h4><p>Personas con lector, modo oscuro e imágenes bloqueadas.</p>
+<h4>Error común</h4><div class="err">Texto importante solo dentro de la imagen.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Si la imagen no carga, la carta se entiende igual.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Adjuntos con medida</h2><div class="codebox"><pre>{attachment:[{name:&#39;recibo.pdf&#39;, content: base64DelPdf}]}</pre></div>
+<h4>Qué es</h4><p>Archivos en base64 o por URL, pequeños y esperados.</p>
+<h4>Por qué funciona así</h4><p>Base64 engorda un tercio y los filtros miran mal lo inesperado.</p>
+<h4>Para qué se usa en la vida real</h4><p>Recibos, certificados e informes que la persona pidió.</p>
+<h4>Error común</h4><div class="err">Adjuntar el vídeo entero en vez de un enlace.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Pequeño y pedido, adjunto; grande, enlace.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Una llamada, muchas versiones</h2><div class="codebox"><pre>{templateId:12, messageVersions:[{to:[{email:a}],params:{nombre:&#39;Ana&#39;}},{to:[{email:b}],params:{nombre:&#39;Luis&#39;}}]}</pre></div>
+<h4>Qué es</h4><p>messageVersions personaliza a cada destinatario en una sola llamada.</p>
+<h4>Por qué funciona así</h4><p>Menos viajes a la API y cada quien recibe sus propios datos.</p>
+<h4>Para qué se usa en la vida real</h4><p>Avisos a un grupo con nombre, curso o enlace propio.</p>
+<h4>Error común</h4><div class="err">Un bucle de mil llamadas sin pausa ni control de errores.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Grupo con datos propios: versiones, no bucle ciego.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
 <h2>Webhooks y eventos</h2><div class="codebox"><pre>// tu servidor recibe el evento, verifica su secreto y responde rápido
 // delivered · opened · clicked · hard_bounce · spam · unsubscribed
 await guardarEvento(evento); // y el trabajo pesado, después</pre></div>
@@ -150,8 +199,24 @@ await guardarEvento(evento); // y el trabajo pesado, después</pre></div>
 <h4>Error común</h4><div class="err">Probar solo el camino feliz con tu propio correo.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Si no lo probaste fallando, no lo probaste.</b></div>
 </article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Leer las métricas</h2><div class="codebox"><pre>// entregados · abiertos · clics · rebotes · bajas · quejas</pre></div>
+<h4>Qué es</h4><p>Qué cuenta cada número y cuál merece acción hoy.</p>
+<h4>Por qué funciona así</h4><p>Las aperturas se inflan con proxies; clics y quejas dicen más.</p>
+<h4>Para qué se usa en la vida real</h4><p>Mejorar asuntos, limpiar listas y detectar un dominio en apuros.</p>
+<h4>Error común</h4><div class="err">Celebrar aperturas mientras suben las quejas.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Clics y quejas mandan; aperturas orientan.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Bajas y supresión</h2><div class="codebox"><pre>// rebote duro o queja → fuera de los próximos envíos, sin discutir</pre></div>
+<h4>Qué es</h4><p>La lista de a quién no escribir más, respetada en cada envío.</p>
+<h4>Por qué funciona así</h4><p>Seguir escribiendo a rebotes y quejas hunde la reputación del dominio.</p>
+<h4>Para qué se usa en la vida real</h4><p>Listas limpias, bajas honradas y envíos que llegan.</p>
+<h4>Error común</h4><div class="err">Reimportar contactos dados de baja como si fueran nuevos.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Una baja es para siempre hasta que vuelvan solos.</b></div>
+</article>
 <h2>Sigue aprendiendo</h2>
-<nav class="row"><a class="pill" href="aprender-html.html">HTML</a><a class="pill" href="aprender-css.html">CSS</a><a class="pill" href="aprender-javascript.html">JavaScript</a><a class="pill" href="aprender-jsx.html">JSX</a><a class="pill" href="aprender-react.html">React</a><a class="pill" href="aprender-xml.html">XML</a><a class="pill" href="aprender-mjs.html">.mjs</a><a class="pill" href="aprender-supabase.html">Supabase</a><a class="pill" href="aprender-git-github.html">Git · GitHub</a></nav>
+<nav class="row"><a class="pill" href="aprender-html.html">HTML</a><a class="pill" href="aprender-css.html">CSS</a><a class="pill" href="aprender-javascript.html">JavaScript</a><a class="pill" href="aprender-json.html">JSON · .json</a><a class="pill" href="aprender-jsx.html">JSX</a><a class="pill" href="aprender-react.html">React</a><a class="pill" href="aprender-xml.html">XML</a><a class="pill" href="aprender-mjs.html">.mjs</a><a class="pill" href="aprender-supabase.html">Supabase</a><a class="pill" href="aprender-git-github.html">Git · GitHub</a></nav>
 </section></main>
 <footer><div class="wrap"><p>CódigoVivo — gratis, sin cuenta, en español e inglés.</p></div></footer>
 </body></html>

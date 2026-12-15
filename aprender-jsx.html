@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aprende JSX desde cero — lecciones, prácticas y editor en vivo | CódigoVivo</title>
-<meta name="description" content="La sintaxis de React: expresiones, props, listas, condiciones y estilos sin miedo. 12 lecciones con el porqué de cada patrón y 1070 prácticas con explicación al instante. Gratis y sin cuenta.">
+<meta name="description" content="La sintaxis de React: expresiones, props, listas, condiciones y estilos sin miedo. 20 lecciones con el porqué de cada patrón y 1118 prácticas con explicación al instante. Gratis y sin cuenta.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/aprender-jsx.html">
 <link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-jsx.html">
 <link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-jsx.html">
 <link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-jsx.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Aprende JSX desde cero — lecciones, prácticas y editor en vivo | CódigoVivo">
-<meta property="og:description" content="La sintaxis de React: expresiones, props, listas, condiciones y estilos sin miedo. 12 lecciones con el porqué de cada patrón y 1070 prácticas con explicación al instante. Gratis y sin cuenta."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/aprender-jsx.html">
+<meta property="og:description" content="La sintaxis de React: expresiones, props, listas, condiciones y estilos sin miedo. 20 lecciones con el porqué de cada patrón y 1118 prácticas con explicación al instante. Gratis y sin cuenta."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/aprender-jsx.html">
 <meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./assets/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Aprende JSX desde cero — lecciones, prácticas y editor en vivo | CódigoVivo","description":"La sintaxis de React: expresiones, props, listas, condiciones y estilos sin miedo. 12 lecciones con el porqué de cada patrón y 1070 prácticas con explicación al instante. Gratis y sin cuenta.","url":"https://hackerboypro29.github.io/codigovivo/aprender-jsx.html","inLanguage":"es","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Aprende JSX desde cero — lecciones, prácticas y editor en vivo | CódigoVivo","description":"La sintaxis de React: expresiones, props, listas, condiciones y estilos sin miedo. 20 lecciones con el porqué de cada patrón y 1118 prácticas con explicación al instante. Gratis y sin cuenta.","url":"https://hackerboypro29.github.io/codigovivo/aprender-jsx.html","inLanguage":"es","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
 </head>
 <body><header class="top"><div class="wrap topin"><a class="logo" href="./"><img src="./assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
 <nav class="main" style="display:flex"><a href="./#aprender/jsx">Aprender</a><a href="./#practicas/jsx">Prácticas</a><a href="./#editor">Editor en vivo</a><a href="https://hackerboypro29.github.io/codigovivo/en/learn-jsx.html">EN</a></nav></div></header>
 <main class="wrap"><section class="block">
-<span class="eyebrow"><span class="dot"></span>12 lecciones · 1070 prácticas</span>
+<span class="eyebrow"><span class="dot"></span>20 lecciones · 1118 prácticas</span>
 <h1>Aprende <span class="grad">JSX</span> entendiendo el porqué</h1>
 <p class="lead">La sintaxis de React: expresiones, props, listas, condiciones y estilos sin miedo.</p>
 <div class="cta"><a class="btn" href="./#aprender/jsx">Empezar las lecciones</a>
@@ -60,6 +60,23 @@
 <h4>Para qué se usa en la vida real</h4><p>Valores dinámicos como barras de progreso.</p>
 <h4>Error común</h4><div class="err">style=&quot;color:red&quot; como en HTML.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Doble llave = JS + objeto.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Espacios y texto en JSX</h2><div class="codebox"><pre>&lt;p&gt;Hola {&#39; &#39;} &lt;strong&gt;{nombre}&lt;/strong&gt; {&#39;—&#39;} bienvenido&lt;/p&gt;</pre></div>
+<h4>Qué es</h4><p>JSX recorta espacios entre líneas; {&#39; &#39;} pone el que necesitas.</p>
+<h4>Por qué funciona así</h4><p>El compilador limpia el aire del formato para no inventar texto.</p>
+<h4>Para qué se usa en la vida real</h4><p>Frases con variables, enlaces y énfasis en varias líneas.</p>
+<h4>Error común</h4><div class="err">Pelear con saltos de línea esperando un espacio.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Espacio que importa, espacio explícito.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>false, null y el cero traicionero</h2><div class="codebox"><pre>{lista.length&gt;0 &amp;&amp; &lt;Lista/&gt;}
+{nota ?? &lt;p&gt;Sin nota&lt;/p&gt;}</pre></div>
+<h4>Qué es</h4><p>false, null y undefined no pintan; el 0 sí se pinta.</p>
+<h4>Por qué funciona así</h4><p>length &amp;&amp; … devuelve 0 cuando está vacío, y React lo muestra.</p>
+<h4>Para qué se usa en la vida real</h4><p>Listas vacías, contadores y mensajes opcionales.</p>
+<h4>Error común</h4><div class="err">Escribir {items.length &amp;&amp; &lt;Lista/&gt;} y ver un 0 suelto.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Condición booleana de verdad: length&gt;0.</b></div>
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Render condicional</h2><div class="codebox"><pre>{usuario ? &lt;Perfil/&gt; : &lt;Entrar/&gt;}
@@ -104,6 +121,39 @@
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Marco reutilizable + contenido libre.</b></div>
 </article>
 <article class="card detail" style="margin:1rem 0">
+<h2>Lógica antes del return</h2><div class="codebox"><pre>const visibles=cursos.filter(c=&gt;c.nivel&lt;=nivel);
+return &lt;ul&gt;{visibles.map(c=&gt;&lt;li key={c.id}&gt;{c.titulo}&lt;/li&gt;)}&lt;/ul&gt;;</pre></div>
+<h4>Qué es</h4><p>Calcular con nombres arriba y dejar el JSX como dibujo legible.</p>
+<h4>Por qué funciona así</h4><p>Un nombre bueno explica la intención que una expresión larga esconde.</p>
+<h4>Para qué se usa en la vida real</h4><p>Filtros, totales, clases condicionales y estados derivados.</p>
+<h4>Error común</h4><div class="err">Anidar ternarios y filtros dentro del JSX hasta no leerse.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Arriba se piensa; en el return se dibuja.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Spread de props con criterio</h2><div class="codebox"><pre>&lt;button {...resto} className={&#39;boton &#39;+clase} disabled={cargando}/&gt;</pre></div>
+<h4>Qué es</h4><p>Pasar el resto de props de golpe, sabiendo qué gana al final.</p>
+<h4>Por qué funciona así</h4><p>Lo escrito después del spread sobrescribe lo que traía.</p>
+<h4>Para qué se usa en la vida real</h4><p>Botones y campos propios que aceptan props del HTML.</p>
+<h4>Error común</h4><div class="err">Regar props desconocidas sobre un div y ensuciar el DOM.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Spread primero; tus reglas después.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>SVG dentro de JSX</h2><div class="codebox"><pre>&lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 12h16&quot; strokeWidth=&quot;2&quot;/&gt;&lt;/svg&gt;</pre></div>
+<h4>Qué es</h4><p>Iconos como componentes con viewBox y atributos en camelCase.</p>
+<h4>Por qué funciona así</h4><p>stroke-width se vuelve strokeWidth porque JSX habla JavaScript.</p>
+<h4>Para qué se usa en la vida real</h4><p>Iconos que cambian de color con currentColor y de tamaño con CSS.</p>
+<h4>Error común</h4><div class="err">Pegar SVG de internet con class y atributos con guiones.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>SVG en JSX: camelCase y currentColor.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>aria-* y data-* en JSX</h2><div class="codebox"><pre>&lt;button aria-expanded={abierto} data-tema=&quot;json&quot;&gt;Temas&lt;/button&gt;</pre></div>
+<h4>Qué es</h4><p>Los atributos con guion de accesibilidad y datos se quedan con guion.</p>
+<h4>Por qué funciona así</h4><p>aria-expanded no es camelCase: es un nombre fijo de la plataforma.</p>
+<h4>Para qué se usa en la vida real</h4><p>Menús anunciados, estados y ganchos para pruebas.</p>
+<h4>Error común</h4><div class="err">Escribir ariaExpanded esperando que React lo traduzca.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>aria y data conservan su guion.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
 <h2>Eventos en JSX</h2><div class="codebox"><pre>&lt;button onClick={()=&gt;guardar(id)}&gt;Guardar&lt;/button&gt;</pre></div>
 <h4>Qué es</h4><p>Manejadores camelCase que reciben funciones.</p>
 <h4>Por qué funciona así</h4><p>React llama tu función cuando ocurre el evento.</p>
@@ -129,8 +179,27 @@
 <h4>Error común</h4><div class="err">componente en minúscula que no pinta.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Mayúscula = mío; minúscula = del navegador.</b></div>
 </article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Children como función</h2><div class="codebox"><pre>&lt;Datos url=&#39;/api/cursos&#39;&gt;
+ {({datos,cargando})=&gt;cargando?&lt;p&gt;Cargando&lt;/p&gt;:&lt;Lista datos={datos}/&gt;}
+&lt;/Datos&gt;</pre></div>
+<h4>Qué es</h4><p>Pasar una función que recibe datos y devuelve el dibujo.</p>
+<h4>Por qué funciona así</h4><p>La pieza dueña de la lógica no impone cómo se ve el resultado.</p>
+<h4>Para qué se usa en la vida real</h4><p>Cargadores, medidas de contenedor y patrones de librería.</p>
+<h4>Error común</h4><div class="err">Usarlo donde una prop normal o un hook se lee mejor.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Lógica mía, dibujo tuyo.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>A qué se compila JSX</h2><div class="codebox"><pre>// &lt;p className=&#39;x&#39;&gt;Hola&lt;/p&gt;  →
+jsx(&#39;p&#39;,{className:&#39;x&#39;,children:&#39;Hola&#39;})</pre></div>
+<h4>Qué es</h4><p>Cada etiqueta se vuelve una llamada que describe un elemento.</p>
+<h4>Por qué funciona así</h4><p>Por eso una expresión, una raíz y llaves para JavaScript.</p>
+<h4>Para qué se usa en la vida real</h4><p>Entender errores del compilador y el runtime automático.</p>
+<h4>Error común</h4><div class="err">Creer que el navegador entiende JSX sin compilar.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>JSX es azúcar sobre llamadas.</b></div>
+</article>
 <h2>Sigue aprendiendo</h2>
-<nav class="row"><a class="pill" href="aprender-html.html">HTML</a><a class="pill" href="aprender-css.html">CSS</a><a class="pill" href="aprender-javascript.html">JavaScript</a><a class="pill" href="aprender-react.html">React</a><a class="pill" href="aprender-xml.html">XML</a><a class="pill" href="aprender-mjs.html">.mjs</a><a class="pill" href="aprender-supabase.html">Supabase</a><a class="pill" href="aprender-git-github.html">Git · GitHub</a><a class="pill" href="aprender-brevo.html">Brevo</a></nav>
+<nav class="row"><a class="pill" href="aprender-html.html">HTML</a><a class="pill" href="aprender-css.html">CSS</a><a class="pill" href="aprender-javascript.html">JavaScript</a><a class="pill" href="aprender-json.html">JSON · .json</a><a class="pill" href="aprender-react.html">React</a><a class="pill" href="aprender-xml.html">XML</a><a class="pill" href="aprender-mjs.html">.mjs</a><a class="pill" href="aprender-supabase.html">Supabase</a><a class="pill" href="aprender-git-github.html">Git · GitHub</a><a class="pill" href="aprender-brevo.html">Brevo</a></nav>
 </section></main>
 <footer><div class="wrap"><p>CódigoVivo — gratis, sin cuenta, en español e inglés.</p></div></footer>
 </body></html>

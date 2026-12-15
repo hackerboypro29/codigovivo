@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aprende Supabase desde cero — lecciones, prácticas y editor en vivo | CódigoVivo</title>
-<meta name="description" content="Postgres, SQL, Auth, RLS, Storage y Realtime para apps con usuarios de verdad. 12 lecciones con el porqué de cada patrón y 1308 prácticas con explicación al instante. Gratis y sin cuenta.">
+<meta name="description" content="Postgres, SQL, Auth, RLS, Storage y Realtime para apps con usuarios de verdad. 20 lecciones con el porqué de cada patrón y 1356 prácticas con explicación al instante. Gratis y sin cuenta.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/aprender-supabase.html">
 <link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-supabase.html">
 <link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-supabase.html">
 <link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-supabase.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Aprende Supabase desde cero — lecciones, prácticas y editor en vivo | CódigoVivo">
-<meta property="og:description" content="Postgres, SQL, Auth, RLS, Storage y Realtime para apps con usuarios de verdad. 12 lecciones con el porqué de cada patrón y 1308 prácticas con explicación al instante. Gratis y sin cuenta."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/aprender-supabase.html">
+<meta property="og:description" content="Postgres, SQL, Auth, RLS, Storage y Realtime para apps con usuarios de verdad. 20 lecciones con el porqué de cada patrón y 1356 prácticas con explicación al instante. Gratis y sin cuenta."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/aprender-supabase.html">
 <meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./assets/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Aprende Supabase desde cero — lecciones, prácticas y editor en vivo | CódigoVivo","description":"Postgres, SQL, Auth, RLS, Storage y Realtime para apps con usuarios de verdad. 12 lecciones con el porqué de cada patrón y 1308 prácticas con explicación al instante. Gratis y sin cuenta.","url":"https://hackerboypro29.github.io/codigovivo/aprender-supabase.html","inLanguage":"es","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Aprende Supabase desde cero — lecciones, prácticas y editor en vivo | CódigoVivo","description":"Postgres, SQL, Auth, RLS, Storage y Realtime para apps con usuarios de verdad. 20 lecciones con el porqué de cada patrón y 1356 prácticas con explicación al instante. Gratis y sin cuenta.","url":"https://hackerboypro29.github.io/codigovivo/aprender-supabase.html","inLanguage":"es","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
 </head>
 <body><header class="top"><div class="wrap topin"><a class="logo" href="./"><img src="./assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
 <nav class="main" style="display:flex"><a href="./#aprender/supabase">Aprender</a><a href="./#practicas/supabase">Prácticas</a><a href="./#editor">Editor en vivo</a><a href="https://hackerboypro29.github.io/codigovivo/en/learn-supabase.html">EN</a></nav></div></header>
 <main class="wrap"><section class="block">
-<span class="eyebrow"><span class="dot"></span>12 lecciones · 1308 prácticas</span>
+<span class="eyebrow"><span class="dot"></span>20 lecciones · 1356 prácticas</span>
 <h1>Aprende <span class="grad">Supabase</span> entendiendo el porqué</h1>
 <p class="lead">Postgres, SQL, Auth, RLS, Storage y Realtime para apps con usuarios de verdad.</p>
 <div class="cta"><a class="btn" href="./#aprender/supabase">Empezar las lecciones</a>
@@ -64,6 +64,15 @@ update tareas set hecha=true where id=$1;</pre></div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Guarda el id; el nombre vive en su tabla.</b></div>
 </article>
 <article class="card detail" style="margin:1rem 0">
+<h2>Restricciones y defaults</h2><div class="codebox"><pre>nivel int not null default 1 check (nivel between 1 and 3),
+correo text unique</pre></div>
+<h4>Qué es</h4><p>Reglas que la base impone a cada fila, venga de donde venga.</p>
+<h4>Por qué funciona así</h4><p>La interfaz se salta; una restricción de Postgres no.</p>
+<h4>Para qué se usa en la vida real</h4><p>Correos únicos, rangos, estados válidos y fechas automáticas.</p>
+<h4>Error común</h4><div class="err">Validar solo en React y confiar en que nadie llama la API.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Regla importante, restricción en la base.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
 <h2>Cliente JavaScript</h2><div class="codebox"><pre>const supabase=createClient(url, llavePublicable);</pre></div>
 <h4>Qué es</h4><p>El puente entre tu app y la API de Supabase.</p>
 <h4>Por qué funciona así</h4><p>La llave publicable identifica el proyecto, no da poderes.</p>
@@ -96,6 +105,41 @@ const {data:{user}}=await supabase.auth.getUser();</pre></div>
 <h4>Para qué se usa en la vida real</h4><p>Datos privados en apps públicas.</p>
 <h4>Error común</h4><div class="err">Activar RLS sin políticas y ver todo vacío.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>RLS encendido + políticas = puerta con llave.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Índices que se notan</h2><div class="codebox"><pre>create index on mensajes (chat_id, creado_en desc);</pre></div>
+<h4>Qué es</h4><p>Un índice ordenado para encontrar filas sin leer la tabla entera.</p>
+<h4>Por qué funciona así</h4><p>Cuesta espacio y escritura; paga en cada lectura filtrada.</p>
+<h4>Para qué se usa en la vida real</h4><p>Chats por fecha, búsquedas por usuario y claves foráneas.</p>
+<h4>Error común</h4><div class="err">Indexar todo por si acaso o nada hasta que duele.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Filtra y ordena junto, índice junto.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Joins y vistas</h2><div class="codebox"><pre>create view cursos_con_autor as
+select c.titulo,p.nombre from cursos c join perfiles p on p.id=c.autor_id;</pre></div>
+<h4>Qué es</h4><p>Cruzar tablas por su relación y guardar la consulta con nombre.</p>
+<h4>Por qué funciona así</h4><p>La vista se consulta como tabla, pero los datos siguen en su sitio.</p>
+<h4>Para qué se usa en la vida real</h4><p>Listas con autor, resúmenes y pantallas de lectura.</p>
+<h4>Error común</h4><div class="err">Copiar el nombre del autor en cada curso y desactualizarlo.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Un dato, un sitio; la vista lo junta.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Paginación y búsqueda</h2><div class="codebox"><pre>supabase.from(&#39;cursos&#39;).select(&#39;*&#39;)
+ .ilike(&#39;titulo&#39;,&#39;%json%&#39;).range(0,19)</pre></div>
+<h4>Qué es</h4><p>Traer páginas con orden estable y buscar en la base, no en el móvil.</p>
+<h4>Por qué funciona así</h4><p>Sin order, dos páginas pueden repetir o perder filas.</p>
+<h4>Para qué se usa en la vida real</h4><p>Catálogos grandes, buscadores y listas infinitas.</p>
+<h4>Error común</h4><div class="err">Descargar todo para filtrar veinte en React.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Orden estable y página pequeña.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Migraciones con la CLI</h2><div class="codebox"><pre>supabase migration new crear_cursos
+supabase db push</pre></div>
+<h4>Qué es</h4><p>Cambios de esquema como archivos SQL versionados en Git.</p>
+<h4>Por qué funciona así</h4><p>El panel no deja historia; la migración se revisa y se repite.</p>
+<h4>Para qué se usa en la vida real</h4><p>Equipos, ambientes y recrear el proyecto desde cero.</p>
+<h4>Error común</h4><div class="err">Tocar producción a mano y no saber qué cambió.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Esquema en archivos, como el código.</b></div>
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Políticas RLS</h2><div class="codebox"><pre>create policy &quot;dueño lee&quot; on public.tareas
@@ -134,8 +178,34 @@ for select using (auth.uid()=user_id);</pre></div>
 <h4>Error común</h4><div class="err">Probar solo como administrador.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Prueba como dueño, como otro y como nadie.</b></div>
 </article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Funciones y RPC</h2><div class="codebox"><pre>const {data}=await supabase.rpc(&#39;resumen_del_usuario&#39;);</pre></div>
+<h4>Qué es</h4><p>Lógica SQL con nombre que el cliente llama como una función.</p>
+<h4>Por qué funciona así</h4><p>Corre junto a los datos y en una transacción, sin viajes de ida y vuelta.</p>
+<h4>Para qué se usa en la vida real</h4><p>Resúmenes, operaciones atómicas y reglas delicadas.</p>
+<h4>Error común</h4><div class="err">security definer sin revisar quién llama.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Muchos viajes o todo-o-nada: RPC.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Triggers con cuidado</h2><div class="codebox"><pre>create trigger al_crear_perfil after insert on auth.users
+for each row execute function public.crear_perfil();</pre></div>
+<h4>Qué es</h4><p>Código que la base corre sola cuando una fila cambia.</p>
+<h4>Por qué funciona así</h4><p>Pasa siempre, también cuando el cliente olvida hacerlo.</p>
+<h4>Para qué se usa en la vida real</h4><p>Perfiles al registrarse, actualizado_en y auditoría.</p>
+<h4>Error común</h4><div class="err">Esconder lógica enorme en triggers que nadie recuerda.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Trigger corto, evidente y probado.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Edge Functions</h2><div class="codebox"><pre>// Deno en el servidor: secretos en el entorno,
+// el navegador solo llama y espera la respuesta</pre></div>
+<h4>Qué es</h4><p>Funciones de servidor junto a Supabase para lo que no puede ir al navegador.</p>
+<h4>Por qué funciona así</h4><p>La clave privada vive en el entorno y nunca viaja al cliente.</p>
+<h4>Para qué se usa en la vida real</h4><p>Correos, pagos, webhooks y APIs con secreto.</p>
+<h4>Error común</h4><div class="err">Llamar la API privada desde React con la clave pegada.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Secreto o confianza: servidor.</b></div>
+</article>
 <h2>Sigue aprendiendo</h2>
-<nav class="row"><a class="pill" href="aprender-html.html">HTML</a><a class="pill" href="aprender-css.html">CSS</a><a class="pill" href="aprender-javascript.html">JavaScript</a><a class="pill" href="aprender-jsx.html">JSX</a><a class="pill" href="aprender-react.html">React</a><a class="pill" href="aprender-xml.html">XML</a><a class="pill" href="aprender-mjs.html">.mjs</a><a class="pill" href="aprender-git-github.html">Git · GitHub</a><a class="pill" href="aprender-brevo.html">Brevo</a></nav>
+<nav class="row"><a class="pill" href="aprender-html.html">HTML</a><a class="pill" href="aprender-css.html">CSS</a><a class="pill" href="aprender-javascript.html">JavaScript</a><a class="pill" href="aprender-json.html">JSON · .json</a><a class="pill" href="aprender-jsx.html">JSX</a><a class="pill" href="aprender-react.html">React</a><a class="pill" href="aprender-xml.html">XML</a><a class="pill" href="aprender-mjs.html">.mjs</a><a class="pill" href="aprender-git-github.html">Git · GitHub</a><a class="pill" href="aprender-brevo.html">Brevo</a></nav>
 </section></main>
 <footer><div class="wrap"><p>CódigoVivo — gratis, sin cuenta, en español e inglés.</p></div></footer>
 </body></html>

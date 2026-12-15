@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn Git · GitHub from scratch — lessons, practice and live editor | CódigoVivo</title>
+<meta name="description" content="Versions, branches, collaboration, publishing and well-kept secrets, without fear of breaking things. 12 lessons with the why behind every pattern and 698 practices with instant explanations. Free, no account.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/en/learn-git-github.html">
+<link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-git-github.html">
+<link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-git-github.html">
+<link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-git-github.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Learn Git · GitHub from scratch — lessons, practice and live editor | CódigoVivo">
+<meta property="og:description" content="Versions, branches, collaboration, publishing and well-kept secrets, without fear of breaking things. 12 lessons with the why behind every pattern and 698 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-git-github.html">
+<meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn Git · GitHub from scratch — lessons, practice and live editor | CódigoVivo","description":"Versions, branches, collaboration, publishing and well-kept secrets, without fear of breaking things. 12 lessons with the why behind every pattern and 698 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-git-github.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+</head>
+<body><header class="top"><div class="wrap topin"><a class="logo" href="../?lang=en"><img src="../assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
+<nav class="main" style="display:flex"><a href="../#aprender/git">Learn</a><a href="../#practicas/git">Practice</a><a href="../#editor">Live editor</a><a href="https://hackerboypro29.github.io/codigovivo/aprender-git-github.html">ES</a></nav></div></header>
+<main class="wrap"><section class="block">
+<span class="eyebrow"><span class="dot"></span>12 lessons · 698 practices</span>
+<h1>Learn <span class="grad">Git · GitHub</span> by understanding the why</h1>
+<p class="lead">Versions, branches, collaboration, publishing and well-kept secrets, without fear of breaking things.</p>
+<div class="cta"><a class="btn" href="../?lang=en#aprender/git">Start the lessons</a>
+<a class="btn ghost" href="../?lang=en#practicas/git">Practice now</a>
+<a class="btn ghost" href="../?lang=en#editor">Editor with live preview</a></div>
+<h2 style="margin-top:2.5rem">The route</h2><p>1) Repo, commit and diff. 2) Branches and conflicts. 3) Remote, PRs and undoing. 4) Actions, Pages and security.</p>
+<h2>Patterns that repeat</h2><ul><li>status says where you are; add chooses; commit saves the photo.</li><li>A branch is a moving label on a commit, not a copy.</li><li>Small commits with one clear reason are easy to review and undo.</li></ul>
+<article class="card detail" style="margin:1rem 0">
+<h2>Repository, init and status</h2><div class="codebox"><pre>git init
+git status   // qué cambió y qué está elegido</pre></div>
+<h4>What it is</h4><p>A folder with memory: Git stores every version in .git.</p>
+<h4>Why it works this way</h4><p>No central server is required; your copy is the whole repo.</p>
+<h4>What it is used for in real life</h4><p>Every project from day one, even solo ones.</p>
+<h4>Common mistake</h4><div class="err">Working for weeks before the first commit.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>When in doubt, git status: it usually names the next step.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Add and commit</h2><div class="codebox"><pre>git add src/precios.mjs
+git commit -m &quot;Calcula el total con impuestos&quot;</pre></div>
+<h4>What it is</h4><p>Choosing changes and saving them as a photo with a message.</p>
+<h4>Why it works this way</h4><p>The staging area lets two fixes become two commits.</p>
+<h4>What it is used for in real life</h4><p>History that reads like the project&#39;s story.</p>
+<h4>Common mistake</h4><div class="err">A giant commit named “changes”.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>One commit, one reason; the message says why.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Log and diff</h2><div class="codebox"><pre>git log --oneline -10
+git diff            // sin preparar
+git diff --staged   // listo para commit</pre></div>
+<h4>What it is</h4><p>Seeing history and comparing versions line by line.</p>
+<h4>Why it works this way</h4><p>Git stores full photos and computes the difference on request.</p>
+<h4>What it is used for in real life</h4><p>Reviewing before saving and hunting when a bug entered.</p>
+<h4>Common mistake</h4><div class="err">Committing without the diff: secrets and noise sneak in that way.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>- is what leaves; + is what enters.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Branches</h2><div class="codebox"><pre>git switch -c correo-bienvenida
+git switch main
+git branch</pre></div>
+<h4>What it is</h4><p>Parallel lines of work that leave the stable code alone.</p>
+<h4>Why it works this way</h4><p>A branch is just a label that moves with each commit.</p>
+<h4>What it is used for in real life</h4><p>New features, experiments and urgent fixes.</p>
+<h4>Common mistake</h4><div class="err">Doing everything on main and never shipping half of it.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Short branch, clear name, deleted when merged.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Merge</h2><div class="codebox"><pre>git switch main
+git merge correo-bienvenida</pre></div>
+<h4>What it is</h4><p>Joining two histories into one, commits intact.</p>
+<h4>Why it works this way</h4><p>Git compares the common ancestor and combines what does not clash.</p>
+<h4>What it is used for in real life</h4><p>Bringing a finished feature into the main line.</p>
+<h4>Common mistake</h4><div class="err">Months-old branches nobody dares to merge.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Merge often and small: pain does not pile up.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Conflicts</h2><div class="codebox"><pre>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+const puerto=3000;
+=======
+const puerto=8080;
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; rama</pre></div>
+<h4>What it is</h4><p>Two people touched the same lines and Git asks for your call.</p>
+<h4>Why it works this way</h4><p>Git marks the clash; you keep the right version and commit.</p>
+<h4>What it is used for in real life</h4><p>Real teamwork without losing anyone&#39;s work.</p>
+<h4>Common mistake</h4><div class="err">Deleting the other block without reading it.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>A conflict is not an error: it is a question with markers.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Remote: push and pull</h2><div class="codebox"><pre>git remote add origin &lt;url-del-repo&gt;
+git push -u origin main
+git pull</pre></div>
+<h4>What it is</h4><p>Syncing your history with the GitHub copy.</p>
+<h4>Why it works this way</h4><p>Push sends your commits; pull brings and merges others&#39;.</p>
+<h4>What it is used for in real life</h4><p>Backup, another computer and collaboration.</p>
+<h4>Common mistake</h4><div class="err">Force pushing over others&#39; work to “fix” a rejection.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Push rejected = pull first, read, then push.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Pull requests</h2><div class="codebox"><pre>git push -u origin correo-bienvenida
+// en GitHub: abrir PR, explicar, pedir revisión</pre></div>
+<h4>What it is</h4><p>Proposing a branch with explanation, review and visible tests.</p>
+<h4>Why it works this way</h4><p>A PR turns a diff into a conversation before merging.</p>
+<h4>What it is used for in real life</h4><p>Teams, open source and your future self reviewing.</p>
+<h4>Common mistake</h4><div class="err">A 3,000-line PR with no description.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Small, with the why on top and how to test it.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Undoing: restore and revert</h2><div class="codebox"><pre>git restore src/app.mjs     // descarta lo no guardado
+git revert &lt;commit&gt;         // commit nuevo que deshace</pre></div>
+<h4>What it is</h4><p>Going back without rewriting shared history.</p>
+<h4>Why it works this way</h4><p>Revert adds an inverse commit; nobody loses their copy.</p>
+<h4>What it is used for in real life</h4><p>Production mistakes and files broken while experimenting.</p>
+<h4>Common mistake</h4><div class="err">reset --hard over already published commits.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Already shared? Revert. Only yours? Restore.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Stash and careful rebase</h2><div class="codebox"><pre>git stash push -m &quot;a medias&quot;
+git stash pop
+git rebase main   // solo ramas sin compartir</pre></div>
+<h4>What it is</h4><p>Shelving half-done work and reordering your own history.</p>
+<h4>Why it works this way</h4><p>Rebase rewrites commits with new hashes: hence only yours.</p>
+<h4>What it is used for in real life</h4><p>Urgent interruptions and clean branches before the PR.</p>
+<h4>Common mistake</h4><div class="err">Rebasing a branch someone already pulled.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Shared history is never rewritten; yours, calmly.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>GitHub Actions and Pages</h2><div class="codebox"><pre># .github/workflows/pruebas.yml
+on: [push]
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps: [ { uses: actions/checkout@v4 }, { run: node --test } ]</pre></div>
+<h4>What it is</h4><p>Robots testing every push and a static site published from the repo.</p>
+<h4>Why it works this way</h4><p>Each push triggers the workflow; Pages serves the chosen branch or folder.</p>
+<h4>What it is used for in real life</h4><p>Automatic tests, builds and your page live for free.</p>
+<h4>Common mistake</h4><div class="err">Publishing untested because “it works on my machine”.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>If you do it on every push, let Actions do it.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Secrets, security and .gitignore</h2><div class="codebox"><pre># .gitignore
+node_modules/
+.env
+*.log
+# la llave real va en los secretos del repo, no en el código</pre></div>
+<h4>What it is</h4><p>What never enters the repo and where real keys live.</p>
+<h4>Why it works this way</h4><p>Git remembers everything: deleting a secret later does not remove it from history.</p>
+<h4>What it is used for in real life</h4><p>Brevo and Supabase keys in Actions without exposing them.</p>
+<h4>Common mistake</h4><div class="err">Pushing .env once and believing deletion is enough.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Exposed secret = rotated; .gitignore from the first commit.</b></div>
+</article>
+<h2>Keep learning</h2>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-brevo.html">Brevo</a></nav>
+</section></main>
+<footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
+</body></html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn XML from scratch — lessons, practice and live editor | CódigoVivo</title>
+<meta name="description" content="Strict documents for sitemaps, feeds, SVG, configuration and data exchange. 12 lessons with the why behind every pattern and 632 practices with instant explanations. Free, no account.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/en/learn-xml.html">
+<link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-xml.html">
+<link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-xml.html">
+<link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-xml.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Learn XML from scratch — lessons, practice and live editor | CódigoVivo">
+<meta property="og:description" content="Strict documents for sitemaps, feeds, SVG, configuration and data exchange. 12 lessons with the why behind every pattern and 632 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-xml.html">
+<meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn XML from scratch — lessons, practice and live editor | CódigoVivo","description":"Strict documents for sitemaps, feeds, SVG, configuration and data exchange. 12 lessons with the why behind every pattern and 632 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-xml.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+</head>
+<body><header class="top"><div class="wrap topin"><a class="logo" href="../?lang=en"><img src="../assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
+<nav class="main" style="display:flex"><a href="../#aprender/xml">Learn</a><a href="../#practicas/xml">Practice</a><a href="../#editor">Live editor</a><a href="https://hackerboypro29.github.io/codigovivo/aprender-xml.html">ES</a></nav></div></header>
+<main class="wrap"><section class="block">
+<span class="eyebrow"><span class="dot"></span>12 lessons · 632 practices</span>
+<h1>Learn <span class="grad">XML</span> by understanding the why</h1>
+<p class="lead">Strict documents for sitemaps, feeds, SVG, configuration and data exchange.</p>
+<div class="cta"><a class="btn" href="../?lang=en#aprender/xml">Start the lessons</a>
+<a class="btn ghost" href="../?lang=en#practicas/xml">Practice now</a>
+<a class="btn ghost" href="../?lang=en#editor">Editor with live preview</a></div>
+<h2 style="margin-top:2.5rem">The route</h2><p>1) Well-formed documents. 2) Attributes and namespaces. 3) Sitemaps, RSS and SVG. 4) Reading, validating and protecting.</p>
+<h2>Patterns that repeat</h2><ul><li>Every opening has its closing: &lt;data&gt;…&lt;/data&gt; or &lt;data/&gt;.</li><li>One root element contains the whole document.</li><li>Element for content; attribute for the short fact describing it.</li></ul>
+<article class="card detail" style="margin:1rem 0">
+<h2>Declaration and well-formed</h2><div class="codebox"><pre>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;catalogo&gt;&lt;curso&gt;HTML&lt;/curso&gt;&lt;/catalogo&gt;</pre></div>
+<h4>What it is</h4><p>The first line declares version and encoding; the rest obeys strict rules.</p>
+<h4>Why it works this way</h4><p>Unlike HTML, XML does not forgive: one error and the parser stops.</p>
+<h4>What it is used for in real life</h4><p>Data files another machine must read without guessing.</p>
+<h4>Common mistake</h4><div class="err">Spaces or text before &lt;?xml, or two root elements.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Well-formed = one root, everything closed, everything quoted.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Elements and nesting</h2><div class="codebox"><pre>&lt;curso&gt;
+ &lt;titulo&gt;CSS&lt;/titulo&gt;
+ &lt;nivel&gt;1&lt;/nivel&gt;
+&lt;/curso&gt;</pre></div>
+<h4>What it is</h4><p>Tags you name and nest like boxes inside boxes.</p>
+<h4>Why it works this way</h4><p>The tree gives meaning: the parent says what each fact belongs to.</p>
+<h4>What it is used for in real life</h4><p>Catalogs, configuration and older service responses.</p>
+<h4>Common mistake</h4><div class="err">Crossing tags: &lt;a&gt;&lt;b&gt;&lt;/a&gt;&lt;/b&gt; is never valid.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>What opens last closes first.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Attributes</h2><div class="codebox"><pre>&lt;curso id=&quot;css&quot; nivel=&quot;1&quot;&gt;CSS&lt;/curso&gt;
+&lt;!-- id describe; el texto es el contenido --&gt;</pre></div>
+<h4>What it is</h4><p>Short facts attached to the tag, always in quotes.</p>
+<h4>Why it works this way</h4><p>An attribute never repeats or holds structure; an element can.</p>
+<h4>What it is used for in real life</h4><p>Identifiers, languages, dates and states.</p>
+<h4>Common mistake</h4><div class="err">Stuffing whole lists into one attribute.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Repeats or grows? Element. Short label? Attribute.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Entities and escaping</h2><div class="codebox"><pre>&lt;nota&gt;Pan &amp;amp; café: 5 &amp;lt; 10&lt;/nota&gt;
+&lt;ejemplo&gt;&lt;![CDATA[ if (a &lt; b) {} ]]&gt;&lt;/ejemplo&gt;</pre></div>
+<h4>What it is</h4><p>Safe ways to write &amp;, &lt; and &gt; without breaking the tree.</p>
+<h4>Why it works this way</h4><p>The parser reads &lt; as a tag; the entity says it is text.</p>
+<h4>What it is used for in real life</h4><p>Titles with symbols and code inside data.</p>
+<h4>Common mistake</h4><div class="err">Pasting user text unescaped.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>&amp;amp; first; CDATA when there is lots of code.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Namespaces</h2><div class="codebox"><pre>&lt;catalogo xmlns=&quot;urn:ejemplo:catalogo&quot;
+ xmlns:img=&quot;urn:ejemplo:imagenes&quot;&gt;
+ &lt;img:foto nombre=&quot;portada&quot;/&gt;&lt;/catalogo&gt;</pre></div>
+<h4>What it is</h4><p>Surnames separating identical tags from different vocabularies.</p>
+<h4>Why it works this way</h4><p>title can belong to a book or a page; the namespace settles it.</p>
+<h4>What it is used for in real life</h4><p>Sitemaps with images, feeds and mixed documents.</p>
+<h4>Common mistake</h4><div class="err">Changing the prefix and thinking meaning changed.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>The URI is the identity; the prefix, just the nickname.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Sitemap for search engines</h2><div class="codebox"><pre>&lt;urlset xmlns=&quot;http://www.sitemaps.org/schemas/sitemap/0.9&quot;&gt;
+ &lt;url&gt;&lt;loc&gt;https://tusitio.com/cursos&lt;/loc&gt;
+ &lt;lastmod&gt;2026-12-14&lt;/lastmod&gt;&lt;/url&gt;
+&lt;/urlset&gt;</pre></div>
+<h4>What it is</h4><p>The official list of pages you want Google to know.</p>
+<h4>Why it works this way</h4><p>Search engines do not guess routes: the sitemap hands them over with dates.</p>
+<h4>What it is used for in real life</h4><p>New sites, many pages and changing content.</p>
+<h4>Common mistake</h4><div class="err">Relative URLs, deleted pages or invented dates.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Only live, absolute pages you want indexed.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>RSS and Atom</h2><div class="codebox"><pre>&lt;rss version=&quot;2.0&quot;&gt;&lt;channel&gt;
+ &lt;title&gt;Novedades&lt;/title&gt;
+ &lt;item&gt;&lt;title&gt;Clase nueva&lt;/title&gt;&lt;guid&gt;clase-9&lt;/guid&gt;&lt;/item&gt;
+&lt;/channel&gt;&lt;/rss&gt;</pre></div>
+<h4>What it is</h4><p>Feeds announcing new content without visiting the page.</p>
+<h4>Why it works this way</h4><p>The reader compares guid and dates to know what is new.</p>
+<h4>What it is used for in real life</h4><p>Blogs, podcasts and your app&#39;s news.</p>
+<h4>Common mistake</h4><div class="err">Changing the guid and republishing everything as new.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Channel = the publication; item = each delivery.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>SVG: drawing in XML</h2><div class="codebox"><pre>&lt;svg viewBox=&quot;0 0 100 100&quot; role=&quot;img&quot; aria-label=&quot;Círculo&quot;&gt;
+ &lt;circle cx=&quot;50&quot; cy=&quot;50&quot; r=&quot;40&quot; fill=&quot;gold&quot;/&gt;&lt;/svg&gt;</pre></div>
+<h4>What it is</h4><p>Graphics described with tags, sharp at any size.</p>
+<h4>Why it works this way</h4><p>No pixels are stored: the browser draws the shapes on the spot.</p>
+<h4>What it is used for in real life</h4><p>Icons, logos, charts and diagrams CSS can color.</p>
+<h4>Common mistake</h4><div class="err">Forgetting viewBox and fighting the scale.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>viewBox is the canvas; width, how big it shows.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Reading XML with DOMParser</h2><div class="codebox"><pre>const doc=new DOMParser().parseFromString(texto,&#39;application/xml&#39;);
+if(doc.querySelector(&#39;parsererror&#39;)) throw new Error(&#39;XML roto&#39;);
+const titulos=[...doc.querySelectorAll(&#39;titulo&#39;)].map(n=&gt;n.textContent);</pre></div>
+<h4>What it is</h4><p>The browser turns XML text into a queryable tree.</p>
+<h4>Why it works this way</h4><p>It is the same DOM as HTML, so querySelector rules here too.</p>
+<h4>What it is used for in real life</h4><p>Importing feeds, catalogs and files users upload.</p>
+<h4>Common mistake</h4><div class="err">Not checking parsererror: failure throws no exception.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Parse, check error, query: in that order.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>XPath and querying</h2><div class="codebox"><pre>//curso[nivel=&#39;1&#39;]/titulo
+/catalogo/curso[1]   // el primero, no el cero</pre></div>
+<h4>What it is</h4><p>Paths choosing nodes by position, text or attribute.</p>
+<h4>Why it works this way</h4><p>It describes where data sits instead of walking the tree by hand.</p>
+<h4>What it is used for in real life</h4><p>Large documents, tests and transforms.</p>
+<h4>Common mistake</h4><div class="err">Forgetting XPath counts from 1 and namespaces matter.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>/ = direct child; // = anywhere; [ ] = condition.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>XSD and validation</h2><div class="codebox"><pre>&lt;xs:element name=&quot;nivel&quot;&gt;
+ &lt;xs:simpleType&gt;&lt;xs:restriction base=&quot;xs:integer&quot;&gt;
+  &lt;xs:minInclusive value=&quot;1&quot;/&gt;&lt;/xs:restriction&gt;&lt;/xs:simpleType&gt;
+&lt;/xs:element&gt;</pre></div>
+<h4>What it is</h4><p>A contract stating which elements, types and values are accepted.</p>
+<h4>Why it works this way</h4><p>Well-formed is only syntax; valid means it honors the contract.</p>
+<h4>What it is used for in real life</h4><p>Exchange with banks, governments and strict systems.</p>
+<h4>Common mistake</h4><div class="err">Trusting the other system to always send clean data.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Syntax = readable; schema = believable.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Security: XXE and huge documents</h2><div class="codebox"><pre>// En el servidor: parser sin DTD ni entidades externas
+// límite de tamaño + tiempo antes de parsear</pre></div>
+<h4>What it is</h4><p>Turning off external entities and setting limits before reading foreign XML.</p>
+<h4>Why it works this way</h4><p>An external entity can read server files; a nested one can blow up memory.</p>
+<h4>What it is used for in real life</h4><p>User uploads, third-party feeds and integrations.</p>
+<h4>Common mistake</h4><div class="err">Parsing untrusted XML with default settings.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Foreign XML = hostile input until proven otherwise.</b></div>
+</article>
+<h2>Keep learning</h2>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a></nav>
+</section></main>
+<footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
+</body></html>

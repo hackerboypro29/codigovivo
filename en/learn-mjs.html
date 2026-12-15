@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn .mjs from scratch — lessons, practice and live editor | CódigoVivo</title>
+<meta name="description" content="JavaScript with import and export in Node: files, packages, environment and clean architecture. 12 lessons with the why behind every pattern and 662 practices with instant explanations. Free, no account.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/en/learn-mjs.html">
+<link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-mjs.html">
+<link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-mjs.html">
+<link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-mjs.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Learn .mjs from scratch — lessons, practice and live editor | CódigoVivo">
+<meta property="og:description" content="JavaScript with import and export in Node: files, packages, environment and clean architecture. 12 lessons with the why behind every pattern and 662 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-mjs.html">
+<meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn .mjs from scratch — lessons, practice and live editor | CódigoVivo","description":"JavaScript with import and export in Node: files, packages, environment and clean architecture. 12 lessons with the why behind every pattern and 662 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-mjs.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+</head>
+<body><header class="top"><div class="wrap topin"><a class="logo" href="../?lang=en"><img src="../assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
+<nav class="main" style="display:flex"><a href="../#aprender/mjs">Learn</a><a href="../#practicas/mjs">Practice</a><a href="../#editor">Live editor</a><a href="https://hackerboypro29.github.io/codigovivo/aprender-mjs.html">ES</a></nav></div></header>
+<main class="wrap"><section class="block">
+<span class="eyebrow"><span class="dot"></span>12 lessons · 662 practices</span>
+<h1>Learn <span class="grad">.mjs</span> by understanding the why</h1>
+<p class="lead">JavaScript with import and export in Node: files, packages, environment and clean architecture.</p>
+<div class="cta"><a class="btn" href="../?lang=en#aprender/mjs">Start the lessons</a>
+<a class="btn ghost" href="../?lang=en#practicas/mjs">Practice now</a>
+<a class="btn ghost" href="../?lang=en#editor">Editor with live preview</a></div>
+<h2 style="margin-top:2.5rem">The route</h2><p>1) ESM and import/export. 2) Paths, packages and Node. 3) Files, environment and await. 4) Dynamic loading and architecture.</p>
+<h2>Patterns that repeat</h2><ul><li>export publishes; import asks by the exact name.</li><li>In Node ESM, local paths carry the extension: ./prices.mjs.</li><li>node: in front means “ships with Node”, not from npm.</li></ul>
+<article class="card detail" style="margin:1rem 0">
+<h2>ESM versus CommonJS</h2><div class="codebox"><pre>// archivo .mjs (ESM):
+import { total } from &#39;./precios.mjs&#39;;
+// archivo .cjs (CommonJS), otro mundo:
+const { total: totalCjs } = require(&#39;./precios.cjs&#39;);</pre></div>
+<h4>What it is</h4><p>Two module systems: the language&#39;s modern one and Node&#39;s historic one.</p>
+<h4>Why it works this way</h4><p>ESM is analyzed before running; CommonJS loads when require runs.</p>
+<h4>What it is used for in real life</h4><p>Reading old code without confusing it with yours.</p>
+<h4>Common mistake</h4><div class="err">Using require and __dirname inside an .mjs.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>import/export = ESM; require/module.exports = CJS.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Named export and import</h2><div class="codebox"><pre>export const IVA=.21;
+export const total=n=&gt;n*(1+IVA);
+// otro archivo:
+import { total, IVA } from &#39;./precios.mjs&#39;;</pre></div>
+<h4>What it is</h4><p>Publishing several pieces and asking by exact name.</p>
+<h4>Why it works this way</h4><p>Names are the contract: if one is missing, Node fails at startup.</p>
+<h4>What it is used for in real life</h4><p>Utilities, constants and functions on one theme.</p>
+<h4>Common mistake</h4><div class="err">Asking for { Total } when total was exported.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Braces = exact name, capitals included.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Default export</h2><div class="codebox"><pre>export default function pintar(){ … }
+import pintar from &#39;./pintar.mjs&#39;; // sin llaves</pre></div>
+<h4>What it is</h4><p>The file&#39;s main piece, only one per module.</p>
+<h4>Why it works this way</h4><p>The importer chooses the name, so it fits only when obvious.</p>
+<h4>What it is used for in real life</h4><p>One component, class or starring function.</p>
+<h4>Common mistake</h4><div class="err">Mixing braces and forgetting what was default.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>One clear star? Default. Several? Names.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Paths and extensions</h2><div class="codebox"><pre>import { total } from &#39;./precios.mjs&#39;;
+import datos from &#39;../datos/cursos.json&#39; with { type:&#39;json&#39; };</pre></div>
+<h4>What it is</h4><p>Complete relative paths, with extension, from the importing file.</p>
+<h4>Why it works this way</h4><p>Node ESM does not guess extensions like CommonJS did.</p>
+<h4>What it is used for in real life</h4><p>Projects with lib, data and script folders.</p>
+<h4>Common mistake</h4><div class="err">&#39;./precios&#39; without .mjs: module not found.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>./ here, ../ up, extension always.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>package.json and type</h2><div class="codebox"><pre>{
+ &quot;type&quot;: &quot;module&quot;,
+ &quot;scripts&quot;: { &quot;start&quot;: &quot;node src/main.mjs&quot; }
+}</pre></div>
+<h4>What it is</h4><p>The project&#39;s record card: module type, scripts and dependencies.</p>
+<h4>Why it works this way</h4><p>With type module, even .js files read as ESM.</p>
+<h4>What it is used for in real life</h4><p>Every Node project someone else must install and run.</p>
+<h4>Common mistake</h4><div class="err">Changing type and breaking old require scripts.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>.mjs always wins; type decides .js files.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>npm packages</h2><div class="codebox"><pre>npm install zod
+import { z } from &#39;zod&#39;; // sin ./ : es paquete</pre></div>
+<h4>What it is</h4><p>Other people&#39;s libraries, installed in node_modules and noted in package.json.</p>
+<h4>Why it works this way</h4><p>The lockfile pins exact versions so everyone installs the same thing.</p>
+<h4>What it is used for in real life</h4><p>Validation, dates and service clients.</p>
+<h4>Common mistake</h4><div class="err">Installing huge packages for a three-line function.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>With ./ it is yours; without, package or Node.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Node builtins with node:</h2><div class="codebox"><pre>import { readFile } from &#39;node:fs/promises&#39;;
+import path from &#39;node:path&#39;;
+import { randomUUID } from &#39;node:crypto&#39;;</pre></div>
+<h4>What it is</h4><p>The toolbox Node ships without installing anything.</p>
+<h4>Why it works this way</h4><p>The node: prefix stops a package impersonating the original.</p>
+<h4>What it is used for in real life</h4><p>Files, paths, crypto, servers and tests.</p>
+<h4>Common mistake</h4><div class="err">Hunting npm for what Node already gives free.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Before installing, ask if node: already has it.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>fs, path and url</h2><div class="codebox"><pre>import { readFile, writeFile } from &#39;node:fs/promises&#39;;
+const ruta=new URL(&#39;./datos.json&#39;, import.meta.url);
+const texto=await readFile(ruta,&#39;utf8&#39;);</pre></div>
+<h4>What it is</h4><p>Reading and writing files with paths independent of where you run.</p>
+<h4>Why it works this way</h4><p>import.meta.url anchors the path to the file, not the terminal.</p>
+<h4>What it is used for in real life</h4><p>Generators, backups, reports and sitemaps.</p>
+<h4>Common mistake</h4><div class="err">Relative paths that only work from one folder.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Neighbor file = new URL beside import.meta.url.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Top-level await</h2><div class="codebox"><pre>const texto=await readFile(ruta,&#39;utf8&#39;);
+console.log(JSON.parse(texto).length);
+// sin envolver todo en una función async</pre></div>
+<h4>What it is</h4><p>Awaiting promises at the module root, no wrapper function.</p>
+<h4>Why it works this way</h4><p>ESM can pause its own loading until the data arrives.</p>
+<h4>What it is used for in real life</h4><p>Scripts loading configuration before working.</p>
+<h4>Common mistake</h4><div class="err">Slow await in a module everyone imports: everyone waits.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Great in scripts; careful in libraries.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>import.meta and environment</h2><div class="codebox"><pre>const puerto=process.env.PORT ?? 3000;
+if(!process.env.BREVO_API_KEY) throw new Error(&#39;Falta la llave&#39;);
+console.log(import.meta.url);</pre></div>
+<h4>What it is</h4><p>Facts about the file and secrets arriving from outside the code.</p>
+<h4>Why it works this way</h4><p>Environment changes per machine without touching a commit.</p>
+<h4>What it is used for in real life</h4><p>Ports, API keys and production modes.</p>
+<h4>Common mistake</h4><div class="err">Writing the real key in the file “just for now”.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Secret in process.env; in code, only its name.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Dynamic import</h2><div class="codebox"><pre>const { pintar }=await import(&#39;./grafico.mjs&#39;);
+// se carga solo cuando el usuario lo pide</pre></div>
+<h4>What it is</h4><p>Loading a module on the spot, with a promise.</p>
+<h4>Why it works this way</h4><p>The path can be a variable and heavy code waits its turn.</p>
+<h4>What it is used for in real life</h4><p>Rare panels, languages and optional tools.</p>
+<h4>Common mistake</h4><div class="err">Dynamic import for everything, losing early errors.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Static by default; dynamic if heavy or variable.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Cycles, architecture and tests</h2><div class="codebox"><pre>// precios.mjs no importa carrito.mjs si carrito ya lo importa
+import { test } from &#39;node:test&#39;;
+import assert from &#39;node:assert/strict&#39;;
+test(&#39;total&#39;,()=&gt;assert.equal(total(100),121));</pre></div>
+<h4>What it is</h4><p>Arrows in one direction and tests watching each piece.</p>
+<h4>Why it works this way</h4><p>In a cycle someone gets the half-loaded module: undefined.</p>
+<h4>What it is used for in real life</h4><p>Projects that grow without becoming a ball of yarn.</p>
+<h4>Common mistake</h4><div class="err">Fixing the cycle with more imports instead of moving the shared part.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Shared code drops into a module that imports nobody.</b></div>
+</article>
+<h2>Keep learning</h2>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a></nav>
+</section></main>
+<footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
+</body></html>

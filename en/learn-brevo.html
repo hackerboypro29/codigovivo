@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn Brevo from scratch — lessons, practice and live editor | CódigoVivo</title>
+<meta name="description" content="Transactional and Auth email with a verified domain, templates, events and secrets on the server. 12 lessons with the why behind every pattern and 624 practices with instant explanations. Free, no account.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/en/learn-brevo.html">
+<link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-brevo.html">
+<link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-brevo.html">
+<link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-brevo.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Learn Brevo from scratch — lessons, practice and live editor | CódigoVivo">
+<meta property="og:description" content="Transactional and Auth email with a verified domain, templates, events and secrets on the server. 12 lessons with the why behind every pattern and 624 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-brevo.html">
+<meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn Brevo from scratch — lessons, practice and live editor | CódigoVivo","description":"Transactional and Auth email with a verified domain, templates, events and secrets on the server. 12 lessons with the why behind every pattern and 624 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-brevo.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+</head>
+<body><header class="top"><div class="wrap topin"><a class="logo" href="../?lang=en"><img src="../assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
+<nav class="main" style="display:flex"><a href="../#aprender/brevo">Learn</a><a href="../#practicas/brevo">Practice</a><a href="../#editor">Live editor</a><a href="https://hackerboypro29.github.io/codigovivo/aprender-brevo.html">ES</a></nav></div></header>
+<main class="wrap"><section class="block">
+<span class="eyebrow"><span class="dot"></span>12 lessons · 624 practices</span>
+<h1>Learn <span class="grad">Brevo</span> by understanding the why</h1>
+<p class="lead">Transactional and Auth email with a verified domain, templates, events and secrets on the server.</p>
+<div class="cta"><a class="btn" href="../?lang=en#aprender/brevo">Start the lessons</a>
+<a class="btn ghost" href="../?lang=en#practicas/brevo">Practice now</a>
+<a class="btn ghost" href="../?lang=en#editor">Editor with live preview</a></div>
+<h2 style="margin-top:2.5rem">The route</h2><p>1) Email types and domain. 2) API from the server. 3) Templates and Auth SMTP. 4) Events, deliverability and production.</p>
+<h2>Patterns that repeat</h2><ul><li>The key lives on the server or in secrets; the browser only requests the action.</li><li>Transactional answers an action; marketing needs permission.</li><li>Sending is half: webhooks tell if it arrived, bounced or opened.</li></ul>
+<article class="card detail" style="margin:1rem 0">
+<h2>Transactional versus marketing</h2><div class="codebox"><pre>// transaccional: recibo, código, aviso de tu acción
+// marketing: campaña a una lista con permiso y baja</pre></div>
+<h4>What it is</h4><p>Mail answering an action does not follow the rules of mail that sells.</p>
+<h4>Why it works this way</h4><p>Trust and law treat a receipt and a campaign differently.</p>
+<h4>What it is used for in real life</h4><p>Confirmations and Auth on one side; news on the other.</p>
+<h4>Common mistake</h4><div class="err">Slipping ads into the password recovery email.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Did their action ask for it? Transactional. Did you decide? Permission.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Sender and domain: SPF and DKIM</h2><div class="codebox"><pre>// En el DNS de tu dominio, los registros que Brevo te da:
+// SPF  = quién puede enviar por mí
+// DKIM = firma que prueba que no se tocó
+// DMARC = qué hacer si algo no cuadra</pre></div>
+<h4>What it is</h4><p>Proving mail comes from your domain, not an impostor.</p>
+<h4>Why it works this way</h4><p>Gmail and Outlook check these signatures before trusting the sender.</p>
+<h4>What it is used for in real life</h4><p>Escaping spam and looking professional.</p>
+<h4>Common mistake</h4><div class="err">Sending from an unverified domain and blaming the content.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>SPF authorizes, DKIM signs, DMARC sets the rule.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>The API payload</h2><div class="codebox"><pre>const correo={
+ sender:{ name:&#39;CódigoVivo&#39;, email:process.env.MAIL_FROM },
+ to:[{ email:usuario.email, name:usuario.nombre }],
+ subject:&#39;Tu recibo&#39;, htmlContent, textContent };
+// html y texto plano: siempre las dos versiones</pre></div>
+<h4>What it is</h4><p>One clear object: who sends, to whom, subject and body in two formats.</p>
+<h4>Why it works this way</h4><p>Some readers and filters reward honest plain text.</p>
+<h4>What it is used for in real life</h4><p>Receipts, notices and welcome emails.</p>
+<h4>Common mistake</h4><div class="err">Unvalidated addresses and empty or deceptive subjects.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Verified sender + two versions + truthful subject.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Fetch from the server</h2><div class="codebox"><pre>// solo servidor o función backend, jamás el navegador
+const r=await fetch(&#39;https://api.brevo.com/v3/smtp/email&#39;,{
+ method:&#39;POST&#39;,
+ headers:{ &#39;api-key&#39;:process.env.BREVO_API_KEY, &#39;content-type&#39;:&#39;application/json&#39; },
+ body:JSON.stringify(correo) });</pre></div>
+<h4>What it is</h4><p>Your backend calls Brevo; the browser only asks your backend for the action.</p>
+<h4>Why it works this way</h4><p>Everything reaching the browser is public, key included.</p>
+<h4>What it is used for in real life</h4><p>Serverless functions, a Node server or Actions.</p>
+<h4>Common mistake</h4><div class="err">Pasting the key into React because “it is a small project”.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>If users can see the code, the key does not go there.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Secrets and environment</h2><div class="codebox"><pre>if(!process.env.BREVO_API_KEY) throw new Error(&#39;Falta BREVO_API_KEY&#39;);
+// local: .env ignorado por Git
+// producción: secretos del servidor o de GitHub</pre></div>
+<h4>What it is</h4><p>The key lives in the environment; code only knows its name.</p>
+<h4>Why it works this way</h4><p>You can rotate the key without a commit and each environment has its own.</p>
+<h4>What it is used for in real life</h4><p>Truly separate development, testing and production.</p>
+<h4>Common mistake</h4><div class="err">One key everywhere and .env pushed to the public repo.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Name in code, value in secrets, rotate if seen.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Templates and variables</h2><div class="codebox"><pre>const correo={ to:[{ email:usuario.email }],
+ templateId:Number(process.env.BREVO_TEMPLATE_WELCOME),
+ params:{ nombre:usuario.nombre, curso:&#39;XML&#39; } };</pre></div>
+<h4>What it is</h4><p>Design stored in Brevo and data your server fills in.</p>
+<h4>Why it works this way</h4><p>You change design without deploying and code carries no giant HTML.</p>
+<h4>What it is used for in real life</h4><p>Welcomes, receipts and notices with one face.</p>
+<h4>Common mistake</h4><div class="err">Empty variables greeting “Hi {{nombre}}”.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Template for shape; params only for data.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>SMTP for Supabase Auth</h2><div class="codebox"><pre>// En Supabase Auth, SMTP propio:
+// host y usuario: los que muestra tu panel de Brevo
+// puerto: 587 (STARTTLS)
+// contraseña: la credencial SMTP, pegada solo en ese panel</pre></div>
+<h4>What it is</h4><p>Signup and recovery mail leaving from your own domain.</p>
+<h4>Why it works this way</h4><p>Shared test SMTP has low limits and little trust.</p>
+<h4>What it is used for in real life</h4><p>Real apps with signup, recovery and magic links.</p>
+<h4>Common mistake</h4><div class="err">Using the API key where the SMTP credential goes, or the wrong port.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>587 + STARTTLS + SMTP credential only in the panel.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Errors, retries and idempotency</h2><div class="codebox"><pre>const clave=`recibo-${pedido.id}`; // la misma en cada reintento
+// 4xx: corrige los datos, no reintentes
+// 5xx o red: espera creciente y reintenta pocas veces</pre></div>
+<h4>What it is</h4><p>Failing without sending the same receipt five times.</p>
+<h4>Why it works this way</h4><p>The network can lose the answer even when Brevo did send.</p>
+<h4>What it is used for in real life</h4><p>Payments, codes and any mail that must not duplicate.</p>
+<h4>Common mistake</h4><div class="err">Retrying instantly and endlessly on a 400.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Bad data is not retried; bad network, with pauses and the same key.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Webhooks and events</h2><div class="codebox"><pre>// tu servidor recibe el evento, verifica su secreto y responde rápido
+// delivered · opened · clicked · hard_bounce · spam · unsubscribed
+await guardarEvento(evento); // y el trabajo pesado, después</pre></div>
+<h4>What it is</h4><p>Brevo tells your server what happened to each email.</p>
+<h4>Why it works this way</h4><p>Sending is not delivering: the event is the later truth.</p>
+<h4>What it is used for in real life</h4><p>Cleaning bounces, measuring and flagging undelivered codes.</p>
+<h4>Common mistake</h4><div class="err">Trusting any POST unverified and processing duplicates.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Verify, store, answer fast, expect duplicates.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Lists, contacts and consent</h2><div class="codebox"><pre>// alta con doble confirmación: la persona pide y confirma
+// cada campaña: baja visible y respetada al instante</pre></div>
+<h4>What it is</h4><p>Contacts who said yes, with proof of when and where.</p>
+<h4>Why it works this way</h4><p>Permission protects the person and your sending reputation.</p>
+<h4>What it is used for in real life</h4><p>News, courses and communities that want to hear you.</p>
+<h4>Common mistake</h4><div class="err">Buying lists or subscribing people who merely signed up.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Signup is not marketing permission.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Deliverability</h2><div class="codebox"><pre>// dominio verificado + lista limpia + volumen gradual
+// rebotes duros fuera, quejas atendidas, asunto honesto</pre></div>
+<h4>What it is</h4><p>Legitimate mail reaching the inbox, not spam.</p>
+<h4>Why it works this way</h4><p>Filters score your history: signatures, complaints, bounces and opens.</p>
+<h4>What it is used for in real life</h4><p>Launches and apps growing without burning the domain.</p>
+<h4>Common mistake</h4><div class="err">A thousand emails on day one from a newborn domain.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Reputation is earned slowly and lost in one campaign.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Production checklist</h2><div class="codebox"><pre>// □ dominio verificado (SPF/DKIM/DMARC)  □ llave solo en servidor
+// □ plantilla probada con datos reales   □ webhooks guardando eventos
+// □ reintentos con idempotencia          □ baja y rebotes respetados</pre></div>
+<h4>What it is</h4><p>The full check before sending to real people.</p>
+<h4>Why it works this way</h4><p>Each box prevents a whole class of silent disaster.</p>
+<h4>What it is used for in real life</h4><p>Launching Auth, receipts or your first campaign calmly.</p>
+<h4>Common mistake</h4><div class="err">Testing only the happy path with your own inbox.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>If you did not test it failing, you did not test it.</b></div>
+</article>
+<h2>Keep learning</h2>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a></nav>
+</section></main>
+<footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
+</body></html>

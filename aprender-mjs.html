@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aprende .mjs desde cero — lecciones, prácticas y editor en vivo | CódigoVivo</title>
+<meta name="description" content="JavaScript con import y export en Node: archivos, paquetes, entorno y arquitectura limpia. 12 lecciones con el porqué de cada patrón y 662 prácticas con explicación al instante. Gratis y sin cuenta.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/aprender-mjs.html">
+<link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-mjs.html">
+<link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-mjs.html">
+<link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-mjs.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Aprende .mjs desde cero — lecciones, prácticas y editor en vivo | CódigoVivo">
+<meta property="og:description" content="JavaScript con import y export en Node: archivos, paquetes, entorno y arquitectura limpia. 12 lecciones con el porqué de cada patrón y 662 prácticas con explicación al instante. Gratis y sin cuenta."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/aprender-mjs.html">
+<meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Aprende .mjs desde cero — lecciones, prácticas y editor en vivo | CódigoVivo","description":"JavaScript con import y export en Node: archivos, paquetes, entorno y arquitectura limpia. 12 lecciones con el porqué de cada patrón y 662 prácticas con explicación al instante. Gratis y sin cuenta.","url":"https://hackerboypro29.github.io/codigovivo/aprender-mjs.html","inLanguage":"es","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+</head>
+<body><header class="top"><div class="wrap topin"><a class="logo" href="./"><img src="./assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
+<nav class="main" style="display:flex"><a href="./#aprender/mjs">Aprender</a><a href="./#practicas/mjs">Prácticas</a><a href="./#editor">Editor en vivo</a><a href="https://hackerboypro29.github.io/codigovivo/en/learn-mjs.html">EN</a></nav></div></header>
+<main class="wrap"><section class="block">
+<span class="eyebrow"><span class="dot"></span>12 lecciones · 662 prácticas</span>
+<h1>Aprende <span class="grad">.mjs</span> entendiendo el porqué</h1>
+<p class="lead">JavaScript con import y export en Node: archivos, paquetes, entorno y arquitectura limpia.</p>
+<div class="cta"><a class="btn" href="./#aprender/mjs">Empezar las lecciones</a>
+<a class="btn ghost" href="./#practicas/mjs">Practicar ahora</a>
+<a class="btn ghost" href="./#editor">Editor con vista previa en vivo</a></div>
+<h2 style="margin-top:2.5rem">La ruta</h2><p>1) ESM e import/export. 2) Rutas, paquetes y Node. 3) Archivos, entorno y await. 4) Carga dinámica y arquitectura.</p>
+<h2>Patrones que se repiten</h2><ul><li>export publica; import pide por el nombre exacto.</li><li>En ESM de Node, la ruta local lleva extensión: ./precios.mjs.</li><li>node: delante significa «viene con Node», no de npm.</li></ul>
+<article class="card detail" style="margin:1rem 0">
+<h2>ESM contra CommonJS</h2><div class="codebox"><pre>// archivo .mjs (ESM):
+import { total } from &#39;./precios.mjs&#39;;
+// archivo .cjs (CommonJS), otro mundo:
+const { total: totalCjs } = require(&#39;./precios.cjs&#39;);</pre></div>
+<h4>Qué es</h4><p>Dos sistemas de módulos: el moderno del lenguaje y el histórico de Node.</p>
+<h4>Por qué funciona así</h4><p>ESM se analiza antes de correr; CommonJS carga al ejecutar require.</p>
+<h4>Para qué se usa en la vida real</h4><p>Leer código viejo sin confundirlo con el tuyo.</p>
+<h4>Error común</h4><div class="err">Usar require y __dirname dentro de un .mjs.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>import/export = ESM; require/module.exports = CJS.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Export e import con nombre</h2><div class="codebox"><pre>export const IVA=.21;
+export const total=n=&gt;n*(1+IVA);
+// otro archivo:
+import { total, IVA } from &#39;./precios.mjs&#39;;</pre></div>
+<h4>Qué es</h4><p>Publicar varias piezas y pedirlas por su nombre exacto.</p>
+<h4>Por qué funciona así</h4><p>Los nombres son el contrato: si no existe, Node falla al arrancar.</p>
+<h4>Para qué se usa en la vida real</h4><p>Utilidades, constantes y funciones de un mismo tema.</p>
+<h4>Error común</h4><div class="err">Pedir { Total } cuando se exportó total.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Llaves = nombre exacto, mayúsculas incluidas.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Export por defecto</h2><div class="codebox"><pre>export default function pintar(){ … }
+import pintar from &#39;./pintar.mjs&#39;; // sin llaves</pre></div>
+<h4>Qué es</h4><p>La pieza principal del archivo, una sola por módulo.</p>
+<h4>Por qué funciona así</h4><p>Quien importa elige el nombre, así que conviene solo cuando es obvio.</p>
+<h4>Para qué se usa en la vida real</h4><p>Un componente, una clase o una función protagonista.</p>
+<h4>Error común</h4><div class="err">Mezclar llaves y olvidar qué era default.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>¿Una estrella clara? Default. ¿Varias? Nombres.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Rutas y extensiones</h2><div class="codebox"><pre>import { total } from &#39;./precios.mjs&#39;;
+import datos from &#39;../datos/cursos.json&#39; with { type:&#39;json&#39; };</pre></div>
+<h4>Qué es</h4><p>Rutas relativas completas, con extensión, desde el archivo que importa.</p>
+<h4>Por qué funciona así</h4><p>Node ESM no adivina extensiones como hacía CommonJS.</p>
+<h4>Para qué se usa en la vida real</h4><p>Proyectos con carpetas lib, datos y scripts.</p>
+<h4>Error común</h4><div class="err">&#39;./precios&#39; sin .mjs: error de módulo no encontrado.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>./ aquí, ../ arriba, y la extensión siempre.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>package.json y type</h2><div class="codebox"><pre>{
+ &quot;type&quot;: &quot;module&quot;,
+ &quot;scripts&quot;: { &quot;start&quot;: &quot;node src/main.mjs&quot; }
+}</pre></div>
+<h4>Qué es</h4><p>La ficha del proyecto: tipo de módulos, scripts y dependencias.</p>
+<h4>Por qué funciona así</h4><p>Con type module, hasta los .js se leen como ESM.</p>
+<h4>Para qué se usa en la vida real</h4><p>Todo proyecto Node que otro deba instalar y correr.</p>
+<h4>Error común</h4><div class="err">Cambiar type y romper scripts viejos con require.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>.mjs manda siempre; type decide los .js.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Paquetes de npm</h2><div class="codebox"><pre>npm install zod
+import { z } from &#39;zod&#39;; // sin ./ : es paquete</pre></div>
+<h4>Qué es</h4><p>Librerías de otros, instaladas en node_modules y anotadas en package.json.</p>
+<h4>Por qué funciona así</h4><p>El lockfile fija versiones exactas para que todos instalen lo mismo.</p>
+<h4>Para qué se usa en la vida real</h4><p>Validación, fechas y clientes de servicios.</p>
+<h4>Error común</h4><div class="err">Instalar paquetes enormes para una función de tres líneas.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Con ./ es tuyo; sin ./, paquete o Node.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Módulos de Node con node:</h2><div class="codebox"><pre>import { readFile } from &#39;node:fs/promises&#39;;
+import path from &#39;node:path&#39;;
+import { randomUUID } from &#39;node:crypto&#39;;</pre></div>
+<h4>Qué es</h4><p>La caja de herramientas que Node trae sin instalar nada.</p>
+<h4>Por qué funciona así</h4><p>El prefijo node: evita que un paquete se haga pasar por el original.</p>
+<h4>Para qué se usa en la vida real</h4><p>Archivos, rutas, cifrado, servidores y pruebas.</p>
+<h4>Error común</h4><div class="err">Buscar en npm lo que Node ya regala.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Antes de instalar, pregunta si node: ya lo tiene.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>fs, path y url</h2><div class="codebox"><pre>import { readFile, writeFile } from &#39;node:fs/promises&#39;;
+const ruta=new URL(&#39;./datos.json&#39;, import.meta.url);
+const texto=await readFile(ruta,&#39;utf8&#39;);</pre></div>
+<h4>Qué es</h4><p>Leer y escribir archivos con rutas que no dependen de dónde corres.</p>
+<h4>Por qué funciona así</h4><p>import.meta.url ancla la ruta al archivo, no a la terminal.</p>
+<h4>Para qué se usa en la vida real</h4><p>Generadores, respaldos, reportes y sitemaps.</p>
+<h4>Error común</h4><div class="err">Rutas relativas que solo funcionan desde una carpeta.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Archivo vecino = new URL junto a import.meta.url.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Top-level await</h2><div class="codebox"><pre>const texto=await readFile(ruta,&#39;utf8&#39;);
+console.log(JSON.parse(texto).length);
+// sin envolver todo en una función async</pre></div>
+<h4>Qué es</h4><p>Esperar promesas en la raíz del módulo, sin función envoltorio.</p>
+<h4>Por qué funciona así</h4><p>ESM puede pausar su propia carga hasta que el dato llegue.</p>
+<h4>Para qué se usa en la vida real</h4><p>Scripts que cargan configuración antes de trabajar.</p>
+<h4>Error común</h4><div class="err">Await lento en un módulo que todos importan: todos esperan.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Ideal en scripts; con cuidado en librerías.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>import.meta y entorno</h2><div class="codebox"><pre>const puerto=process.env.PORT ?? 3000;
+if(!process.env.BREVO_API_KEY) throw new Error(&#39;Falta la llave&#39;);
+console.log(import.meta.url);</pre></div>
+<h4>Qué es</h4><p>Datos del archivo y secretos que llegan desde fuera del código.</p>
+<h4>Por qué funciona así</h4><p>El entorno cambia por máquina sin tocar ni un commit.</p>
+<h4>Para qué se usa en la vida real</h4><p>Puertos, llaves de API y modos de producción.</p>
+<h4>Error común</h4><div class="err">Escribir la llave real en el archivo «solo por ahora».</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Secreto en process.env; en el código, solo su nombre.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Import dinámico</h2><div class="codebox"><pre>const { pintar }=await import(&#39;./grafico.mjs&#39;);
+// se carga solo cuando el usuario lo pide</pre></div>
+<h4>Qué es</h4><p>Cargar un módulo en el momento, con una promesa.</p>
+<h4>Por qué funciona así</h4><p>La ruta puede ser variable y el código pesado espera su turno.</p>
+<h4>Para qué se usa en la vida real</h4><p>Paneles raros, idiomas y herramientas opcionales.</p>
+<h4>Error común</h4><div class="err">Import dinámico para todo y perder errores tempranos.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Estático por defecto; dinámico si pesa o varía.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Ciclos, arquitectura y pruebas</h2><div class="codebox"><pre>// precios.mjs no importa carrito.mjs si carrito ya lo importa
+import { test } from &#39;node:test&#39;;
+import assert from &#39;node:assert/strict&#39;;
+test(&#39;total&#39;,()=&gt;assert.equal(total(100),121));</pre></div>
+<h4>Qué es</h4><p>Flechas en una dirección y pruebas que vigilan cada pieza.</p>
+<h4>Por qué funciona así</h4><p>En un ciclo alguien recibe el módulo a medio cargar: undefined.</p>
+<h4>Para qué se usa en la vida real</h4><p>Proyectos que crecen sin volverse una bola de hilo.</p>
+<h4>Error común</h4><div class="err">Arreglar el ciclo con más imports en vez de mover lo compartido.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Lo compartido baja a un módulo que no importa a nadie.</b></div>
+</article>
+<h2>Sigue aprendiendo</h2>
+<nav class="row"><a class="pill" href="aprender-html.html">HTML</a><a class="pill" href="aprender-css.html">CSS</a><a class="pill" href="aprender-javascript.html">JavaScript</a><a class="pill" href="aprender-jsx.html">JSX</a><a class="pill" href="aprender-react.html">React</a><a class="pill" href="aprender-xml.html">XML</a><a class="pill" href="aprender-supabase.html">Supabase</a><a class="pill" href="aprender-git-github.html">Git · GitHub</a><a class="pill" href="aprender-brevo.html">Brevo</a></nav>
+</section></main>
+<footer><div class="wrap"><p>CódigoVivo — gratis, sin cuenta, en español e inglés.</p></div></footer>
+</body></html>

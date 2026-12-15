@@ -2,18 +2,20 @@
 
 **En vivo / Live:** https://hackerboypro29.github.io/codigovivo/ · [English](https://hackerboypro29.github.io/codigovivo/en/)
 
-Aprende **HTML, CSS, JavaScript, JSX, React y Supabase** en español e inglés,
+Aprende **HTML, CSS, JavaScript, JSX, React, XML, .mjs, Supabase, Git/GitHub y Brevo** en español e inglés,
 entendiendo por qué funciona cada patrón. Gratis, sin cuenta y sin claves.
 
 ## Qué trae
 
-- **72 lecciones** (12 por ruta, de principiante a avanzado). Cada concepto explica
+- **120 lecciones** (12 por ruta en 10 rutas, de principiante a avanzado). Cada concepto explica
   qué es, **por qué funciona así**, para qué se usa en aplicaciones reales, el error
   común y una **forma rápida de aprenderlo** propia de ese concepto.
-- **5.008 prácticas y preguntas de examen** contadas por el propio motor
+- **10.812 prácticas y preguntas de examen** (5.804 nuevas sobre las 5.008 originales) contadas por el propio motor
   (`assets/data.js`, verificado en `tests/run.mjs`): opción múltiple, completar código,
   detectar el error, predecir el resultado, ordenar pasos, escribir código con
-  comprobación, verdadero/falso y relacionar concepto-uso. Cada respuesta explica el
+  comprobación, verdadero/falso, relacionar concepto-uso, depurar casos, elegir el
+  mejor enfoque, escribir comandos, seguridad, refactorizar y escenarios de
+  producción: **14 maneras** en principiante, intermedio y avanzado. Cada respuesta explica el
   porqué y el uso real, en los dos idiomas.
 - **Exámenes con reloj** mezclados o por ruta y nivel, filtros, búsqueda, XP, racha,
   dominio, repaso de errores y repaso espaciado. El progreso vive en `localStorage`.
@@ -27,7 +29,14 @@ entendiendo por qué funciona cada patrón. Gratis, sin cuenta y sin claves.
   persona visitante, con su llave publicable guardada solo en memoria de la sesión.
   SQL/RLS se practica, se revisa localmente y se copia; una página estática no puede
   ejecutar SQL arbitrario con seguridad y no fingimos que sí.
-- **Ruta rápida**: patrones, «si ves X, piensa Y», proyectos pequeños y chuletas.
+- **Laboratorios seguros**: validador XML local, revisión estática de módulos .mjs
+  (sin ejecutar Node), simulador Git en memoria y constructor de payloads Brevo
+  sin enviar correo ni pedir llaves. Los secretos de Brevo van solo en servidor,
+  variables de entorno o GitHub Secrets; SMTP con puerto 587 y sender verificado.
+- **Ruta rápida**: plan original de 10 etapas, patrones, «si ves X, piensa Y»,
+  **34 proyectos pequeños** y chuletas para las 10 rutas.
+- Conteo por ruta: HTML 1.066 · CSS 1.544 · JavaScript 2.176 · JSX 1.070 ·
+  React 1.032 · XML 632 · .mjs 662 · Supabase 1.308 · Git/GitHub 698 · Brevo 624.
 - **Bilingüe completo ES/EN** sin servicio externo de traducción, tema oscuro por
   defecto con modo claro, responsive y accesible.
 

@@ -35,6 +35,7 @@
 <h4>What it is used for in real life</h4><p>Every modern React interface.</p>
 <h4>Common mistake</h4><div class="err">Thinking it is HTML and pasting class or HTML comments.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Looks like HTML, obeys JavaScript.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Expressions with { }</h2><div class="codebox"><pre>&lt;p&gt;{nombre} tiene {puntos*2} puntos&lt;/p&gt;</pre></div>
@@ -43,6 +44,7 @@
 <h4>What it is used for in real life</h4><p>Names, totals, dates and states.</p>
 <h4>Common mistake</h4><div class="err">Putting a full if inside { }.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>If it returns a value, it fits in { }.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>JSX attributes</h2><div class="codebox"><pre>&lt;label htmlFor=&quot;c&quot;&gt;Correo&lt;/label&gt;
@@ -52,6 +54,7 @@
 <h4>What it is used for in real life</h4><p>Forms and images in React.</p>
 <h4>Common mistake</h4><div class="err">Leaving &lt;br&gt; or &lt;img&gt; unclosed.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>className, htmlFor, and /&gt; at the end.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Style objects</h2><div class="codebox"><pre>&lt;div style={{backgroundColor:&#39;#123&#39;,padding:16}} /&gt;</pre></div>
@@ -60,6 +63,7 @@
 <h4>What it is used for in real life</h4><p>Dynamic values like progress bars.</p>
 <h4>Common mistake</h4><div class="err">style=&quot;color:red&quot; like HTML.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Double braces = JS + object.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Spaces and text in JSX</h2><div class="codebox"><pre>&lt;p&gt;Hola {&#39; &#39;} &lt;strong&gt;{nombre}&lt;/strong&gt; {&#39;—&#39;} bienvenido&lt;/p&gt;</pre></div>
@@ -68,6 +72,7 @@
 <h4>What it is used for in real life</h4><p>Sentences with variables, links and emphasis across lines.</p>
 <h4>Common mistake</h4><div class="err">Fighting line breaks while expecting a space.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>A space that matters is an explicit space.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>false, null and the treacherous zero</h2><div class="codebox"><pre>{lista.length&gt;0 &amp;&amp; &lt;Lista/&gt;}
@@ -77,6 +82,7 @@
 <h4>What it is used for in real life</h4><p>Empty lists, counters and optional messages.</p>
 <h4>Common mistake</h4><div class="err">Writing {items.length &amp;&amp; &lt;List/&gt;} and seeing a stray 0.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>A real boolean condition: length&gt;0.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Conditional rendering</h2><div class="codebox"><pre>{usuario ? &lt;Perfil/&gt; : &lt;Entrar/&gt;}
@@ -86,6 +92,7 @@
 <h4>What it is used for in real life</h4><p>Sessions, errors, loading and permissions.</p>
 <h4>Common mistake</h4><div class="err">{count &amp;&amp; …} renders a stray 0.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Two paths? Ternary. One? &amp;&amp;.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Lists and keys</h2><div class="codebox"><pre>{cursos.map(c=&gt;&lt;li key={c.id}&gt;{c.nombre}&lt;/li&gt;)}</pre></div>
@@ -94,6 +101,7 @@
 <h4>What it is used for in real life</h4><p>Chats, catalogs, grades and menus.</p>
 <h4>Common mistake</h4><div class="err">Using index in reordering lists.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>key = the data&#39;s real id, not its position.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Fragments and single root</h2><div class="codebox"><pre>return &lt;&gt;&lt;h2&gt;Título&lt;/h2&gt;&lt;p&gt;Texto&lt;/p&gt;&lt;/&gt;;</pre></div>
@@ -102,6 +110,7 @@
 <h4>What it is used for in real life</h4><p>Tables, lists and clean layout.</p>
 <h4>Common mistake</h4><div class="err">Wrapper divs breaking Grid.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>&lt;&gt; when the wrapper means nothing.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Passing props</h2><div class="codebox"><pre>&lt;Tarjeta titulo=&quot;HTML&quot; nivel={1} activa /&gt;</pre></div>
@@ -110,6 +119,7 @@
 <h4>What it is used for in real life</h4><p>Reusable cards, buttons and profiles.</p>
 <h4>Common mistake</h4><div class="err">nivel=&quot;1&quot; when you expect a number.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Quotes = text; braces = JavaScript.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Children and composition</h2><div class="codebox"><pre>function Panel({children}){return &lt;section&gt;{children}&lt;/section&gt;}
@@ -119,6 +129,7 @@
 <h4>What it is used for in real life</h4><p>Modals, panels, layouts and cards.</p>
 <h4>Common mistake</h4><div class="err">Endless props instead of composing.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Reusable frame + free content.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Logic before the return</h2><div class="codebox"><pre>const visibles=cursos.filter(c=&gt;c.nivel&lt;=nivel);
@@ -128,6 +139,7 @@ return &lt;ul&gt;{visibles.map(c=&gt;&lt;li key={c.id}&gt;{c.titulo}&lt;/li&gt;)
 <h4>What it is used for in real life</h4><p>Filters, totals, conditional classes and derived state.</p>
 <h4>Common mistake</h4><div class="err">Nesting ternaries and filters inside JSX until unreadable.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Think above; draw in the return.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Spreading props with judgment</h2><div class="codebox"><pre>&lt;button {...resto} className={&#39;boton &#39;+clase} disabled={cargando}/&gt;</pre></div>
@@ -136,6 +148,7 @@ return &lt;ul&gt;{visibles.map(c=&gt;&lt;li key={c.id}&gt;{c.titulo}&lt;/li&gt;)
 <h4>What it is used for in real life</h4><p>Your own buttons and fields accepting HTML props.</p>
 <h4>Common mistake</h4><div class="err">Scattering unknown props onto a div and dirtying the DOM.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Spread first; your rules after.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>SVG inside JSX</h2><div class="codebox"><pre>&lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 12h16&quot; strokeWidth=&quot;2&quot;/&gt;&lt;/svg&gt;</pre></div>
@@ -144,6 +157,7 @@ return &lt;ul&gt;{visibles.map(c=&gt;&lt;li key={c.id}&gt;{c.titulo}&lt;/li&gt;)
 <h4>What it is used for in real life</h4><p>Icons recolored with currentColor and resized with CSS.</p>
 <h4>Common mistake</h4><div class="err">Pasting internet SVG with class and hyphenated attributes.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>SVG in JSX: camelCase and currentColor.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>aria-* and data-* in JSX</h2><div class="codebox"><pre>&lt;button aria-expanded={abierto} data-tema=&quot;json&quot;&gt;Temas&lt;/button&gt;</pre></div>
@@ -152,6 +166,7 @@ return &lt;ul&gt;{visibles.map(c=&gt;&lt;li key={c.id}&gt;{c.titulo}&lt;/li&gt;)
 <h4>What it is used for in real life</h4><p>Announced menus, states and test hooks.</p>
 <h4>Common mistake</h4><div class="err">Writing ariaExpanded expecting React to translate it.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>aria and data keep their hyphen.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Events in JSX</h2><div class="codebox"><pre>&lt;button onClick={()=&gt;guardar(id)}&gt;Guardar&lt;/button&gt;</pre></div>
@@ -160,6 +175,7 @@ return &lt;ul&gt;{visibles.map(c=&gt;&lt;li key={c.id}&gt;{c.titulo}&lt;/li&gt;)
 <h4>What it is used for in real life</h4><p>Buttons, forms and keyboards.</p>
 <h4>Common mistake</h4><div class="err">onClick={guardar()} runs while rendering.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>No parentheses, or arrow if arguments.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Comments and safe text</h2><div class="codebox"><pre>{/* nota interna */}
@@ -169,6 +185,7 @@ return &lt;ul&gt;{visibles.map(c=&gt;&lt;li key={c.id}&gt;{c.titulo}&lt;/li&gt;)
 <h4>What it is used for in real life</h4><p>Chats and comments XSS-safe by default.</p>
 <h4>Common mistake</h4><div class="err">dangerouslySetInnerHTML without sanitizing.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>The name dangerously is the warning.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Capitalized components</h2><div class="codebox"><pre>function Tarjeta(){…}
@@ -178,6 +195,7 @@ return &lt;ul&gt;{visibles.map(c=&gt;&lt;li key={c.id}&gt;{c.titulo}&lt;/li&gt;)
 <h4>What it is used for in real life</h4><p>Large component systems.</p>
 <h4>Common mistake</h4><div class="err">Lowercase component that never renders.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Capital = mine; lowercase = browser&#39;s.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Children as a function</h2><div class="codebox"><pre>&lt;Datos url=&#39;/api/cursos&#39;&gt;
@@ -188,6 +206,7 @@ return &lt;ul&gt;{visibles.map(c=&gt;&lt;li key={c.id}&gt;{c.titulo}&lt;/li&gt;)
 <h4>What it is used for in real life</h4><p>Loaders, container measurements and library patterns.</p>
 <h4>Common mistake</h4><div class="err">Using it where a plain prop or hook reads better.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>My logic, your drawing.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>What JSX compiles to</h2><div class="codebox"><pre>// &lt;p className=&#39;x&#39;&gt;Hola&lt;/p&gt;  →
@@ -197,9 +216,10 @@ jsx(&#39;p&#39;,{className:&#39;x&#39;,children:&#39;Hola&#39;})</pre></div>
 <h4>What it is used for in real life</h4><p>Understanding compiler errors and the automatic runtime.</p>
 <h4>Common mistake</h4><div class="err">Believing the browser understands JSX uncompiled.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>JSX is sugar over function calls.</b></div>
+
 </article>
 <h2>Keep learning</h2>
-<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a></nav>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a><a class="pill" href="learn-typescript.html">TypeScript</a><a class="pill" href="learn-tools-production.html">Herramientas · Producción</a><a class="pill" href="learn-http-apis-security.html">HTTP · APIs · Seguridad</a><a class="pill" href="learn-sql.html">SQL profundo</a><a class="pill" href="learn-testing.html">Pruebas</a><a class="pill" href="learn-algorithms.html">Algoritmos</a><a class="pill" href="learn-real-web-apps.html">Apps web reales</a></nav>
 </section></main>
 <footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
 </body></html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn Apps web reales from scratch — lessons, practice and live editor | CódigoVivo</title>
+<meta name="description" content="Routes and login, cached data, forms, WebSockets, WebRTC, Canvas, IndexedDB, PWA, performance and monitoring. 12 lessons with the why behind every pattern and 144 practices with instant explanations. Free, no account.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/en/learn-real-web-apps.html">
+<link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-real-web-apps.html">
+<link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-apps-web-reales.html">
+<link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-apps-web-reales.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Learn Apps web reales from scratch — lessons, practice and live editor | CódigoVivo">
+<meta property="og:description" content="Routes and login, cached data, forms, WebSockets, WebRTC, Canvas, IndexedDB, PWA, performance and monitoring. 12 lessons with the why behind every pattern and 144 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-real-web-apps.html">
+<meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn Apps web reales from scratch — lessons, practice and live editor | CódigoVivo","description":"Routes and login, cached data, forms, WebSockets, WebRTC, Canvas, IndexedDB, PWA, performance and monitoring. 12 lessons with the why behind every pattern and 144 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-real-web-apps.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+</head>
+<body><header class="top"><div class="wrap topin"><a class="logo" href="../?lang=en"><img src="../assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
+<nav class="main" style="display:flex"><a href="../#aprender/webapps">Learn</a><a href="../#practicas/webapps">Practice</a><a href="../#editor">Live editor</a><a href="https://hackerboypro29.github.io/codigovivo/aprender-apps-web-reales.html">ES</a></nav></div></header>
+<main class="wrap"><section class="block">
+<span class="eyebrow"><span class="dot"></span>12 lessons · 144 practices</span>
+<h1>Learn <span class="grad">Apps web reales</span> by understanding the why</h1>
+<p class="lead">Routes and login, cached data, forms, WebSockets, WebRTC, Canvas, IndexedDB, PWA, performance and monitoring.</p>
+<div class="cta"><a class="btn" href="../?lang=en#aprender/webapps">Start the lessons</a>
+<a class="btn ghost" href="../?lang=en#practicas/webapps">Practice now</a>
+<a class="btn ghost" href="../?lang=en#editor">Editor with live preview</a></div>
+<h2 style="margin-top:2.5rem">The route</h2><p>1) Routes and session. 2) Data and forms. 3) Realtime and media. 4) Offline, performance and production.</p>
+<h2>Patterns that repeat</h2><ul><li>The URL is shareable state.</li><li>Loading, error, empty and success: four screens, not one.</li><li>Offline and slow are normal states, not exceptions.</li></ul>
+<article class="card detail" style="margin:1rem 0">
+<h2>Routes with React Router</h2><div class="codebox"><pre>&lt;Route path=&quot;/tareas/:id&quot; element={&lt;Tarea /&gt;} /&gt;</pre></div>
+<h4>What it is</h4><p>Every screen with a shareable address.</p>
+<h4>Why it works this way</h4><p>The URL survives reload and can be sent.</p>
+<h4>What it is used for in real life</h4><p>Multi-screen apps.</p>
+<h4>Common mistake</h4><div class="err">Screen state only in memory.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>If it is shared, it goes in the URL.</b></div>
+<h4>Step by step</h4><ol><li>List screens and parameters</li><li>Declare routes</li><li>Test reloading on each</li></ol><h4>Checkpoint challenge</h4><p>Reload on every screen and lose none.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Protected routes and session</h2><div class="codebox"><pre>if (!sesion) return &lt;Navigate to=&quot;/entrar&quot; /&gt;;
+// y RLS en la base: la ruta no es la seguridad</pre></div>
+<h4>What it is</h4><p>The interface door and the data lock.</p>
+<h4>Why it works this way</h4><p>Hiding a screen does not protect a row.</p>
+<h4>What it is used for in real life</h4><p>Dashboards and private data.</p>
+<h4>Common mistake</h4><div class="err">Believing the protected route suffices.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Route for UX; RLS for security.</b></div>
+<h4>Step by step</h4><ol><li>Wait until session is known</li><li>Redirect without flicker</li><li>Protect data in the database</li></ol><h4>Checkpoint challenge</h4><p>Sign in as another and test data, not screens.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Cached data fetching</h2><div class="codebox"><pre>useQuery({ queryKey: [&#39;tareas&#39;, userId], queryFn: cargar })</pre></div>
+<h4>What it is</h4><p>Key, freshness and invalidation instead of loose fetch.</p>
+<h4>Why it works this way</h4><p>The server is truth; cache is a dated copy.</p>
+<h4>What it is used for in real life</h4><p>Lists shared across screens.</p>
+<h4>Common mistake</h4><div class="err">A fetch useEffect in every component.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>A key that names the data.</b></div>
+<h4>Step by step</h4><ol><li>Name the key with its variables</li><li>Define freshness</li><li>Invalidate on mutation</li></ol><h4>Checkpoint challenge</h4><p>Mutate a task and watch two screens update.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Product forms</h2><div class="codebox"><pre>// validar al salir del campo, error junto al campo,
+// botón ocupado, y el servidor valida otra vez</pre></div>
+<h4>What it is</h4><p>Clear errors, without losing what was typed.</p>
+<h4>Why it works this way</h4><p>Forms are where users quit.</p>
+<h4>What it is used for in real life</h4><p>Signup, payment and settings.</p>
+<h4>Common mistake</h4><div class="err">One red error on top, saying nowhere.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Error beside its field.</b></div>
+<h4>Step by step</h4><ol><li>Validate per field</li><li>Keep what was typed</li><li>Revalidate on the server</li></ol><h4>Checkpoint challenge</h4><p>Fail a signup on purpose and make it all clear.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Loading, error, empty, success</h2><div class="codebox"><pre>if (cargando) return &lt;Esqueleto /&gt;;
+if (error) return &lt;Reintentar /&gt;;
+if (!filas.length) return &lt;Vacio /&gt;;</pre></div>
+<h4>What it is</h4><p>Four honest screens per datum.</p>
+<h4>Why it works this way</h4><p>Networks lag, fail, and sometimes hold nothing.</p>
+<h4>What it is used for in real life</h4><p>Every list and dashboard.</p>
+<h4>Common mistake</h4><div class="err">An eternal spinner on error.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Four states or a lie.</b></div>
+<h4>Step by step</h4><ol><li>List the states</li><li>Design each one</li><li>Test by forcing each failure</li></ol><h4>Checkpoint challenge</h4><p>Force all four states of one of your lists.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>WebSockets and realtime</h2><div class="codebox"><pre>const ws = new WebSocket(url);
+ws.onmessage = e =&gt; aplicar(JSON.parse(e.data));</pre></div>
+<h4>What it is</h4><p>A live two-way channel.</p>
+<h4>Why it works this way</h4><p>The server pushes; nobody polls.</p>
+<h4>What it is used for in real life</h4><p>Chats, games and dashboards.</p>
+<h4>Common mistake</h4><div class="err">Forgetting reconnection and cleanup.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Connect, listen, reconnect, clean.</b></div>
+<h4>Step by step</h4><ol><li>Open and authenticate the channel</li><li>Apply messages by id</li><li>Reconnect with backoff</li></ol><h4>Checkpoint challenge</h4><p>Cut your chat&#39;s network and let it recover alone.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>WebRTC: calls</h2><div class="codebox"><pre>const pc = new RTCPeerConnection();
+// señalización por tu servidor; medios entre pares</pre></div>
+<h4>What it is</h4><p>Audio and video between browsers, helped to meet.</p>
+<h4>Why it works this way</h4><p>Signaling is yours; media goes direct when it can.</p>
+<h4>What it is used for in real life</h4><p>Calls and live classes.</p>
+<h4>Common mistake</h4><div class="err">Testing only on your network and calling it done.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Signals via server, media peer to peer.</b></div>
+<h4>Step by step</h4><ol><li>Exchange offer and answer</li><li>Pass ICE candidates</li><li>Test on two real networks</li></ol><h4>Checkpoint challenge</h4><p>Make a call across two different networks.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Canvas and graphics</h2><div class="codebox"><pre>const ctx = c.getContext(&#39;2d&#39;);
+ctx.fillRect(10, 10, 80, 40);</pre></div>
+<h4>What it is</h4><p>Pixels you draw, frame by frame.</p>
+<h4>Why it works this way</h4><p>Thousands of shapes without thousands of DOM nodes.</p>
+<h4>What it is used for in real life</h4><p>Games, charts and editors.</p>
+<h4>Common mistake</h4><div class="err">Canvas for text that should be HTML.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Many pixels canvas; text HTML.</b></div>
+<h4>Step by step</h4><ol><li>Scale by devicePixelRatio</li><li>Draw in requestAnimationFrame</li><li>Provide an accessible alternative</li></ol><h4>Checkpoint challenge</h4><p>Draw a crisp chart on a retina screen.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>IndexedDB</h2><div class="codebox"><pre>// base local con índices: borradores y datos grandes offline</pre></div>
+<h4>What it is</h4><p>The browser&#39;s database.</p>
+<h4>Why it works this way</h4><p>localStorage is small synchronous text; this is a database.</p>
+<h4>What it is used for in real life</h4><p>Drafts, large cache and offline.</p>
+<h4>Common mistake</h4><div class="err">Stuffing megabytes into localStorage.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Small localStorage; large IndexedDB.</b></div>
+<h4>Step by step</h4><ol><li>Define stores and indexes</li><li>Version the schema</li><li>Sync when network returns</li></ol><h4>Checkpoint challenge</h4><p>Save drafts offline and recover them on reload.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>PWA and service workers</h2><div class="codebox"><pre>self.addEventListener(&#39;fetch&#39;, e =&gt; { /* caché o red */ });</pre></div>
+<h4>What it is</h4><p>Your app opens offline and installs.</p>
+<h4>Why it works this way</h4><p>The service worker decides cache or network per request.</p>
+<h4>What it is used for in real life</h4><p>Everyday mobile apps.</p>
+<h4>Common mistake</h4><div class="err">Caching the private API like a logo.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Shell cached; data with care.</b></div>
+<h4>Step by step</h4><ol><li>Cache the shell</li><li>Strategy per request kind</li><li>Update without trapping users</li></ol><h4>Checkpoint challenge</h4><p>Go airplane mode and open your installed app.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Real performance</h2><div class="codebox"><pre>// LCP, INP, CLS: mide en móviles reales, parte el código, imágenes justas</pre></div>
+<h4>What it is</h4><p>Fast for your users, not your laptop.</p>
+<h4>Why it works this way</h4><p>Every kilobyte and layout jump is felt.</p>
+<h4>What it is used for in real life</h4><p>Homepages, lists and cheap phones.</p>
+<h4>Common mistake</h4><div class="err">Optimizing without measuring.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Measure, cut the big thing, remeasure.</b></div>
+<h4>Step by step</h4><ol><li>Measure Web Vitals</li><li>Attack the heaviest thing</li><li>Reserve image space</li></ol><h4>Checkpoint challenge</h4><p>Lower your LCP and keep before and after.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Errors, monitoring and launch</h2><div class="codebox"><pre>// errores con contexto sin secretos, alertas, y vuelta atrás ensayada</pre></div>
+<h4>What it is</h4><p>Learn from your dashboard, not your users.</p>
+<h4>Why it works this way</h4><p>Production always finds the untested case.</p>
+<h4>What it is used for in real life</h4><p>Every product with people inside.</p>
+<h4>Common mistake</h4><div class="err">Logs with tokens and passwords.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Context yes, secrets never.</b></div>
+<h4>Step by step</h4><ol><li>Capture errors with clean context</li><li>Alert on what matters</li><li>Rehearse rollback</li></ol><h4>Checkpoint challenge</h4><p>Break a copy and let your dashboard tell it.</p>
+</article>
+<h2>Keep learning</h2>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a><a class="pill" href="learn-typescript.html">TypeScript</a><a class="pill" href="learn-tools-production.html">Herramientas · Producción</a><a class="pill" href="learn-http-apis-security.html">HTTP · APIs · Seguridad</a><a class="pill" href="learn-sql.html">SQL profundo</a><a class="pill" href="learn-testing.html">Pruebas</a><a class="pill" href="learn-algorithms.html">Algoritmos</a></nav>
+</section></main>
+<footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
+</body></html>

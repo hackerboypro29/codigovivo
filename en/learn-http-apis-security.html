@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn HTTP · APIs · Seguridad from scratch — lessons, practice and live editor | CódigoVivo</title>
+<meta name="description" content="HTTP and REST, CORS, cookies and tokens, XSS, CSRF, SQL injection, CSP, secrets and limits. 12 lessons with the why behind every pattern and 144 practices with instant explanations. Free, no account.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/en/learn-http-apis-security.html">
+<link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-http-apis-security.html">
+<link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-http-apis-seguridad.html">
+<link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-http-apis-seguridad.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Learn HTTP · APIs · Seguridad from scratch — lessons, practice and live editor | CódigoVivo">
+<meta property="og:description" content="HTTP and REST, CORS, cookies and tokens, XSS, CSRF, SQL injection, CSP, secrets and limits. 12 lessons with the why behind every pattern and 144 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-http-apis-security.html">
+<meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn HTTP · APIs · Seguridad from scratch — lessons, practice and live editor | CódigoVivo","description":"HTTP and REST, CORS, cookies and tokens, XSS, CSRF, SQL injection, CSP, secrets and limits. 12 lessons with the why behind every pattern and 144 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-http-apis-security.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+</head>
+<body><header class="top"><div class="wrap topin"><a class="logo" href="../?lang=en"><img src="../assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
+<nav class="main" style="display:flex"><a href="../#aprender/security">Learn</a><a href="../#practicas/security">Practice</a><a href="../#editor">Live editor</a><a href="https://hackerboypro29.github.io/codigovivo/aprender-http-apis-seguridad.html">ES</a></nav></div></header>
+<main class="wrap"><section class="block">
+<span class="eyebrow"><span class="dot"></span>12 lessons · 144 practices</span>
+<h1>Learn <span class="grad">HTTP · APIs · Seguridad</span> by understanding the why</h1>
+<p class="lead">HTTP and REST, CORS, cookies and tokens, XSS, CSRF, SQL injection, CSP, secrets and limits.</p>
+<div class="cta"><a class="btn" href="../?lang=en#aprender/security">Start the lessons</a>
+<a class="btn ghost" href="../?lang=en#practicas/security">Practice now</a>
+<a class="btn ghost" href="../?lang=en#editor">Editor with live preview</a></div>
+<h2 style="margin-top:2.5rem">The route</h2><p>1) HTTP and REST. 2) Sessions and CORS. 3) Classic attacks and defenses. 4) Validation, limits and headers.</p>
+<h2>Patterns that repeat</h2><ul><li>Never trust the client: validate on the server.</li><li>Data and code travel apart: parameters, not concatenation.</li><li>Secrets only on the server or in CI secrets, never in the browser.</li></ul>
+<article class="card detail" style="margin:1rem 0">
+<h2>HTTP: request and response</h2><div class="codebox"><pre>GET /cursos HTTP/2
+accept: application/json
+
+200 OK
+content-type: application/json</pre></div>
+<h4>What it is</h4><p>Method, path, headers and body; status and response.</p>
+<h4>Why it works this way</h4><p>Each request stands alone: no memory between them.</p>
+<h4>What it is used for in real life</h4><p>Every web page, API and mobile app.</p>
+<h4>Common mistake</h4><div class="err">Believing the server remembers your last visit.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Whole request, whole response.</b></div>
+<h4>Step by step</h4><ol><li>Inspect a request in DevTools</li><li>Separate headers from body</li><li>Read status and content-type</li></ol><h4>Checkpoint challenge</h4><p>Describe a real request from your app without reading code.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>REST and methods</h2><div class="codebox"><pre>GET /tareas      POST /tareas
+PATCH /tareas/7  DELETE /tareas/7</pre></div>
+<h4>What it is</h4><p>Named resources and meaningful verbs.</p>
+<h4>Why it works this way</h4><p>GET changes nothing; POST creates; repeating DELETE is safe.</p>
+<h4>What it is used for in real life</h4><p>APIs others can predict.</p>
+<h4>Common mistake</h4><div class="err">A GET that deletes things.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Noun in the path, verb in the method.</b></div>
+<h4>Step by step</h4><ol><li>Name your resources</li><li>Assign one method per action</li><li>Ask what repeating does</li></ol><h4>Checkpoint challenge</h4><p>Design the tasks API and defend each method.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Status codes</h2><div class="codebox"><pre>201 creado · 400 dato malo · 401 sin sesión
+403 prohibido · 404 no existe · 429 demasiadas · 500 servidor</pre></div>
+<h4>What it is</h4><p>The number saying whose fault it is.</p>
+<h4>Why it works this way</h4><p>Clients act on the status, not the text.</p>
+<h4>What it is used for in real life</h4><p>Clear errors in apps and APIs.</p>
+<h4>Common mistake</h4><div class="err">200 with {error} inside.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>4xx your request; 5xx my server.</b></div>
+<h4>Step by step</h4><ol><li>Classify the failure</li><li>Return the exact status</li><li>Add a useful error body</li></ol><h4>Checkpoint challenge</h4><p>Map five failures in your app to their status.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>CORS without mystery</h2><div class="codebox"><pre>access-control-allow-origin: https://tu-sitio.example</pre></div>
+<h4>What it is</h4><p>The server says which origins may read its response.</p>
+<h4>Why it works this way</h4><p>It protects the user in their browser; it is not authentication.</p>
+<h4>What it is used for in real life</h4><p>APIs called from another domain.</p>
+<h4>Common mistake</h4><div class="err">Opening * with credentials and calling it safe.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>The server grants CORS.</b></div>
+<h4>Step by step</h4><ol><li>Identify origin and target</li><li>Allow only your origin</li><li>Do not confuse CORS with login</li></ol><h4>Checkpoint challenge</h4><p>Explain a CORS block from the headers.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Secure cookies and sessions</h2><div class="codebox"><pre>set-cookie: sesion=…; HttpOnly; Secure; SameSite=Lax; Path=/</pre></div>
+<h4>What it is</h4><p>The session travels by itself and JavaScript cannot read it.</p>
+<h4>Why it works this way</h4><p>HttpOnly cuts XSS theft; Secure demands HTTPS.</p>
+<h4>What it is used for in real life</h4><p>Classic web logins.</p>
+<h4>Common mistake</h4><div class="err">Keeping the session in localStorage for convenience.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>HttpOnly, Secure, SameSite: all three.</b></div>
+<h4>Step by step</h4><ol><li>Set all three flags</li><li>Short expiry plus renewal</li><li>Log out on the server too</li></ol><h4>Checkpoint challenge</h4><p>Audit your app&#39;s cookies flag by flag.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Tokens and authorization</h2><div class="codebox"><pre>authorization: Bearer &lt;token&gt;
+// el servidor verifica firma, caducidad y permiso</pre></div>
+<h4>What it is</h4><p>A signed credential the server checks every time.</p>
+<h4>Why it works this way</h4><p>Being authenticated is not permission for everything.</p>
+<h4>What it is used for in real life</h4><p>APIs, Supabase Auth and mobile apps.</p>
+<h4>Common mistake</h4><div class="err">Trusting the role the client sends.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Identity first, permission second.</b></div>
+<h4>Step by step</h4><ol><li>Verify signature and expiry</li><li>Take the user from the token, not the body</li><li>Check permission per resource</li></ol><h4>Checkpoint challenge</h4><p>Test your API as owner, as another, as nobody.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>XSS: data that becomes code</h2><div class="codebox"><pre>el.textContent = mensaje; // seguro
+// innerHTML con dato del usuario: peligro</pre></div>
+<h4>What it is</h4><p>User text executing in your page.</p>
+<h4>Why it works this way</h4><p>The browser cannot tell your HTML from theirs if mixed.</p>
+<h4>What it is used for in real life</h4><p>Chats, comments and profiles.</p>
+<h4>Common mistake</h4><div class="err">innerHTML with what someone typed.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Data as text, never as HTML.</b></div>
+<h4>Step by step</h4><ol><li>Find every innerHTML</li><li>Switch to textContent or the framework</li><li>Test with a tagged message</li></ol><h4>Checkpoint challenge</h4><p>Send a message with &lt;b&gt; and confirm it shows as text.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>CSRF and SameSite</h2><div class="codebox"><pre>// cookie SameSite=Lax + token en formularios que cambian datos</pre></div>
+<h4>What it is</h4><p>Another site using your session unasked.</p>
+<h4>Why it works this way</h4><p>The cookie travels alone; intent must be proven.</p>
+<h4>What it is used for in real life</h4><p>Cookie-based forms and actions.</p>
+<h4>Common mistake</h4><div class="err">Data-changing actions over GET.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Changing data needs proven intent.</b></div>
+<h4>Step by step</h4><ol><li>SameSite on the cookie</li><li>Token on every changing form</li><li>Nothing important over GET</li></ol><h4>Checkpoint challenge</h4><p>List your data-changing actions and their defense.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>SQL injection and parameters</h2><div class="codebox"><pre>select * from usuarios where id = $1
+-- el dato viaja aparte, jamás pegado al texto</pre></div>
+<h4>What it is</h4><p>Data glued into a query becomes commands.</p>
+<h4>Why it works this way</h4><p>With parameters the database never confuses data and code.</p>
+<h4>What it is used for in real life</h4><p>Every query with user input.</p>
+<h4>Common mistake</h4><div class="err">Concatenating and escaping by hand.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>$1 always; quotes never.</b></div>
+<h4>Step by step</h4><ol><li>Write the query with placeholders</li><li>Pass values separately</li><li>Test with a quote in the data</li></ol><h4>Checkpoint challenge</h4><p>Convert a concatenated query to parameters.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>CSP and headers</h2><div class="codebox"><pre>content-security-policy: default-src &#39;self&#39;; img-src &#39;self&#39; data:</pre></div>
+<h4>What it is</h4><p>The page declares what may load and from where.</p>
+<h4>Why it works this way</h4><p>Even if a foreign script slips in, the browser refuses it.</p>
+<h4>What it is used for in real life</h4><p>Defense in depth against XSS.</p>
+<h4>Common mistake</h4><div class="err">unsafe-inline everywhere to make it pass.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Allow yours, deny the rest.</b></div>
+<h4>Step by step</h4><ol><li>Start report-only</li><li>Allow your real origins</li><li>Enforce and watch reports</li></ol><h4>Checkpoint challenge</h4><p>Write your site&#39;s CSP from its Network tab.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Secrets and keys</h2><div class="codebox"><pre>// publicable + RLS: navegador
+// service_role, SMTP, pagos: solo servidor o secretos de CI</pre></div>
+<h4>What it is</h4><p>What the world may see and what never.</p>
+<h4>Why it works this way</h4><p>Rules guard the publishable key; the secret bypasses all.</p>
+<h4>What it is used for in real life</h4><p>Supabase, Brevo, payments and CI.</p>
+<h4>Common mistake</h4><div class="err">A secret in the repo, even briefly private.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>If it leaked, rotate it; deleting is not enough.</b></div>
+<h4>Step by step</h4><ol><li>Classify every key</li><li>Secrets to server or CI</li><li>Rotate anything that touched a commit</li></ol><h4>Checkpoint challenge</h4><p>Search your repo for keys and classify each.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Validation and rate limits</h2><div class="codebox"><pre>// servidor: forma, tamaño, tipos, permiso y 429 si abusan</pre></div>
+<h4>What it is</h4><p>The server accepts only what it expected, at its pace.</p>
+<h4>Why it works this way</h4><p>Clients can send anything, a thousand times.</p>
+<h4>What it is used for in real life</h4><p>Public APIs, login and forms.</p>
+<h4>Common mistake</h4><div class="err">Validating only in the browser.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Hard border: shape, size, rate.</b></div>
+<h4>Step by step</h4><ol><li>Validate shape and types on the server</li><li>Limit size and frequency</li><li>Answer 400 or 429 clearly</li></ol><h4>Checkpoint challenge</h4><p>Send your API huge and broken data; see what it does.</p>
+</article>
+<h2>Keep learning</h2>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a><a class="pill" href="learn-typescript.html">TypeScript</a><a class="pill" href="learn-tools-production.html">Herramientas · Producción</a><a class="pill" href="learn-sql.html">SQL profundo</a><a class="pill" href="learn-testing.html">Pruebas</a><a class="pill" href="learn-algorithms.html">Algoritmos</a><a class="pill" href="learn-real-web-apps.html">Apps web reales</a></nav>
+</section></main>
+<footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
+</body></html>

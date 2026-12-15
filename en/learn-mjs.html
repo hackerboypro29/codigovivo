@@ -37,6 +37,7 @@ const { total: totalCjs } = require(&#39;./precios.cjs&#39;);</pre></div>
 <h4>What it is used for in real life</h4><p>Reading old code without confusing it with yours.</p>
 <h4>Common mistake</h4><div class="err">Using require and __dirname inside an .mjs.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>import/export = ESM; require/module.exports = CJS.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Named export and import</h2><div class="codebox"><pre>export const IVA=.21;
@@ -48,6 +49,7 @@ import { total, IVA } from &#39;./precios.mjs&#39;;</pre></div>
 <h4>What it is used for in real life</h4><p>Utilities, constants and functions on one theme.</p>
 <h4>Common mistake</h4><div class="err">Asking for { Total } when total was exported.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Braces = exact name, capitals included.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Default export</h2><div class="codebox"><pre>export default function pintar(){ … }
@@ -57,6 +59,7 @@ import pintar from &#39;./pintar.mjs&#39;; // sin llaves</pre></div>
 <h4>What it is used for in real life</h4><p>One component, class or starring function.</p>
 <h4>Common mistake</h4><div class="err">Mixing braces and forgetting what was default.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>One clear star? Default. Several? Names.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Paths and extensions</h2><div class="codebox"><pre>import { total } from &#39;./precios.mjs&#39;;
@@ -66,6 +69,7 @@ import datos from &#39;../datos/cursos.json&#39; with { type:&#39;json&#39; };</
 <h4>What it is used for in real life</h4><p>Projects with lib, data and script folders.</p>
 <h4>Common mistake</h4><div class="err">&#39;./precios&#39; without .mjs: module not found.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>./ here, ../ up, extension always.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Terminal arguments</h2><div class="codebox"><pre>const [,,archivo=&#39;datos.json&#39;]=process.argv;
@@ -75,6 +79,7 @@ console.log(&#39;Leyendo&#39;,archivo);</pre></div>
 <h4>What it is used for in real life</h4><p>Your own tools, generators and maintenance scripts.</p>
 <h4>Common mistake</h4><div class="err">Hard-coding paths inside the code for every different use.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>argv[2] onward is your interface.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>package.json and type</h2><div class="codebox"><pre>{
@@ -86,6 +91,7 @@ console.log(&#39;Leyendo&#39;,archivo);</pre></div>
 <h4>What it is used for in real life</h4><p>Every Node project someone else must install and run.</p>
 <h4>Common mistake</h4><div class="err">Changing type and breaking old require scripts.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>.mjs always wins; type decides .js files.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>npm packages</h2><div class="codebox"><pre>npm install zod
@@ -95,6 +101,7 @@ import { z } from &#39;zod&#39;; // sin ./ : es paquete</pre></div>
 <h4>What it is used for in real life</h4><p>Validation, dates and service clients.</p>
 <h4>Common mistake</h4><div class="err">Installing huge packages for a three-line function.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>With ./ it is yours; without, package or Node.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Node builtins with node:</h2><div class="codebox"><pre>import { readFile } from &#39;node:fs/promises&#39;;
@@ -105,6 +112,7 @@ import { randomUUID } from &#39;node:crypto&#39;;</pre></div>
 <h4>What it is used for in real life</h4><p>Files, paths, crypto, servers and tests.</p>
 <h4>Common mistake</h4><div class="err">Hunting npm for what Node already gives free.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Before installing, ask if node: already has it.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>fs, path and url</h2><div class="codebox"><pre>import { readFile, writeFile } from &#39;node:fs/promises&#39;;
@@ -115,6 +123,7 @@ const texto=await readFile(ruta,&#39;utf8&#39;);</pre></div>
 <h4>What it is used for in real life</h4><p>Generators, backups, reports and sitemaps.</p>
 <h4>Common mistake</h4><div class="err">Relative paths that only work from one folder.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Neighbor file = new URL beside import.meta.url.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Exit codes and stderr</h2><div class="codebox"><pre>console.error(&#39;Falta el archivo&#39;);
@@ -124,6 +133,7 @@ process.exitCode=1;</pre></div>
 <h4>What it is used for in real life</h4><p>Tests, generators and piped commands.</p>
 <h4>Common mistake</h4><div class="err">Printing the error and exiting 0 as if nothing happened.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>0 is fine; non-zero is a problem.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>EventEmitter</h2><div class="codebox"><pre>import {EventEmitter} from &#39;node:events&#39;;
@@ -133,6 +143,7 @@ const bus=new EventEmitter(); bus.on(&#39;listo&#39;,x=&gt;console.log(x));</pre
 <h4>What it is used for in real life</h4><p>Task progress, servers and decoupled pieces.</p>
 <h4>Common mistake</h4><div class="err">Using events where a clear return told the story.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Events to announce; return to answer.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>A server with node:http</h2><div class="codebox"><pre>import {createServer} from &#39;node:http&#39;;
@@ -143,6 +154,7 @@ createServer((req,res)=&gt;{res.setHeader(&#39;content-type&#39;,&#39;applicatio
 <h4>What it is used for in real life</h4><p>Small APIs, webhooks and understanding the web inside.</p>
 <h4>Common mistake</h4><div class="err">Forgetting to end the response or set its content type.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>req comes in, a finished res goes out.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>node:util and debugging</h2><div class="codebox"><pre>import {inspect,parseArgs} from &#39;node:util&#39;;
@@ -152,6 +164,7 @@ console.log(inspect(datos,{depth:null,colors:true}));</pre></div>
 <h4>What it is used for in real life</h4><p>CLIs, readable logs and structure debugging.</p>
 <h4>Common mistake</h4><div class="err">Installing a package for what node: already solved.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>node: first; npm after.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Top-level await</h2><div class="codebox"><pre>const texto=await readFile(ruta,&#39;utf8&#39;);
@@ -162,6 +175,7 @@ console.log(JSON.parse(texto).length);
 <h4>What it is used for in real life</h4><p>Scripts loading configuration before working.</p>
 <h4>Common mistake</h4><div class="err">Slow await in a module everyone imports: everyone waits.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Great in scripts; careful in libraries.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>import.meta and environment</h2><div class="codebox"><pre>const puerto=process.env.PORT ?? 3000;
@@ -172,6 +186,7 @@ console.log(import.meta.url);</pre></div>
 <h4>What it is used for in real life</h4><p>Ports, API keys and production modes.</p>
 <h4>Common mistake</h4><div class="err">Writing the real key in the file “just for now”.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Secret in process.env; in code, only its name.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Dynamic import</h2><div class="codebox"><pre>const { pintar }=await import(&#39;./grafico.mjs&#39;);
@@ -181,6 +196,7 @@ console.log(import.meta.url);</pre></div>
 <h4>What it is used for in real life</h4><p>Rare panels, languages and optional tools.</p>
 <h4>Common mistake</h4><div class="err">Dynamic import for everything, losing early errors.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Static by default; dynamic if heavy or variable.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Cycles, architecture and tests</h2><div class="codebox"><pre>// precios.mjs no importa carrito.mjs si carrito ya lo importa
@@ -192,6 +208,7 @@ test(&#39;total&#39;,()=&gt;assert.equal(total(100),121));</pre></div>
 <h4>What it is used for in real life</h4><p>Projects that grow without becoming a ball of yarn.</p>
 <h4>Common mistake</h4><div class="err">Fixing the cycle with more imports instead of moving the shared part.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Shared code drops into a module that imports nobody.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Streams and pipelines</h2><div class="codebox"><pre>import {pipeline} from &#39;node:stream/promises&#39;;
@@ -201,6 +218,7 @@ await pipeline(leer,transformar,escribir);</pre></div>
 <h4>What it is used for in real life</h4><p>Large files, compression, logs and downloads.</p>
 <h4>Common mistake</h4><div class="err">readFile on a gigabyte to process line by line.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Big means chunks with pipeline.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Tests with node:test</h2><div class="codebox"><pre>import test from &#39;node:test&#39;;
@@ -211,6 +229,7 @@ test(&#39;suma&#39;,()=&gt;assert.equal(2+2,4));</pre></div>
 <h4>What it is used for in real life</h4><p>Libraries, generators and business rules with a safety net.</p>
 <h4>Common mistake</h4><div class="err">Testing only the happy path you already knew worked.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>One test per rule and per scare.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Child processes safely</h2><div class="codebox"><pre>import {execFile} from &#39;node:child_process&#39;;
@@ -220,9 +239,10 @@ execFile(&#39;git&#39;,[&#39;status&#39;,&#39;--short&#39;],(e,salida)=&gt;conso
 <h4>What it is used for in real life</h4><p>Git, images, tests and system tools.</p>
 <h4>Common mistake</h4><div class="err">Pasting user input inside a shell command.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Program plus array; shell only if needed.</b></div>
+
 </article>
 <h2>Keep learning</h2>
-<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a></nav>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a><a class="pill" href="learn-typescript.html">TypeScript</a><a class="pill" href="learn-tools-production.html">Herramientas · Producción</a><a class="pill" href="learn-http-apis-security.html">HTTP · APIs · Seguridad</a><a class="pill" href="learn-sql.html">SQL profundo</a><a class="pill" href="learn-testing.html">Pruebas</a><a class="pill" href="learn-algorithms.html">Algoritmos</a><a class="pill" href="learn-real-web-apps.html">Apps web reales</a></nav>
 </section></main>
 <footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
 </body></html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn Herramientas · Producción from scratch — lessons, practice and live editor | CódigoVivo</title>
+<meta name="description" content="Terminal and Linux, npm, Vite, environment, linting, DevTools and surprise-free production builds. 12 lessons with the why behind every pattern and 144 practices with instant explanations. Free, no account.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/en/learn-tools-production.html">
+<link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-tools-production.html">
+<link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-herramientas-produccion.html">
+<link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-herramientas-produccion.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Learn Herramientas · Producción from scratch — lessons, practice and live editor | CódigoVivo">
+<meta property="og:description" content="Terminal and Linux, npm, Vite, environment, linting, DevTools and surprise-free production builds. 12 lessons with the why behind every pattern and 144 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-tools-production.html">
+<meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn Herramientas · Producción from scratch — lessons, practice and live editor | CódigoVivo","description":"Terminal and Linux, npm, Vite, environment, linting, DevTools and surprise-free production builds. 12 lessons with the why behind every pattern and 144 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-tools-production.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+</head>
+<body><header class="top"><div class="wrap topin"><a class="logo" href="../?lang=en"><img src="../assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
+<nav class="main" style="display:flex"><a href="../#aprender/tools">Learn</a><a href="../#practicas/tools">Practice</a><a href="../#editor">Live editor</a><a href="https://hackerboypro29.github.io/codigovivo/aprender-herramientas-produccion.html">ES</a></nav></div></header>
+<main class="wrap"><section class="block">
+<span class="eyebrow"><span class="dot"></span>12 lessons · 144 practices</span>
+<h1>Learn <span class="grad">Herramientas · Producción</span> by understanding the why</h1>
+<p class="lead">Terminal and Linux, npm, Vite, environment, linting, DevTools and surprise-free production builds.</p>
+<div class="cta"><a class="btn" href="../?lang=en#aprender/tools">Start the lessons</a>
+<a class="btn ghost" href="../?lang=en#practicas/tools">Practice now</a>
+<a class="btn ghost" href="../?lang=en#editor">Editor with live preview</a></div>
+<h2 style="margin-top:2.5rem">The route</h2><p>1) Terminal. 2) npm and Vite. 3) Environment, lint and debugging. 4) Build, CI and deployment.</p>
+<h2>Patterns that repeat</h2><ul><li>One command, one job; pipes combine.</li><li>The lockfile is part of the code.</li><li>Anything starting VITE_ reaches the browser: never a secret.</li></ul>
+<article class="card detail" style="margin:1rem 0">
+<h2>Terminal and Linux basics</h2><div class="codebox"><pre>pwd
+ls -la
+cd proyecto &amp;&amp; mkdir datos</pre></div>
+<h4>What it is</h4><p>Move, look and create without a mouse.</p>
+<h4>Why it works this way</h4><p>Every server and CI speaks this language.</p>
+<h4>What it is used for in real life</h4><p>Projects, servers and automation.</p>
+<h4>Common mistake</h4><div class="err">Deleting without checking where you are.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>pwd before any rm.</b></div>
+<h4>Step by step</h4><ol><li>See where you are with pwd</li><li>List with ls -la</li><li>Move and create with cd and mkdir</li></ol><h4>Checkpoint challenge</h4><p>Create a whole project folder using only the terminal.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Files, pipes and searching</h2><div class="codebox"><pre>grep -rn &quot;TODO&quot; src | head -20
+cat datos.json | wc -l</pre></div>
+<h4>What it is</h4><p>Search text and chain small commands.</p>
+<h4>Why it works this way</h4><p>One command&#39;s output is the next one&#39;s input.</p>
+<h4>What it is used for in real life</h4><p>Logs, large codebases and cleanup.</p>
+<h4>Common mistake</h4><div class="err">Opening a hundred files by hand.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>grep finds; | combines.</b></div>
+<h4>Step by step</h4><ol><li>Search with grep -rn</li><li>Trim with head</li><li>Count with wc</li></ol><h4>Checkpoint challenge</h4><p>Find every TODO in a project in one command.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Permissions and processes</h2><div class="codebox"><pre>chmod +x script.mjs
+ps aux | grep node</pre></div>
+<h4>What it is</h4><p>Who may read, write and execute; what is running.</p>
+<h4>Why it works this way</h4><p>Linux protects by owner and permissions, not trust.</p>
+<h4>What it is used for in real life</h4><p>Scripts, servers and busy ports.</p>
+<h4>Common mistake</h4><div class="err">chmod 777 to make it work.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>The least permission that suffices.</b></div>
+<h4>Step by step</h4><ol><li>See permissions with ls -l</li><li>Grant only the missing permission</li><li>Check processes before killing anything</li></ol><h4>Checkpoint challenge</h4><p>Make a script executable without opening it to everyone.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>npm, packages and the lockfile</h2><div class="codebox"><pre>npm install
+npm ci   # en CI: exacto del lockfile
+npm run dev</pre></div>
+<h4>What it is</h4><p>Declared dependencies and frozen versions.</p>
+<h4>Why it works this way</h4><p>The lockfile makes your machine and CI install the same thing.</p>
+<h4>What it is used for in real life</h4><p>Every modern JavaScript project.</p>
+<h4>Common mistake</h4><div class="err">Deleting the lockfile when something fails.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>package.json wishes; the lockfile decides.</b></div>
+<h4>Step by step</h4><ol><li>Install and see what changed</li><li>Commit the lockfile</li><li>Use npm ci in CI</li></ol><h4>Checkpoint challenge</h4><p>Clone your project elsewhere and compare installs.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Vite: dev and build</h2><div class="codebox"><pre>npm create vite@latest mi-app
+npm run dev
+npm run build</pre></div>
+<h4>What it is</h4><p>Fast server while developing, optimized bundle to publish.</p>
+<h4>Why it works this way</h4><p>In dev it serves modules; in build it bundles and minifies.</p>
+<h4>What it is used for in real life</h4><p>React apps and modern sites.</p>
+<h4>Common mistake</h4><div class="err">Testing only in dev and publishing blind.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Dev for you; build for the world.</b></div>
+<h4>Step by step</h4><ol><li>Create and run in dev</li><li>Build and inspect dist</li><li>Serve the build and compare</li></ol><h4>Checkpoint challenge</h4><p>Serve the build locally and hunt one difference from dev.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Environment variables without secrets</h2><div class="codebox"><pre>VITE_SUPABASE_URL=https://tu-proyecto.supabase.co
+# service_role y llaves privadas: solo servidor o secretos de CI</pre></div>
+<h4>What it is</h4><p>Per-environment config, apart from code.</p>
+<h4>Why it works this way</h4><p>VITE_ values are embedded in the browser: public by design.</p>
+<h4>What it is used for in real life</h4><p>URLs and publishable keys; never secrets there.</p>
+<h4>Common mistake</h4><div class="err">Putting a private key in VITE_ or the repo.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Publishable to the browser; secret to the server.</b></div>
+<h4>Step by step</h4><ol><li>Classify each value: public or secret</li><li>Public to VITE_, secret to the server</li><li>Add .env to .gitignore</li></ol><h4>Checkpoint challenge</h4><p>Audit your .env and say what publishing it would do.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>ESLint and Prettier</h2><div class="codebox"><pre>npx eslint .
+npx prettier --check .</pre></div>
+<h4>What it is</h4><p>One catches mistakes; the other ends format arguments.</p>
+<h4>Why it works this way</h4><p>Same rules for you, your team and CI.</p>
+<h4>What it is used for in real life</h4><p>Code reviewed without noise.</p>
+<h4>Common mistake</h4><div class="err">Disabling rules instead of fixing causes.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Lint thinks; Prettier combs.</b></div>
+<h4>Step by step</h4><ol><li>Run lint and read one rule</li><li>Fix the cause, not the rule</li><li>Leave it in CI</li></ol><h4>Checkpoint challenge</h4><p>Leave lint and format running on every change.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>DevTools: console, network and elements</h2><div class="codebox"><pre>console.table(filas);
+// Red: estado, tiempo y cuerpo de cada petición</pre></div>
+<h4>What it is</h4><p>See what the browser really did.</p>
+<h4>Why it works this way</h4><p>The error, the request and applied CSS are there.</p>
+<h4>What it is used for in real life</h4><p>Blank pages, down APIs and stubborn CSS.</p>
+<h4>Common mistake</h4><div class="err">Guessing without opening the console.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Console, network, elements: in that order.</b></div>
+<h4>Step by step</h4><ol><li>Read the first console error</li><li>Inspect the request in Network</li><li>Check the applied CSS</li></ol><h4>Checkpoint challenge</h4><p>Break a request and find it with DevTools alone.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Debugging with breakpoints</h2><div class="codebox"><pre>debugger; // o un breakpoint en la línea sospechosa</pre></div>
+<h4>What it is</h4><p>Stop time and inspect every real value.</p>
+<h4>Why it works this way</h4><p>Seeing state beats imagining it with console.log.</p>
+<h4>What it is used for in real life</h4><p>State, async and loop bugs.</p>
+<h4>Common mistake</h4><div class="err">Twenty logs and no hypothesis.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Hypothesis, breakpoint, evidence.</b></div>
+<h4>Step by step</h4><ol><li>Write what you think happens</li><li>Stop right before it</li><li>Compare values with your hypothesis</li></ol><h4>Checkpoint challenge</h4><p>Solve a bug without adding a single console.log.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Production build and caching</h2><div class="codebox"><pre>npm run build
+# dist/assets/app-a1b2c3.js  &lt;- hash: caché larga y segura</pre></div>
+<h4>What it is</h4><p>Hashed files the browser may keep.</p>
+<h4>Why it works this way</h4><p>New content, new name; never serves stale.</p>
+<h4>What it is used for in real life</h4><p>Fast deploys with no cache blank pages.</p>
+<h4>Common mistake</h4><div class="err">Eternal cache on index.html.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Fresh HTML; hashed assets forever.</b></div>
+<h4>Step by step</h4><ol><li>Build and see the hashes</li><li>Change something and compare names</li><li>Check what is cached and for how long</li></ol><h4>Checkpoint challenge</h4><p>Explain why your deploy cannot serve old JS.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>CI that guards main</h2><div class="codebox"><pre>- run: npm ci
+- run: npm test
+- run: npm run build</pre></div>
+<h4>What it is</h4><p>Every change tested the same, without your machine.</p>
+<h4>Why it works this way</h4><p>CI has neither your cache nor your oversights.</p>
+<h4>What it is used for in real life</h4><p>Teams and self-publishing projects.</p>
+<h4>Common mistake</h4><div class="err">Publishing while CI is red.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Red does not ship.</b></div>
+<h4>Step by step</h4><ol><li>Install exactly with npm ci</li><li>Run tests and build</li><li>Publish only on green</li></ol><h4>Checkpoint challenge</h4><p>Fail CI on purpose and confirm it does not publish.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Deployment and rollback</h2><div class="codebox"><pre># publica el build probado; guarda el anterior
+# si algo rompe: vuelve al build bueno, luego depura</pre></div>
+<h4>What it is</h4><p>Publishing with a known way back.</p>
+<h4>Why it works this way</h4><p>A fast rollback beats a heroic fix.</p>
+<h4>What it is used for in real life</h4><p>Real launches with users.</p>
+<h4>Common mistake</h4><div class="err">Deploying Friday with no way back.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Restore first, understand later.</b></div>
+<h4>Step by step</h4><ol><li>Keep the previous good build</li><li>Publish and watch errors</li><li>If it breaks, roll back, then debug</li></ol><h4>Checkpoint challenge</h4><p>Rehearse a rollback before you need one.</p>
+</article>
+<h2>Keep learning</h2>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a><a class="pill" href="learn-typescript.html">TypeScript</a><a class="pill" href="learn-http-apis-security.html">HTTP · APIs · Seguridad</a><a class="pill" href="learn-sql.html">SQL profundo</a><a class="pill" href="learn-testing.html">Pruebas</a><a class="pill" href="learn-algorithms.html">Algoritmos</a><a class="pill" href="learn-real-web-apps.html">Apps web reales</a></nav>
+</section></main>
+<footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
+</body></html>

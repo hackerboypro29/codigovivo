@@ -35,6 +35,7 @@ nav a:hover { color: gold; }</pre></div>
 <h4>What it is used for in real life</h4><p>Themes, components and interactive states.</p>
 <h4>Common mistake</h4><div class="err">Huge selectors tied to the HTML.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>. = reusable class, # = only one.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Cascade and specificity</h2><div class="codebox"><pre>.btn{color:blue}
@@ -44,6 +45,7 @@ nav a:hover { color: gold; }</pre></div>
 <h4>What it is used for in real life</h4><p>Design systems and fixes without !important.</p>
 <h4>Common mistake</h4><div class="err">Using !important as a hammer.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>id &gt; class &gt; tag; tie = last one.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Box model</h2><div class="codebox"><pre>*{box-sizing:border-box}
@@ -53,6 +55,7 @@ nav a:hover { color: gold; }</pre></div>
 <h4>What it is used for in real life</h4><p>Cards that do not overflow and predictable spacing.</p>
 <h4>Common mistake</h4><div class="err">Bad math breaking the row.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Padding = air inside; margin = air outside.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Colors and units</h2><div class="codebox"><pre>color:#e8f0ff; font-size:1rem;
@@ -62,6 +65,7 @@ width:min(90%,70rem); height:100dvh;</pre></div>
 <h4>What it is used for in real life</h4><p>Truly responsive, accessible design.</p>
 <h4>Common mistake</h4><div class="err">Fixed pixels for all text.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Text in rem, spacing in rem, borders in px.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Typography</h2><div class="codebox"><pre>body{font:400 1rem/1.6 system-ui}
@@ -71,6 +75,7 @@ h1{letter-spacing:-.02em;text-wrap:balance}</pre></div>
 <h4>What it is used for in real life</h4><p>Blogs, dashboards and sales pages.</p>
 <h4>Common mistake</h4><div class="err">140-character lines.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>1rem/1.6 and about 70 characters per line.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>display and visibility</h2><div class="codebox"><pre>.oculto{display:none}
@@ -81,6 +86,7 @@ h1{letter-spacing:-.02em;text-wrap:balance}</pre></div>
 <h4>What it is used for in real life</h4><p>Menus, states, screen-reader text and stable spacing.</p>
 <h4>Common mistake</h4><div class="err">Hiding with display:none something the reader must announce.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>none does not exist; hidden is unseen.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Backgrounds, borders and shadows</h2><div class="codebox"><pre>.tarjeta{background:linear-gradient(160deg,#141b33,#0b1020);
@@ -90,6 +96,7 @@ h1{letter-spacing:-.02em;text-wrap:balance}</pre></div>
 <h4>What it is used for in real life</h4><p>Cards, buttons, heroes and dark themes with relief.</p>
 <h4>Common mistake</h4><div class="err">Hard black shadows on everything, like stickers.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>One imaginary light for the whole page.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Flexbox</h2><div class="codebox"><pre>.fila{display:flex;gap:1rem;
@@ -99,6 +106,7 @@ h1{letter-spacing:-.02em;text-wrap:balance}</pre></div>
 <h4>What it is used for in real life</h4><p>Bars, buttons, cards and perfect centering.</p>
 <h4>Common mistake</h4><div class="err">Hand-made margins instead of gap.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>justify = main axis, align = the other.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Grid</h2><div class="codebox"><pre>.rejilla{display:grid;gap:1rem;
@@ -108,6 +116,7 @@ h1{letter-spacing:-.02em;text-wrap:balance}</pre></div>
 <h4>What it is used for in real life</h4><p>Dashboards, galleries and responsive catalogs.</p>
 <h4>Common mistake</h4><div class="err">Grid for a simple button row.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>auto-fit + minmax = responsive without media queries.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Position and layers</h2><div class="codebox"><pre>.padre{position:relative}
@@ -117,6 +126,7 @@ h1{letter-spacing:-.02em;text-wrap:balance}</pre></div>
 <h4>What it is used for in real life</h4><p>Badges, menus, modals and sticky headers.</p>
 <h4>Common mistake</h4><div class="err">z-index without position does nothing.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>absolute always asks: relative to whom?</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Responsive design</h2><div class="codebox"><pre>@media (max-width:700px){
@@ -127,6 +137,7 @@ h1{letter-spacing:-.02em;text-wrap:balance}</pre></div>
 <h4>What it is used for in real life</h4><p>Most visits come from phones.</p>
 <h4>Common mistake</h4><div class="err">Designing only on a big monitor.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Mobile first: add columns as it grows.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Overflow and scrolling</h2><div class="codebox"><pre>.lista{max-height:20rem;overflow:auto;overscroll-behavior:contain}</pre></div>
@@ -135,6 +146,7 @@ h1{letter-spacing:-.02em;text-wrap:balance}</pre></div>
 <h4>What it is used for in real life</h4><p>Chats, wide tables, long code and side panels.</p>
 <h4>Common mistake</h4><div class="err">Global overflow:hidden to hide a broken layout.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>If it overflows, you decide: scroll, clip or redesign.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Forms and visible focus</h2><div class="codebox"><pre>input{accent-color:#53d8fb}
@@ -144,6 +156,7 @@ h1{letter-spacing:-.02em;text-wrap:balance}</pre></div>
 <h4>What it is used for in real life</h4><p>Sign-ups, settings and any Tab-navigable interface.</p>
 <h4>Common mistake</h4><div class="err">Removing the outline without adding your own focus.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Never delete focus: improve it.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Grid areas and subgrid</h2><div class="codebox"><pre>main{display:grid;grid-template-areas:&quot;menu datos&quot; &quot;menu pie&quot;;
@@ -153,6 +166,7 @@ h1{letter-spacing:-.02em;text-wrap:balance}</pre></div>
 <h4>What it is used for in real life</h4><p>Panels, dashboards and cards with aligned rows.</p>
 <h4>Common mistake</h4><div class="err">Counting numeric lines in a layout that changes weekly.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>If you can sketch it, name it with areas.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Variables and themes</h2><div class="codebox"><pre>:root{--fondo:#0b1020;--texto:#eef}
@@ -162,6 +176,7 @@ body{background:var(--fondo);color:var(--texto)}</pre></div>
 <h4>What it is used for in real life</h4><p>Dark mode, brands and design systems.</p>
 <h4>Common mistake</h4><div class="err">Repeating one hex 80 times.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Written three times? It is a variable.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Transitions and animation</h2><div class="codebox"><pre>.btn{transition:transform .18s}
@@ -172,6 +187,7 @@ body{background:var(--fondo);color:var(--texto)}</pre></div>
 <h4>What it is used for in real life</h4><p>Lively buttons and pro-feeling panels.</p>
 <h4>Common mistake</h4><div class="err">Animating width and dizzying users.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>150–250 ms, transform/opacity, respect reduced-motion.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Pseudo-classes and elements</h2><div class="codebox"><pre>a:focus-visible{outline:2px solid}
@@ -182,6 +198,7 @@ li:nth-child(odd){background:#111}
 <h4>What it is used for in real life</h4><p>Visible focus, zebra rows and clean decoration.</p>
 <h4>Common mistake</h4><div class="err">Removing outline with no replacement.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>: = state, :: = invented piece.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Container queries</h2><div class="codebox"><pre>.envoltura{container-type:inline-size}
@@ -191,6 +208,7 @@ li:nth-child(odd){background:#111}
 <h4>What it is used for in real life</h4><p>Reusable components that adapt wherever they land.</p>
 <h4>Common mistake</h4><div class="err">Window media queries for a component problem.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Window for the page; container for the piece.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Layers with @layer</h2><div class="codebox"><pre>@layer base, componentes, utilidades;
@@ -200,6 +218,7 @@ li:nth-child(odd){background:#111}
 <h4>What it is used for in real life</h4><p>Design systems, resets and utilities that must win.</p>
 <h4>Common mistake</h4><div class="err">Escalating specificity with ids and chained !important.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Declared order beats a shouting selector.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Modern color and preferences</h2><div class="codebox"><pre>.acento{color:oklch(78% .14 210)}
@@ -209,9 +228,10 @@ li:nth-child(odd){background:#111}
 <h4>What it is used for in real life</h4><p>Even palettes, themes and motion-sensitive users.</p>
 <h4>Common mistake</h4><div class="err">Animating everything while ignoring prefers-reduced-motion.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Color for the eye; motion only if accepted.</b></div>
+
 </article>
 <h2>Keep learning</h2>
-<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a></nav>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a><a class="pill" href="learn-typescript.html">TypeScript</a><a class="pill" href="learn-tools-production.html">Herramientas · Producción</a><a class="pill" href="learn-http-apis-security.html">HTTP · APIs · Seguridad</a><a class="pill" href="learn-sql.html">SQL profundo</a><a class="pill" href="learn-testing.html">Pruebas</a><a class="pill" href="learn-algorithms.html">Algoritmos</a><a class="pill" href="learn-real-web-apps.html">Apps web reales</a></nav>
 </section></main>
 <footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
 </body></html>

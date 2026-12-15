@@ -34,6 +34,7 @@
 <h4>What it is used for in real life</h4><p>Buttons, chats, dashboards and shops.</p>
 <h4>Common mistake</h4><div class="err">A 900-line God component.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>If it has its own name, it is a component.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Props</h2><div class="codebox"><pre>function Precio({valor}){return &lt;b&gt;{valor} €&lt;/b&gt;}
@@ -43,6 +44,7 @@
 <h4>What it is used for in real life</h4><p>Reusing cards with different data.</p>
 <h4>Common mistake</h4><div class="err">Trying to change a prop.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Props go down; never edited below.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>useState</h2><div class="codebox"><pre>const [n,setN]=useState(0);
@@ -52,6 +54,7 @@
 <h4>What it is used for in real life</h4><p>Counters, forms, chats and carts.</p>
 <h4>Common mistake</h4><div class="err">Changing n++ without setN.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Value + its remote: [n, setN].</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Events and updates</h2><div class="codebox"><pre>setN(n=&gt;n+1); // seguro si hay varias seguidas</pre></div>
@@ -60,6 +63,7 @@
 <h4>What it is used for in real life</h4><p>Fast clicks, timers and games.</p>
 <h4>Common mistake</h4><div class="err">Three setN(n+1) adding only one.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>If it depends on before, use a function.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Lifting state up</h2><div class="codebox"><pre>// el buscador y la lista comparten &#39;texto&#39;:
@@ -69,6 +73,7 @@
 <h4>What it is used for in real life</h4><p>Search with list, tabs and step forms.</p>
 <h4>Common mistake</h4><div class="err">Syncing siblings with effects chasing each other.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Who reads it? Their common parent keeps it.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Array and object state</h2><div class="codebox"><pre>setItems(xs=&gt;[...xs,nuevo]);
@@ -78,6 +83,7 @@ setUser(u=&gt;({...u,nombre:&#39;Ana&#39;}));</pre></div>
 <h4>What it is used for in real life</h4><p>To-dos, chats and profiles.</p>
 <h4>Common mistake</h4><div class="err">items.push(x) and expecting re-render.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Spread = photocopy with your change.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Controlled forms</h2><div class="codebox"><pre>&lt;input value={texto} onChange={e=&gt;setTexto(e.target.value)} /&gt;</pre></div>
@@ -86,6 +92,7 @@ setUser(u=&gt;({...u,nombre:&#39;Ana&#39;}));</pre></div>
 <h4>What it is used for in real life</h4><p>Login, search and editors.</p>
 <h4>Common mistake</h4><div class="err">value without onChange: frozen field.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>value and onChange always together.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>useEffect</h2><div class="codebox"><pre>useEffect(()=&gt;{ cargar(id); },[id]);</pre></div>
@@ -94,6 +101,7 @@ setUser(u=&gt;({...u,nombre:&#39;Ana&#39;}));</pre></div>
 <h4>What it is used for in real life</h4><p>Loading data and listening to Realtime.</p>
 <h4>Common mistake</h4><div class="err">Effects to compute what you already know.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Outside? Effect. Calculation? Direct.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Data, loading and error</h2><div class="codebox"><pre>if(cargando) return &lt;p&gt;Cargando…&lt;/p&gt;;
@@ -103,6 +111,7 @@ if(error) return &lt;p&gt;{error}&lt;/p&gt;;</pre></div>
 <h4>What it is used for in real life</h4><p>Every API or Supabase app.</p>
 <h4>Common mistake</h4><div class="err">Blank screen while loading.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Loading, error, data: the network trio.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Derived state, not duplicated</h2><div class="codebox"><pre>const visibles=cursos.filter(c=&gt;c.titulo.includes(texto));
@@ -112,6 +121,7 @@ if(error) return &lt;p&gt;{error}&lt;/p&gt;;</pre></div>
 <h4>What it is used for in real life</h4><p>Filters, totals, full names and validations.</p>
 <h4>Common mistake</h4><div class="err">A useEffect copying props into state on every change.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>If it can be computed, do not store it.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>useRef and the DOM</h2><div class="codebox"><pre>const entrada=useRef(null);
@@ -121,6 +131,7 @@ if(error) return &lt;p&gt;{error}&lt;/p&gt;;</pre></div>
 <h4>What it is used for in real life</h4><p>Focusing, measuring, scrolling and keeping interval ids.</p>
 <h4>Common mistake</h4><div class="err">Keeping in a ref what the screen must show.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Painted means state; merely remembered means ref.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>key to reset state</h2><div class="codebox"><pre>&lt;Formulario key={usuarioId} usuario={usuario}/&gt;</pre></div>
@@ -129,6 +140,7 @@ if(error) return &lt;p&gt;{error}&lt;/p&gt;;</pre></div>
 <h4>What it is used for in real life</h4><p>Switching user or document, or restarting a game.</p>
 <h4>Common mistake</h4><div class="err">Clearing ten states by hand inside an effect.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Different identity, different key.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Context</h2><div class="codebox"><pre>const Tema=createContext(&#39;oscuro&#39;);
@@ -138,6 +150,7 @@ const tema=useContext(Tema);</pre></div>
 <h4>What it is used for in real life</h4><p>Theme, language and session.</p>
 <h4>Common mistake</h4><div class="err">Context for every small variable.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Truly global: theme, language, user.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>useReducer</h2><div class="codebox"><pre>dispatch({type:&#39;sumar&#39;,id});
@@ -147,6 +160,7 @@ function reducer(estado,accion){ switch(accion.type){…} }</pre></div>
 <h4>What it is used for in real life</h4><p>Carts, games and large forms.</p>
 <h4>Common mistake</h4><div class="err">Reducer mutating state.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Many related actions = reducer.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Performance and memo</h2><div class="codebox"><pre>const total=useMemo(()=&gt;sumar(items),[items]);</pre></div>
@@ -155,6 +169,7 @@ function reducer(estado,accion){ switch(accion.type){…} }</pre></div>
 <h4>What it is used for in real life</h4><p>Huge lists and charts.</p>
 <h4>Common mistake</h4><div class="err">Memoizing everything without measuring.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Measure first; optimize the real bottleneck.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Architecture and routes</h2><div class="codebox"><pre>src/pages  src/components  src/lib
@@ -164,6 +179,7 @@ function reducer(estado,accion){ switch(accion.type){…} }</pre></div>
 <h4>What it is used for in real life</h4><p>Apps growing from toy to product.</p>
 <h4>Common mistake</h4><div class="err">All logic inside App.jsx.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Page orchestrates, component renders, lib computes.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Custom hooks</h2><div class="codebox"><pre>function useLocal(clave,inicial){const [v,setV]=useState(()=&gt;leer(clave,inicial));
@@ -173,6 +189,7 @@ function reducer(estado,accion){ switch(accion.type){…} }</pre></div>
 <h4>What it is used for in real life</h4><p>Local data, media queries, forms and requests.</p>
 <h4>Common mistake</h4><div class="err">Calling hooks in conditions or inside loops.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Same logic twice means a custom hook.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>lazy and Suspense</h2><div class="codebox"><pre>const Panel=lazy(()=&gt;import(&#39;./Panel.jsx&#39;));
@@ -182,6 +199,7 @@ function reducer(estado,accion){ switch(accion.type){…} }</pre></div>
 <h4>What it is used for in real life</h4><p>Routes, editors, charts and admin panels.</p>
 <h4>Common mistake</h4><div class="err">Splitting so small that requests dominate.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Heavy and late means lazy with an honest fallback.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Error boundaries</h2><div class="codebox"><pre>&lt;LimiteDeError fallback={&lt;p&gt;Algo falló aquí&lt;/p&gt;}&gt;
@@ -192,6 +210,7 @@ function reducer(estado,accion){ switch(accion.type){…} }</pre></div>
 <h4>What it is used for in real life</h4><p>Charts, external widgets and independent sections.</p>
 <h4>Common mistake</h4><div class="err">Expecting it to catch event or fetch errors by itself.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>The piece fails, not the page.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Testing components</h2><div class="codebox"><pre>// pintar, buscar por rol, teclear, afirmar lo visible:
@@ -201,9 +220,10 @@ function reducer(estado,accion){ switch(accion.type){…} }</pre></div>
 <h4>What it is used for in real life</h4><p>Forms, error states and flows that must not break.</p>
 <h4>Common mistake</h4><div class="err">Asserting internal classes that change every redesign.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Find by role; assert what is seen.</b></div>
+
 </article>
 <h2>Keep learning</h2>
-<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a></nav>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a><a class="pill" href="learn-typescript.html">TypeScript</a><a class="pill" href="learn-tools-production.html">Herramientas · Producción</a><a class="pill" href="learn-http-apis-security.html">HTTP · APIs · Seguridad</a><a class="pill" href="learn-sql.html">SQL profundo</a><a class="pill" href="learn-testing.html">Pruebas</a><a class="pill" href="learn-algorithms.html">Algoritmos</a><a class="pill" href="learn-real-web-apps.html">Apps web reales</a></nav>
 </section></main>
 <footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
 </body></html>

@@ -35,6 +35,7 @@ git status   // qué cambió y qué está elegido</pre></div>
 <h4>What it is used for in real life</h4><p>Every project from day one, even solo ones.</p>
 <h4>Common mistake</h4><div class="err">Working for weeks before the first commit.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>When in doubt, git status: it usually names the next step.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Add and commit</h2><div class="codebox"><pre>git add src/precios.mjs
@@ -44,6 +45,7 @@ git commit -m &quot;Calcula el total con impuestos&quot;</pre></div>
 <h4>What it is used for in real life</h4><p>History that reads like the project&#39;s story.</p>
 <h4>Common mistake</h4><div class="err">A giant commit named “changes”.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>One commit, one reason; the message says why.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Log and diff</h2><div class="codebox"><pre>git log --oneline -10
@@ -54,6 +56,7 @@ git diff --staged   // listo para commit</pre></div>
 <h4>What it is used for in real life</h4><p>Reviewing before saving and hunting when a bug entered.</p>
 <h4>Common mistake</h4><div class="err">Committing without the diff: secrets and noise sneak in that way.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>- is what leaves; + is what enters.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Branches</h2><div class="codebox"><pre>git switch -c correo-bienvenida
@@ -64,6 +67,7 @@ git branch</pre></div>
 <h4>What it is used for in real life</h4><p>New features, experiments and urgent fixes.</p>
 <h4>Common mistake</h4><div class="err">Doing everything on main and never shipping half of it.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Short branch, clear name, deleted when merged.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Configuration and aliases</h2><div class="codebox"><pre>git config --global user.name &#39;Tu Nombre&#39;
@@ -73,6 +77,7 @@ git config --global alias.st &#39;status --short&#39;</pre></div>
 <h4>What it is used for in real life</h4><p>Several projects, work email and everyday commands.</p>
 <h4>Common mistake</h4><div class="err">Committing with the wrong email in the work repo.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Global for you; local when the repo rules.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Messages that help</h2><div class="codebox"><pre>fix(chat): no perder el borrador al recargar
@@ -83,6 +88,7 @@ El estado vivía solo en memoria.</pre></div>
 <h4>What it is used for in real life</h4><p>Readable history, reviews and finding regressions.</p>
 <h4>Common mistake</h4><div class="err">Messages like changes, fix2 or finally.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Subject what it does; body why.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Merge</h2><div class="codebox"><pre>git switch main
@@ -92,6 +98,7 @@ git merge correo-bienvenida</pre></div>
 <h4>What it is used for in real life</h4><p>Bringing a finished feature into the main line.</p>
 <h4>Common mistake</h4><div class="err">Months-old branches nobody dares to merge.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Merge often and small: pain does not pile up.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Conflicts</h2><div class="codebox"><pre>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
@@ -104,6 +111,7 @@ const puerto=8080;
 <h4>What it is used for in real life</h4><p>Real teamwork without losing anyone&#39;s work.</p>
 <h4>Common mistake</h4><div class="err">Deleting the other block without reading it.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>A conflict is not an error: it is a question with markers.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Remote: push and pull</h2><div class="codebox"><pre>git remote add origin &lt;url-del-repo&gt;
@@ -114,6 +122,7 @@ git pull</pre></div>
 <h4>What it is used for in real life</h4><p>Backup, another computer and collaboration.</p>
 <h4>Common mistake</h4><div class="err">Force pushing over others&#39; work to “fix” a rejection.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Push rejected = pull first, read, then push.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Pull requests</h2><div class="codebox"><pre>git push -u origin correo-bienvenida
@@ -123,6 +132,7 @@ git pull</pre></div>
 <h4>What it is used for in real life</h4><p>Teams, open source and your future self reviewing.</p>
 <h4>Common mistake</h4><div class="err">A 3,000-line PR with no description.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Small, with the why on top and how to test it.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Tags and releases</h2><div class="codebox"><pre>git tag -a v1.2.0 -m &#39;JSON y más lecciones&#39;
@@ -132,6 +142,7 @@ git push origin v1.2.0</pre></div>
 <h4>What it is used for in real life</h4><p>Versions, release notes and returning to the known.</p>
 <h4>Common mistake</h4><div class="err">Moving a published tag as if it were a branch.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Branches walk; tags stand.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Local hooks</h2><div class="codebox"><pre># .git/hooks/pre-commit
@@ -141,6 +152,7 @@ npm test</pre></div>
 <h4>What it is used for in real life</h4><p>Formatting, fast tests and catching pasted secrets.</p>
 <h4>Common mistake</h4><div class="err">Slow hooks the whole team learns to skip.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>A fast hook or an ignored hook.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Issues and templates</h2><div class="codebox"><pre>## Qué pasa
@@ -151,6 +163,7 @@ npm test</pre></div>
 <h4>What it is used for in real life</h4><p>Bugs, ideas, tasks and closing with the PR that solves it.</p>
 <h4>Common mistake</h4><div class="err">Issues saying it does not work with no steps or environment.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>What happens, what I expected, how to repeat it.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Undoing: restore and revert</h2><div class="codebox"><pre>git restore src/app.mjs     // descarta lo no guardado
@@ -160,6 +173,7 @@ git revert &lt;commit&gt;         // commit nuevo que deshace</pre></div>
 <h4>What it is used for in real life</h4><p>Production mistakes and files broken while experimenting.</p>
 <h4>Common mistake</h4><div class="err">reset --hard over already published commits.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Already shared? Revert. Only yours? Restore.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Stash and careful rebase</h2><div class="codebox"><pre>git stash push -m &quot;a medias&quot;
@@ -170,6 +184,7 @@ git rebase main   // solo ramas sin compartir</pre></div>
 <h4>What it is used for in real life</h4><p>Urgent interruptions and clean branches before the PR.</p>
 <h4>Common mistake</h4><div class="err">Rebasing a branch someone already pulled.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Shared history is never rewritten; yours, calmly.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>GitHub Actions and Pages</h2><div class="codebox"><pre># .github/workflows/pruebas.yml
@@ -183,6 +198,7 @@ jobs:
 <h4>What it is used for in real life</h4><p>Automatic tests, builds and your page live for free.</p>
 <h4>Common mistake</h4><div class="err">Publishing untested because “it works on my machine”.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>If you do it on every push, let Actions do it.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Secrets, security and .gitignore</h2><div class="codebox"><pre># .gitignore
@@ -195,6 +211,7 @@ node_modules/
 <h4>What it is used for in real life</h4><p>Brevo and Supabase keys in Actions without exposing them.</p>
 <h4>Common mistake</h4><div class="err">Pushing .env once and believing deletion is enough.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Exposed secret = rotated; .gitignore from the first commit.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Cherry-pick</h2><div class="codebox"><pre>git cherry-pick a1b2c3d</pre></div>
@@ -203,6 +220,7 @@ node_modules/
 <h4>What it is used for in real life</h4><p>Urgent fixes to the released branch and pinpoint rescues.</p>
 <h4>Common mistake</h4><div class="err">Cherry-picking half a branch instead of an honest merge.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>One commit, cherry; a history, merge.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Bisect and blame</h2><div class="codebox"><pre>git bisect start
@@ -213,6 +231,7 @@ git bisect good v1.1.0</pre></div>
 <h4>What it is used for in real life</h4><p>Regressions with no clear culprit and understanding old code.</p>
 <h4>Common mistake</h4><div class="err">Reading the whole log by eye hunting the failure.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Known good and bad: bisect does the rest.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Large files and LFS</h2><div class="codebox"><pre>git lfs track &#39;*.psd&#39;
@@ -222,9 +241,10 @@ git add .gitattributes</pre></div>
 <h4>What it is used for in real life</h4><p>Designs, video, audio and versioned heavy data.</p>
 <h4>Common mistake</h4><div class="err">Pushing the 400 MB video and discovering LFS after.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Heavy and binary: LFS before the first commit.</b></div>
+
 </article>
 <h2>Keep learning</h2>
-<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-brevo.html">Brevo</a></nav>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-brevo.html">Brevo</a><a class="pill" href="learn-typescript.html">TypeScript</a><a class="pill" href="learn-tools-production.html">Herramientas · Producción</a><a class="pill" href="learn-http-apis-security.html">HTTP · APIs · Seguridad</a><a class="pill" href="learn-sql.html">SQL profundo</a><a class="pill" href="learn-testing.html">Pruebas</a><a class="pill" href="learn-algorithms.html">Algoritmos</a><a class="pill" href="learn-real-web-apps.html">Apps web reales</a></nav>
 </section></main>
 <footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
 </body></html>

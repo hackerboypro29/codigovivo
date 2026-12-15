@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn Pruebas from scratch — lessons, practice and live editor | CódigoVivo</title>
+<meta name="description" content="Unit, integration and E2E with Vitest, Testing Library, Playwright, CI and accessibility. 10 lessons with the why behind every pattern and 120 practices with instant explanations. Free, no account.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/en/learn-testing.html">
+<link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-testing.html">
+<link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-pruebas.html">
+<link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-pruebas.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Learn Pruebas from scratch — lessons, practice and live editor | CódigoVivo">
+<meta property="og:description" content="Unit, integration and E2E with Vitest, Testing Library, Playwright, CI and accessibility. 10 lessons with the why behind every pattern and 120 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-testing.html">
+<meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn Pruebas from scratch — lessons, practice and live editor | CódigoVivo","description":"Unit, integration and E2E with Vitest, Testing Library, Playwright, CI and accessibility. 10 lessons with the why behind every pattern and 120 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-testing.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+</head>
+<body><header class="top"><div class="wrap topin"><a class="logo" href="../?lang=en"><img src="../assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
+<nav class="main" style="display:flex"><a href="../#aprender/testing">Learn</a><a href="../#practicas/testing">Practice</a><a href="../#editor">Live editor</a><a href="https://hackerboypro29.github.io/codigovivo/aprender-pruebas.html">ES</a></nav></div></header>
+<main class="wrap"><section class="block">
+<span class="eyebrow"><span class="dot"></span>10 lessons · 120 practices</span>
+<h1>Learn <span class="grad">Pruebas</span> by understanding the why</h1>
+<p class="lead">Unit, integration and E2E with Vitest, Testing Library, Playwright, CI and accessibility.</p>
+<div class="cta"><a class="btn" href="../?lang=en#aprender/testing">Start the lessons</a>
+<a class="btn ghost" href="../?lang=en#practicas/testing">Practice now</a>
+<a class="btn ghost" href="../?lang=en#editor">Editor with live preview</a></div>
+<h2 style="margin-top:2.5rem">The route</h2><p>1) What to test. 2) Unit and components. 3) E2E and doubles. 4) CI, accessibility and honest coverage.</p>
+<h2>Patterns that repeat</h2><ul><li>Test behavior, not internals.</li><li>Many fast, few slow: the pyramid.</li><li>A test that never fails proves nothing.</li></ul>
+<article class="card detail" style="margin:1rem 0">
+<h2>What to test and the pyramid</h2><div class="codebox"><pre>// muchas unitarias rápidas
+// algunas de integración
+// pocas E2E del camino crítico</pre></div>
+<h4>What it is</h4><p>Confidence where it hurts, not coverage as sport.</p>
+<h4>Why it works this way</h4><p>Fast tests always run; slow ones get skipped.</p>
+<h4>What it is used for in real life</h4><p>Deciding where to spend your tests.</p>
+<h4>Common mistake</h4><div class="err">Only slow, fragile E2E.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Logic below, critical path above.</b></div>
+<h4>Step by step</h4><ol><li>List what hurts if it breaks</li><li>Push each test to the fastest level</li><li>Save E2E for the critical path</li></ol><h4>Checkpoint challenge</h4><p>Draw your app&#39;s pyramid with real tests.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>First unit test</h2><div class="codebox"><pre>import { it, expect } from &#39;vitest&#39;;
+it(&#39;suma el total&#39;, () =&gt; { expect(total([2, 3])).toBe(5); });</pre></div>
+<h4>What it is</h4><p>One function, one promise, one verdict.</p>
+<h4>Why it works this way</h4><p>No network or screen: milliseconds.</p>
+<h4>What it is used for in real life</h4><p>Prices, dates and validation.</p>
+<h4>Common mistake</h4><div class="err">Testing only that it does not explode.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Input, action, expectation.</b></div>
+<h4>Step by step</h4><ol><li>Pick a pure function</li><li>Write the happy case and the edge</li><li>Break it and see the failure</li></ol><h4>Checkpoint challenge</h4><p>Test your pricing function with an empty list.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Edge cases</h2><div class="codebox"><pre>// vacío, cero, negativo, enorme, nulo, texto con espacios</pre></div>
+<h4>What it is</h4><p>Where real bugs live.</p>
+<h4>Why it works this way</h4><p>You already tested the happy path by using the app.</p>
+<h4>What it is used for in real life</h4><p>Forms, money and dates.</p>
+<h4>Common mistake</h4><div class="err">One pretty case.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Empty, boundary, abuse.</b></div>
+<h4>Step by step</h4><ol><li>List the extremes</li><li>Test each one</li><li>Add the bug that already bit you</li></ol><h4>Checkpoint challenge</h4><p>Write five edge cases for one of your functions.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Components as a user</h2><div class="codebox"><pre>render(&lt;Login /&gt;);
+await user.type(screen.getByLabelText(&#39;Correo&#39;), &#39;a@b.co&#39;);</pre></div>
+<h4>What it is</h4><p>Find by role and label, not classes.</p>
+<h4>Why it works this way</h4><p>If users cannot find it, neither can the test.</p>
+<h4>What it is used for in real life</h4><p>React forms and screens.</p>
+<h4>Common mistake</h4><div class="err">Testing internal state and CSS classes.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Role and label, like a person.</b></div>
+<h4>Step by step</h4><ol><li>Render the component</li><li>Act as the user</li><li>Assert what is seen</li></ol><h4>Checkpoint challenge</h4><p>Test a login without touching a CSS class.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Mocks, fixtures and time</h2><div class="codebox"><pre>const api = vi.fn().mockResolvedValue({ ok: true });
+vi.useFakeTimers();</pre></div>
+<h4>What it is</h4><p>Control network and clock so tests are deterministic.</p>
+<h4>Why it works this way</h4><p>Whatever depends on the world flakes.</p>
+<h4>What it is used for in real life</h4><p>APIs, dates and timers.</p>
+<h4>Common mistake</h4><div class="err">Mocking the very thing under test.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Double the border, not the logic.</b></div>
+<h4>Step by step</h4><ol><li>Identify the border</li><li>Double it with fixed data</li><li>Freeze time</li></ol><h4>Checkpoint challenge</h4><p>Make a flaky test deterministic.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Integration with a real database</h2><div class="codebox"><pre>// base de prueba desechable: esquema, RLS y consultas de verdad</pre></div>
+<h4>What it is</h4><p>Your pieces together against real SQL.</p>
+<h4>Why it works this way</h4><p>A database mock does not know your constraints.</p>
+<h4>What it is used for in real life</h4><p>RLS, migrations and queries.</p>
+<h4>Common mistake</h4><div class="err">Trusting the mock resembles it.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Real SQL in a disposable database.</b></div>
+<h4>Step by step</h4><ol><li>Spin up a test database</li><li>Apply migrations</li><li>Test as two users</li></ol><h4>Checkpoint challenge</h4><p>Prove another user cannot read your rows.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>E2E with Playwright</h2><div class="codebox"><pre>await page.getByLabel(&#39;Correo&#39;).fill(&#39;a@b.co&#39;);
+await page.getByRole(&#39;button&#39;, { name: &#39;Entrar&#39; }).click();</pre></div>
+<h4>What it is</h4><p>The whole browser walking the critical path.</p>
+<h4>Why it works this way</h4><p>It catches what no single piece sees.</p>
+<h4>What it is used for in real life</h4><p>Signup, purchase and publishing.</p>
+<h4>Common mistake</h4><div class="err">E2E for every button.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Few paths, the ones that pay.</b></div>
+<h4>Step by step</h4><ol><li>Pick the critical path</li><li>Find by role and label</li><li>Wait for conditions, not seconds</li></ol><h4>Checkpoint challenge</h4><p>Automate signup and the first task.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Tests in CI</h2><div class="codebox"><pre>- run: npm ci
+- run: npm test
+- run: npx playwright test</pre></div>
+<h4>What it is</h4><p>The gate nobody skips.</p>
+<h4>Why it works this way</h4><p>On your machine it is forgotten; in CI it is not.</p>
+<h4>What it is used for in real life</h4><p>Every change to main.</p>
+<h4>Common mistake</h4><div class="err">Retrying flakes until they pass.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Red gets fixed or removed with a reason.</b></div>
+<h4>Step by step</h4><ol><li>Always run unit tests</li><li>E2E on the critical path</li><li>Keep the failure report</li></ol><h4>Checkpoint challenge</h4><p>Make a failure block publishing.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Tested accessibility</h2><div class="codebox"><pre>// teclado completo, foco visible, etiquetas, contraste, axe</pre></div>
+<h4>What it is</h4><p>Everyone can, proven not promised.</p>
+<h4>Why it works this way</h4><p>Role-based tests already demand good semantics.</p>
+<h4>What it is used for in real life</h4><p>Forms, menus and modals.</p>
+<h4>Common mistake</h4><div class="err">Only the automated scanner, then run.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Keyboard first, scanner second.</b></div>
+<h4>Step by step</h4><ol><li>Walk it keyboard-only</li><li>Run the scanner</li><li>Fix focus and labels</li></ol><h4>Checkpoint challenge</h4><p>Finish your main flow without a mouse.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Honest coverage</h2><div class="codebox"><pre>// 90% de líneas sin expectativas = 0% de confianza</pre></div>
+<h4>What it is</h4><p>What ran, not what was checked.</p>
+<h4>Why it works this way</h4><p>A weak assertion covers without protecting.</p>
+<h4>What it is used for in real life</h4><p>Finding zones with no tests at all.</p>
+<h4>Common mistake</h4><div class="err">Chasing the number.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Coverage points; assertions protect.</b></div>
+<h4>Step by step</h4><ol><li>See what never ran</li><li>Ask if it hurts</li><li>Test behavior, not lines</li></ol><h4>Checkpoint challenge</h4><p>Find a critical untested zone and cover it.</p>
+</article>
+<h2>Keep learning</h2>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a><a class="pill" href="learn-typescript.html">TypeScript</a><a class="pill" href="learn-tools-production.html">Herramientas · Producción</a><a class="pill" href="learn-http-apis-security.html">HTTP · APIs · Seguridad</a><a class="pill" href="learn-sql.html">SQL profundo</a><a class="pill" href="learn-algorithms.html">Algoritmos</a><a class="pill" href="learn-real-web-apps.html">Apps web reales</a></nav>
+</section></main>
+<footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
+</body></html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn Algoritmos from scratch — lessons, practice and live editor | CódigoVivo</title>
+<meta name="description" content="Big O, maps, stacks, trees, graphs, binary search, sorting, recursion and dynamic programming. 10 lessons with the why behind every pattern and 120 practices with instant explanations. Free, no account.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/en/learn-algorithms.html">
+<link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-algorithms.html">
+<link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-algoritmos.html">
+<link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-algoritmos.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Learn Algoritmos from scratch — lessons, practice and live editor | CódigoVivo">
+<meta property="og:description" content="Big O, maps, stacks, trees, graphs, binary search, sorting, recursion and dynamic programming. 10 lessons with the why behind every pattern and 120 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-algorithms.html">
+<meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn Algoritmos from scratch — lessons, practice and live editor | CódigoVivo","description":"Big O, maps, stacks, trees, graphs, binary search, sorting, recursion and dynamic programming. 10 lessons with the why behind every pattern and 120 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-algorithms.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+</head>
+<body><header class="top"><div class="wrap topin"><a class="logo" href="../?lang=en"><img src="../assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
+<nav class="main" style="display:flex"><a href="../#aprender/algo">Learn</a><a href="../#practicas/algo">Practice</a><a href="../#editor">Live editor</a><a href="https://hackerboypro29.github.io/codigovivo/aprender-algoritmos.html">ES</a></nav></div></header>
+<main class="wrap"><section class="block">
+<span class="eyebrow"><span class="dot"></span>10 lessons · 120 practices</span>
+<h1>Learn <span class="grad">Algoritmos</span> by understanding the why</h1>
+<p class="lead">Big O, maps, stacks, trees, graphs, binary search, sorting, recursion and dynamic programming.</p>
+<div class="cta"><a class="btn" href="../?lang=en#aprender/algo">Start the lessons</a>
+<a class="btn ghost" href="../?lang=en#practicas/algo">Practice now</a>
+<a class="btn ghost" href="../?lang=en#editor">Editor with live preview</a></div>
+<h2 style="margin-top:2.5rem">The route</h2><p>1) Cost and structures. 2) Searching and sorting. 3) Trees and graphs. 4) Recursion and dynamics.</p>
+<h2>Patterns that repeat</h2><ul><li>Correct first, fast second, always measured.</li><li>A Map makes lookup almost free.</li><li>Split the problem until it is obvious.</li></ul>
+<article class="card detail" style="margin:1rem 0">
+<h2>Big O without fear</h2><div class="codebox"><pre>// O(1) directo · O(log n) mitad · O(n) todo · O(n²) todo con todo</pre></div>
+<h4>What it is</h4><p>How work grows as data grows.</p>
+<h4>Why it works this way</h4><p>With ten it hardly matters; with a million it decides.</p>
+<h4>What it is used for in real life</h4><p>Lists, search and dashboards.</p>
+<h4>Common mistake</h4><div class="err">Optimizing what runs once.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Count loops over the data.</b></div>
+<h4>Step by step</h4><ol><li>Count passes over n</li><li>Ask what 100 times more does</li><li>Measure before rewriting</li></ol><h4>Checkpoint challenge</h4><p>Classify five of your functions by their O.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Arrays and strings</h2><div class="codebox"><pre>let i = 0, j = xs.length - 1; // dos punteros</pre></div>
+<h4>What it is</h4><p>Walk with intent: pointers and windows.</p>
+<h4>Why it works this way</h4><p>Many O(n²) are an O(n) with two indexes.</p>
+<h4>What it is used for in real life</h4><p>Palindromes, sums and windows.</p>
+<h4>Common mistake</h4><div class="err">Loop inside loop by reflex.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Two pointers before two loops.</b></div>
+<h4>Step by step</h4><ol><li>Draw the list</li><li>Place the pointers</li><li>Move one by a clear rule</li></ol><h4>Checkpoint challenge</h4><p>Solve a pair summing to X in one pass.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Hash maps</h2><div class="codebox"><pre>const porId = new Map(filas.map(f =&gt; [f.id, f]));
+porId.get(id); // casi O(1)</pre></div>
+<h4>What it is</h4><p>Lookup by key without scanning.</p>
+<h4>Why it works this way</h4><p>You trade memory for time.</p>
+<h4>What it is used for in real life</h4><p>Joining data, counting and deduping.</p>
+<h4>Common mistake</h4><div class="err">find inside a map.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>If you look up often, index once.</b></div>
+<h4>Step by step</h4><ol><li>Build the Map once</li><li>Look up by key</li><li>Compare timings</li></ol><h4>Checkpoint challenge</h4><p>Remove a find inside a loop with a Map.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Stacks and queues</h2><div class="codebox"><pre>pila.push(x); pila.pop();      // último en entrar
+cola.push(x); cola.shift();    // primero en entrar</pre></div>
+<h4>What it is</h4><p>Exit order as a tool.</p>
+<h4>Why it works this way</h4><p>Undo is a stack; serving is a queue.</p>
+<h4>What it is used for in real life</h4><p>Editors, navigation and jobs.</p>
+<h4>Common mistake</h4><div class="err">shift on huge queues without thinking.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Stack reverses; queue keeps turns.</b></div>
+<h4>Step by step</h4><ol><li>Ask who leaves first</li><li>Pick stack or queue</li><li>Test with three items</li></ol><h4>Checkpoint challenge</h4><p>Build undo/redo with two stacks.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Linked lists</h2><div class="codebox"><pre>const nodo = { valor: 7, siguiente: otro };</pre></div>
+<h4>What it is</h4><p>Nodes pointing onward; insert without moving anyone.</p>
+<h4>Why it works this way</h4><p>Arrays win access; lists win surgery.</p>
+<h4>What it is used for in real life</h4><p>Histories and internal structures.</p>
+<h4>Common mistake</h4><div class="err">Using it where an array sufficed.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Direct access or surgery: choose.</b></div>
+<h4>Step by step</h4><ol><li>Draw nodes and arrows</li><li>Insert by changing two arrows</li><li>Walk to null</li></ol><h4>Checkpoint challenge</h4><p>Insert and delete in the middle, drawing first.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Binary search</h2><div class="codebox"><pre>while (lo &lt;= hi) { const m = (lo + hi) &gt;&gt; 1; /* mitad fuera */ }</pre></div>
+<h4>What it is</h4><p>Each step discards half, if sorted.</p>
+<h4>Why it works this way</h4><p>A million in twenty questions.</p>
+<h4>What it is used for in real life</h4><p>Sorted catalogs and versions.</p>
+<h4>Common mistake</h4><div class="err">Binary search on unsorted data.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Sorted first, half second.</b></div>
+<h4>Step by step</h4><ol><li>Confirm the order</li><li>Look at the middle</li><li>Discard one half</li></ol><h4>Checkpoint challenge</h4><p>Find a price among a thousand, counting steps.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Sorting with judgment</h2><div class="codebox"><pre>filas.sort((a, b) =&gt; a.precio - b.precio);</pre></div>
+<h4>What it is</h4><p>The comparator is policy; the engine is the language&#39;s.</p>
+<h4>Why it works this way</h4><p>Sorting costs O(n log n) and sometimes is unneeded.</p>
+<h4>What it is used for in real life</h4><p>Prices, dates and rankings.</p>
+<h4>Common mistake</h4><div class="err">sort without a comparator for numbers.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>A comparator returning a sign.</b></div>
+<h4>Step by step</h4><ol><li>Decide the criterion</li><li>Write the comparator</li><li>Test ties</li></ol><h4>Checkpoint challenge</h4><p>Sort by price, breaking ties by name.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Trees</h2><div class="codebox"><pre>function ver(n) { if (!n) return; ver(n.izq); ver(n.der); }</pre></div>
+<h4>What it is</h4><p>Hierarchies walked recursively.</p>
+<h4>Why it works this way</h4><p>The DOM, folders and comments are already trees.</p>
+<h4>What it is used for in real life</h4><p>Menus, comments and files.</p>
+<h4>Common mistake</h4><div class="err">Flattening and losing the parent.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Node, children, base case.</b></div>
+<h4>Step by step</h4><ol><li>Define the node</li><li>Walk with a base case</li><li>Pick visit order</li></ol><h4>Checkpoint challenge</h4><p>Render nested comments recursively.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Graphs: BFS and DFS</h2><div class="codebox"><pre>// BFS con cola: lo cercano primero
+// DFS con pila: a fondo y vuelta</pre></div>
+<h4>What it is</h4><p>Nodes and connections, by layers or deep.</p>
+<h4>Why it works this way</h4><p>BFS gives the shortest unweighted path.</p>
+<h4>What it is used for in real life</h4><p>Friends, routes and dependencies.</p>
+<h4>Common mistake</h4><div class="err">Forgetting visited and circling forever.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Queue layers; stack deep; visited always.</b></div>
+<h4>Step by step</h4><ol><li>Model neighbors</li><li>Mark visited</li><li>Pick BFS or DFS by the question</li></ol><h4>Checkpoint challenge</h4><p>Find the shortest path between two people.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Recursion and dynamic programming</h2><div class="codebox"><pre>const memo = new Map();
+function f(n) { if (memo.has(n)) return memo.get(n); /* … */ }</pre></div>
+<h4>What it is</h4><p>Repeating problems, solved once.</p>
+<h4>Why it works this way</h4><p>Naive recursion recomputes the same world.</p>
+<h4>What it is used for in real life</h4><p>Pricing, routes and text editing.</p>
+<h4>Common mistake</h4><div class="err">Memoizing with no clear base case.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Base case, step, memory.</b></div>
+<h4>Step by step</h4><ol><li>Write the clear recursion</li><li>Find the repetition</li><li>Save by key</li></ol><h4>Checkpoint challenge</h4><p>Take Fibonacci from slow to instant and explain why.</p>
+</article>
+<h2>Keep learning</h2>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a><a class="pill" href="learn-typescript.html">TypeScript</a><a class="pill" href="learn-tools-production.html">Herramientas · Producción</a><a class="pill" href="learn-http-apis-security.html">HTTP · APIs · Seguridad</a><a class="pill" href="learn-sql.html">SQL profundo</a><a class="pill" href="learn-testing.html">Pruebas</a><a class="pill" href="learn-real-web-apps.html">Apps web reales</a></nav>
+</section></main>
+<footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
+</body></html>

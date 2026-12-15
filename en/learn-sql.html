@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn SQL profundo from scratch — lessons, practice and live editor | CódigoVivo</title>
+<meta name="description" content="Design and normalization, joins, CTEs, windows, transactions, indexes with EXPLAIN and migrations. 12 lessons with the why behind every pattern and 144 practices with instant explanations. Free, no account.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/en/learn-sql.html">
+<link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-sql.html">
+<link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-sql.html">
+<link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-sql.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Learn SQL profundo from scratch — lessons, practice and live editor | CódigoVivo">
+<meta property="og:description" content="Design and normalization, joins, CTEs, windows, transactions, indexes with EXPLAIN and migrations. 12 lessons with the why behind every pattern and 144 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-sql.html">
+<meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn SQL profundo from scratch — lessons, practice and live editor | CódigoVivo","description":"Design and normalization, joins, CTEs, windows, transactions, indexes with EXPLAIN and migrations. 12 lessons with the why behind every pattern and 144 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-sql.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+</head>
+<body><header class="top"><div class="wrap topin"><a class="logo" href="../?lang=en"><img src="../assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
+<nav class="main" style="display:flex"><a href="../#aprender/sql">Learn</a><a href="../#practicas/sql">Practice</a><a href="../#editor">Live editor</a><a href="https://hackerboypro29.github.io/codigovivo/aprender-sql.html">ES</a></nav></div></header>
+<main class="wrap"><section class="block">
+<span class="eyebrow"><span class="dot"></span>12 lessons · 144 practices</span>
+<h1>Learn <span class="grad">SQL profundo</span> by understanding the why</h1>
+<p class="lead">Design and normalization, joins, CTEs, windows, transactions, indexes with EXPLAIN and migrations.</p>
+<div class="cta"><a class="btn" href="../?lang=en#aprender/sql">Start the lessons</a>
+<a class="btn ghost" href="../?lang=en#practicas/sql">Practice now</a>
+<a class="btn ghost" href="../?lang=en#editor">Editor with live preview</a></div>
+<h2 style="margin-top:2.5rem">The route</h2><p>1) Design. 2) Queries that combine. 3) CTEs and windows. 4) Transactions, indexes and migrations.</p>
+<h2>Patterns that repeat</h2><ul><li>One fact, one place: the rest is keys.</li><li>The database defends with constraints, not hope.</li><li>Measure with EXPLAIN before adding indexes.</li></ul>
+<article class="card detail" style="margin:1rem 0">
+<h2>Designing tables</h2><div class="codebox"><pre>create table tareas (id uuid primary key,
+  user_id uuid references usuarios(id), titulo text not null);</pre></div>
+<h4>What it is</h4><p>Entities, identity and relations before screens.</p>
+<h4>Why it works this way</h4><p>Screens change; badly placed data stays.</p>
+<h4>What it is used for in real life</h4><p>Every app with users.</p>
+<h4>Common mistake</h4><div class="err">One giant table for everything.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Nouns are tables; verbs, relations.</b></div>
+<h4>Step by step</h4><ol><li>List entities</li><li>Give each an identity</li><li>Connect with keys</li></ol><h4>Checkpoint challenge</h4><p>Design your app on paper before creating a table.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Practical normalization</h2><div class="codebox"><pre>-- el nombre del usuario vive en usuarios;
+-- tareas guarda user_id, no una copia</pre></div>
+<h4>What it is</h4><p>One fact, one place.</p>
+<h4>Why it works this way</h4><p>Copies that drift are bugs with a date.</p>
+<h4>What it is used for in real life</h4><p>Profiles, orders and catalogs.</p>
+<h4>Common mistake</h4><div class="err">Copying out of fear of a join.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>If it changes in two places, one is extra.</b></div>
+<h4>Step by step</h4><ol><li>Find the repeated fact</li><li>Give it its table or owner</li><li>Leave the key</li></ol><h4>Checkpoint challenge</h4><p>Hunt a copied fact in your schema and normalize it.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Constraints that defend</h2><div class="codebox"><pre>precio numeric check (precio &gt;= 0),
+correo text unique not null</pre></div>
+<h4>What it is</h4><p>Rules the database keeps even if the app fails.</p>
+<h4>Why it works this way</h4><p>Many clients; one database.</p>
+<h4>What it is used for in real life</h4><p>Prices, unique emails and valid states.</p>
+<h4>Common mistake</h4><div class="err">Validating only in the form.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>The database is the last judge.</b></div>
+<h4>Step by step</h4><ol><li>Write the rule in words</li><li>Turn it into a constraint</li><li>Try to break it</li></ol><h4>Checkpoint challenge</h4><p>Add three constraints and try to violate them.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Joins with intent</h2><div class="codebox"><pre>select t.titulo, u.nombre from tareas t
+join usuarios u on u.id = t.user_id;</pre></div>
+<h4>What it is</h4><p>Combine by key; left join keeps orphans.</p>
+<h4>Why it works this way</h4><p>The join says which rows survive.</p>
+<h4>What it is used for in real life</h4><p>Lists with owners, orders with customers.</p>
+<h4>Common mistake</h4><div class="err">Join without on: row explosion.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Ask who may be missing.</b></div>
+<h4>Step by step</h4><ol><li>Pick the driving table</li><li>Join on the key</li><li>Count rows before and after</li></ol><h4>Checkpoint challenge</h4><p>Explain a row your join lost or duplicated.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>GROUP BY and HAVING</h2><div class="codebox"><pre>select user_id, count(*) n from tareas
+group by user_id having count(*) &gt; 5;</pre></div>
+<h4>What it is</h4><p>Summarize per group and filter the summary.</p>
+<h4>Why it works this way</h4><p>where filters rows; having, groups.</p>
+<h4>What it is used for in real life</h4><p>Dashboards, rankings and totals.</p>
+<h4>Common mistake</h4><div class="err">having where where belonged.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Rows first, groups later.</b></div>
+<h4>Step by step</h4><ol><li>Filter rows with where</li><li>Group and summarize</li><li>Filter groups with having</li></ol><h4>Checkpoint challenge</h4><p>Build a ranking of users by finished tasks.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Subqueries and EXISTS</h2><div class="codebox"><pre>select * from usuarios u where exists
+  (select 1 from tareas t where t.user_id = u.id);</pre></div>
+<h4>What it is</h4><p>A question inside another.</p>
+<h4>Why it works this way</h4><p>exists stops at the first hit.</p>
+<h4>What it is used for in real life</h4><p>Users with something, products without sales.</p>
+<h4>Common mistake</h4><div class="err">in with poisoning nulls.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>At least one? exists.</b></div>
+<h4>Step by step</h4><ol><li>Write the inner question alone</li><li>Connect it to the outer one</li><li>Compare with the join</li></ol><h4>Checkpoint challenge</h4><p>Find users with no tasks at all.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>CTEs: queries that read</h2><div class="codebox"><pre>with recientes as (select * from tareas where creado &gt; now() - interval &#39;7 days&#39;)
+select count(*) from recientes;</pre></div>
+<h4>What it is</h4><p>Named steps inside one query.</p>
+<h4>Why it works this way</h4><p>It reads top to bottom like a story.</p>
+<h4>What it is used for in real life</h4><p>Reports and long queries.</p>
+<h4>Common mistake</h4><div class="err">Three nameless nested subqueries.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Name every step.</b></div>
+<h4>Step by step</h4><ol><li>Split the query into steps</li><li>Name each CTE by its role</li><li>Combine at the end</li></ol><h4>Checkpoint challenge</h4><p>Rewrite your ugliest query with CTEs.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Window functions</h2><div class="codebox"><pre>select titulo, row_number() over
+  (partition by user_id order by creado desc) n from tareas;</pre></div>
+<h4>What it is</h4><p>Compute looking at neighbors without grouping.</p>
+<h4>Why it works this way</h4><p>Each row stays and gains its rank or running total.</p>
+<h4>What it is used for in real life</h4><p>Latest per user, rankings, running totals.</p>
+<h4>Common mistake</h4><div class="err">group by when you wanted the rows.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Window: rows intact, extra math.</b></div>
+<h4>Step by step</h4><ol><li>Define the partition</li><li>Order inside it</li><li>Pick row_number, rank or sum</li></ol><h4>Checkpoint challenge</h4><p>Fetch each user&#39;s most recent task.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Transactions</h2><div class="codebox"><pre>begin;
+update cuentas set saldo = saldo - 10 where id = $1;
+update cuentas set saldo = saldo + 10 where id = $2;
+commit;</pre></div>
+<h4>What it is</h4><p>All or nothing, even if it crashes midway.</p>
+<h4>Why it works this way</h4><p>The database promises atomicity; your code cannot.</p>
+<h4>What it is used for in real life</h4><p>Money, inventory and bookings.</p>
+<h4>Common mistake</h4><div class="err">Two loose writes and a hopeful try/catch.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Together in life, together in a transaction.</b></div>
+<h4>Step by step</h4><ol><li>Group the writes</li><li>Validate inside the transaction</li><li>Commit or rollback, never half</li></ol><h4>Checkpoint challenge</h4><p>Break a transfer midway and check the balances.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Concurrency and locking</h2><div class="codebox"><pre>select * from asientos where id = $1 for update;</pre></div>
+<h4>What it is</h4><p>Two users at once without stepping on each other.</p>
+<h4>Why it works this way</h4><p>for update holds the row until commit.</p>
+<h4>What it is used for in real life</h4><p>Seats, stock and shifts.</p>
+<h4>Common mistake</h4><div class="err">Read, think, write without locking.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>If it is scarce, lock it.</b></div>
+<h4>Step by step</h4><ol><li>Find the scarce resource</li><li>Lock it in the transaction</li><li>Keep it short</li></ol><h4>Checkpoint challenge</h4><p>Simulate two purchases of the last seat.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Indexes and EXPLAIN</h2><div class="codebox"><pre>explain analyze select * from tareas where user_id = $1;
+create index on tareas (user_id, creado desc);</pre></div>
+<h4>What it is</h4><p>The real plan before the hunch.</p>
+<h4>Why it works this way</h4><p>An index speeds reads and charges writes.</p>
+<h4>What it is used for in real life</h4><p>Slow queries with real data.</p>
+<h4>Common mistake</h4><div class="err">Just-in-case indexes on everything.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Measure, index, measure again.</b></div>
+<h4>Step by step</h4><ol><li>EXPLAIN ANALYZE with real data</li><li>Index what you filter and sort</li><li>Compare the plan</li></ol><h4>Checkpoint challenge</h4><p>Fix a slow query and keep both plans.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Migrations and backups</h2><div class="codebox"><pre>-- 20261215_anade_estado.sql, en Git, probada en copia
+-- copia restaurada de prueba cada mes</pre></div>
+<h4>What it is</h4><p>Schema with history and a real way back.</p>
+<h4>Why it works this way</h4><p>An unrestored backup is a hope.</p>
+<h4>What it is used for in real life</h4><p>Production with users.</p>
+<h4>Common mistake</h4><div class="err">Hand edits in the panel, unrecorded.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Migration in Git; backup restored.</b></div>
+<h4>Step by step</h4><ol><li>Write the migration</li><li>Test it on a copy</li><li>Restore a test backup</li></ol><h4>Checkpoint challenge</h4><p>Restore your backup elsewhere and count rows.</p>
+</article>
+<h2>Keep learning</h2>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a><a class="pill" href="learn-typescript.html">TypeScript</a><a class="pill" href="learn-tools-production.html">Herramientas · Producción</a><a class="pill" href="learn-http-apis-security.html">HTTP · APIs · Seguridad</a><a class="pill" href="learn-testing.html">Pruebas</a><a class="pill" href="learn-algorithms.html">Algoritmos</a><a class="pill" href="learn-real-web-apps.html">Apps web reales</a></nav>
+</section></main>
+<footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
+</body></html>

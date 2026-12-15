@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn TypeScript from scratch — lessons, practice and live editor | CódigoVivo</title>
+<meta name="description" content="Types, interfaces, unions, generics and typed React to catch errors before running. 12 lessons with the why behind every pattern and 144 practices with instant explanations. Free, no account.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/en/learn-typescript.html">
+<link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-typescript.html">
+<link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-typescript.html">
+<link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-typescript.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Learn TypeScript from scratch — lessons, practice and live editor | CódigoVivo">
+<meta property="og:description" content="Types, interfaces, unions, generics and typed React to catch errors before running. 12 lessons with the why behind every pattern and 144 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-typescript.html">
+<meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn TypeScript from scratch — lessons, practice and live editor | CódigoVivo","description":"Types, interfaces, unions, generics and typed React to catch errors before running. 12 lessons with the why behind every pattern and 144 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-typescript.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+</head>
+<body><header class="top"><div class="wrap topin"><a class="logo" href="../?lang=en"><img src="../assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
+<nav class="main" style="display:flex"><a href="../#aprender/ts">Learn</a><a href="../#practicas/ts">Practice</a><a href="../#editor">Live editor</a><a href="https://hackerboypro29.github.io/codigovivo/aprender-typescript.html">ES</a></nav></div></header>
+<main class="wrap"><section class="block">
+<span class="eyebrow"><span class="dot"></span>12 lessons · 144 practices</span>
+<h1>Learn <span class="grad">TypeScript</span> by understanding the why</h1>
+<p class="lead">Types, interfaces, unions, generics and typed React to catch errors before running.</p>
+<div class="cta"><a class="btn" href="../?lang=en#aprender/ts">Start the lessons</a>
+<a class="btn ghost" href="../?lang=en#practicas/ts">Practice now</a>
+<a class="btn ghost" href="../?lang=en#editor">Editor with live preview</a></div>
+<h2 style="margin-top:2.5rem">The route</h2><p>1) Types and inference. 2) Objects, unions and narrowing. 3) Generics and utilities. 4) React, APIs and strict.</p>
+<h2>Patterns that repeat</h2><ul><li>Type the borders: inputs, outputs and external data.</li><li>Let it infer the obvious; write what matters.</li><li>unknown forces a check; any turns help off.</li></ul>
+<article class="card detail" style="margin:1rem 0">
+<h2>Basic types and inference</h2><div class="codebox"><pre>const precio = 19.99; // number
+let nombre: string = &#39;Ana&#39;;
+const activo: boolean = true;</pre></div>
+<h4>What it is</h4><p>You annotate string, number and boolean; the rest is inferred.</p>
+<h4>Why it works this way</h4><p>The compiler tracks each value and warns if its kind changes.</p>
+<h4>What it is used for in real life</h4><p>Prices, names and flags without surprises.</p>
+<h4>Common mistake</h4><div class="err">Annotating everything until code is unreadable.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Infer the obvious, annotate the border.</b></div>
+<h4>Step by step</h4><ol><li>Declare without a type and see what the editor inferred</li><li>Annotate only parameters and public returns</li><li>Break a type on purpose and read the whole error</li></ol><h4>Checkpoint challenge</h4><p>Type three constants and predict which assignment fails before saving.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Typed functions</h2><div class="codebox"><pre>function total(precio: number, n: number): number {
+  return precio * n;
+}</pre></div>
+<h4>What it is</h4><p>Parameters and return with a contract.</p>
+<h4>Why it works this way</h4><p>Caller and callee sign the same deal.</p>
+<h4>What it is used for in real life</h4><p>Libraries and utilities that do not lie.</p>
+<h4>Common mistake</h4><div class="err">Forgetting the return and yielding undefined on one branch.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>This goes in, that comes out.</b></div>
+<h4>Step by step</h4><ol><li>Write the signature before the body</li><li>Implement until the compiler is quiet</li><li>Call it with bad data and confirm the warning</li></ol><h4>Checkpoint challenge</h4><p>Convert one of your JS functions, annotating only its signature.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Objects, interfaces and aliases</h2><div class="codebox"><pre>interface Usuario { id: string; nombre: string; foto?: string }
+type Id = string;</pre></div>
+<h4>What it is</h4><p>An object&#39;s shape, with optionals marked.</p>
+<h4>Why it works this way</h4><p>A missing or extra field warns while typing.</p>
+<h4>What it is used for in real life</h4><p>Users, products and API responses.</p>
+<h4>Common mistake</h4><div class="err">Making everything optional so nothing fails.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>? means it may be absent: handle it.</b></div>
+<h4>Step by step</h4><ol><li>List your data&#39;s real fields</li><li>Mark optional only what truly may be missing</li><li>Use the type in two places and rename a field</li></ol><h4>Checkpoint challenge</h4><p>Model a product and let renaming show you every use.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Arrays, tuples and readonly</h2><div class="codebox"><pre>const notas: number[] = [9, 8];
+const punto: [number, number] = [4, 2];
+const ids: readonly string[] = [&#39;a&#39;];</pre></div>
+<h4>What it is</h4><p>Lists of one kind, fixed pairs and lists that do not mutate.</p>
+<h4>Why it works this way</h4><p>A tuple knows what sits in each position.</p>
+<h4>What it is used for in real life</h4><p>Coordinates, grades and untouchable config.</p>
+<h4>Common mistake</h4><div class="err">Using any[] and losing everything inside.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>[] many alike; [a,b] named positions.</b></div>
+<h4>Step by step</h4><ol><li>Type the list by its element</li><li>Use a tuple when position means something</li><li>Put readonly on what nobody should mutate</li></ol><h4>Checkpoint challenge</h4><p>Type a course list and a [latitude, longitude] pair.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Unions and literals</h2><div class="codebox"><pre>type Estado = &#39;carga&#39; | &#39;listo&#39; | &#39;error&#39;;
+let e: Estado = &#39;carga&#39;;</pre></div>
+<h4>What it is</h4><p>A value that is one of few exact options.</p>
+<h4>Why it works this way</h4><p>A typo in a state stops compiling.</p>
+<h4>What it is used for in real life</h4><p>Screen states, roles and themes.</p>
+<h4>Common mistake</h4><div class="err">Using free string for known states.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>If options can be counted, it is a union.</b></div>
+<h4>Step by step</h4><ol><li>List the real states</li><li>Use them in an exhaustive switch</li><li>Add a state and follow the errors</li></ol><h4>Checkpoint challenge</h4><p>Model loading/error/ready, then add &#39;empty&#39; and watch what breaks.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Narrowing types</h2><div class="codebox"><pre>if (typeof x === &#39;string&#39;) x.toUpperCase();
+if (&#39;precio&#39; in item) item.precio;</pre></div>
+<h4>What it is</h4><p>Checking at runtime so the type shrinks.</p>
+<h4>Why it works this way</h4><p>The compiler understands typeof, in and equality.</p>
+<h4>What it is used for in real life</h4><p>Mixed data and tagged unions.</p>
+<h4>Common mistake</h4><div class="err">Forcing with as instead of checking.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Check, and the type obeys.</b></div>
+<h4>Step by step</h4><ol><li>Receive the union as is</li><li>Narrow with a real check</li><li>Use each branch with its safe type</li></ol><h4>Checkpoint challenge</h4><p>Narrow string | number without a single as.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>unknown, any and never</h2><div class="codebox"><pre>function leer(x: unknown) {
+  if (typeof x === &#39;string&#39;) return x.trim();
+  throw new Error(&#39;texto esperado&#39;);
+}</pre></div>
+<h4>What it is</h4><p>unknown demands a check; any switches off; never is impossible.</p>
+<h4>Why it works this way</h4><p>External data arrives with no guarantees; earn them.</p>
+<h4>What it is used for in real life</h4><p>JSON, localStorage and caught errors.</p>
+<h4>Common mistake</h4><div class="err">any at the API border.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>unknown asks; any pretends.</b></div>
+<h4>Step by step</h4><ol><li>Type external data as unknown</li><li>Validate shape and types</li><li>Return your clean type</li></ol><h4>Checkpoint challenge</h4><p>Read JSON as unknown and validate it by hand.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Generics</h2><div class="codebox"><pre>function primero&lt;T&gt;(xs: T[]): T | undefined {
+  return xs[0];
+}</pre></div>
+<h4>What it is</h4><p>A type decided at use, without losing it.</p>
+<h4>Why it works this way</h4><p>T connects input and output.</p>
+<h4>What it is used for in real life</h4><p>Reusable lists, responses and hooks.</p>
+<h4>Common mistake</h4><div class="err">Decorative generics connecting nothing.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>T is a promise between two places.</b></div>
+<h4>Step by step</h4><ol><li>Write the single-type version</li><li>Replace that type with T where it connects</li><li>Try it with two different types</li></ol><h4>Checkpoint challenge</h4><p>Build last&lt;T&gt; and check it keeps the type.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Partial, Pick, Omit and Record</h2><div class="codebox"><pre>type Parche = Partial&lt;Usuario&gt;;
+type Publico = Omit&lt;Usuario, &#39;correo&#39;&gt;;
+type Precios = Record&lt;string, number&gt;;</pre></div>
+<h4>What it is</h4><p>New types derived from one that exists.</p>
+<h4>Why it works this way</h4><p>One source: if it changes, derivatives change.</p>
+<h4>What it is used for in real life</h4><p>Updates, public views and dictionaries.</p>
+<h4>Common mistake</h4><div class="err">Copying the interface by hand in three places.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Derive, do not duplicate.</b></div>
+<h4>Step by step</h4><ol><li>Start from the full type</li><li>Remove or loosen with utilities</li><li>Name the result by its use</li></ol><h4>Checkpoint challenge</h4><p>Create a user&#39;s public type without the email.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>React with TypeScript</h2><div class="codebox"><pre>function Tarjeta({ titulo }: { titulo: string }) {
+  const [n, setN] = useState&lt;number&gt;(0);
+  return &lt;button onClick={() =&gt; setN(n + 1)}&gt;{titulo} {n}&lt;/button&gt;;
+}</pre></div>
+<h4>What it is</h4><p>Props, state and events with a contract.</p>
+<h4>Why it works this way</h4><p>Misusing a component fails while typing.</p>
+<h4>What it is used for in real life</h4><p>Components others can use without guessing.</p>
+<h4>Common mistake</h4><div class="err">Props as any and untyped events.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Props are the component&#39;s API.</b></div>
+<h4>Step by step</h4><ol><li>Type the props first</li><li>Let useState infer or give it the type</li><li>Misuse the component and read the warning</li></ol><h4>Checkpoint challenge</h4><p>Type a component with children and an onClick.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>APIs: a type is not validation</h2><div class="codebox"><pre>const crudo: unknown = await res.json();
+const usuario = validarUsuario(crudo); // lanza si no cumple</pre></div>
+<h4>What it is</h4><p>The type promises; validation checks what arrived.</p>
+<h4>Why it works this way</h4><p>Types are erased at compile time; servers can change.</p>
+<h4>What it is used for in real life</h4><p>Every API, file and storage.</p>
+<h4>Common mistake</h4><div class="err">as User over unexamined JSON.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Border: unknown, validate, clean type.</b></div>
+<h4>Step by step</h4><ol><li>Receive unknown</li><li>Validate fields and types at runtime</li><li>Work with the safe type</li></ol><h4>Checkpoint challenge</h4><p>Validate a response and test with a broken field.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>strict and tsconfig</h2><div class="codebox"><pre>{ &quot;compilerOptions&quot;: { &quot;strict&quot;: true, &quot;noUncheckedIndexedAccess&quot;: true } }</pre></div>
+<h4>What it is</h4><p>The strict rules that make TypeScript useful.</p>
+<h4>Why it works this way</h4><p>null, undefined and indexes stop hiding.</p>
+<h4>What it is used for in real life</h4><p>Real projects from day one.</p>
+<h4>Common mistake</h4><div class="err">Turning strict off at the first error.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Strict early hurts less.</b></div>
+<h4>Step by step</h4><ol><li>Enable strict in a new project</li><li>Fix errors per file, without any</li><li>Leave tsc --noEmit in CI</li></ol><h4>Checkpoint challenge</h4><p>Enable strict and count the real bugs it found.</p>
+</article>
+<h2>Keep learning</h2>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a><a class="pill" href="learn-tools-production.html">Herramientas · Producción</a><a class="pill" href="learn-http-apis-security.html">HTTP · APIs · Seguridad</a><a class="pill" href="learn-sql.html">SQL profundo</a><a class="pill" href="learn-testing.html">Pruebas</a><a class="pill" href="learn-algorithms.html">Algoritmos</a><a class="pill" href="learn-real-web-apps.html">Apps web reales</a></nav>
+</section></main>
+<footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
+</body></html>

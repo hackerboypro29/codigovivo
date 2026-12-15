@@ -35,6 +35,7 @@ const activo=true; const nada=null;</pre></div>
 <h4>What it is used for in real life</h4><p>Users, prices, states and settings.</p>
 <h4>Common mistake</h4><div class="err">let everywhere and names like x2.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>const by default; let only if it changes.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Operators and comparison</h2><div class="codebox"><pre>total &gt;= 50 &amp;&amp; activo
@@ -44,6 +45,7 @@ edad === 18   // valor y tipo</pre></div>
 <h4>What it is used for in real life</h4><p>Prices, permissions and business rules.</p>
 <h4>Common mistake</h4><div class="err">= assigns; === compares.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>&amp;&amp; needs all; || settles for one.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Strings and templates</h2><div class="codebox"><pre>const saludo=`Hola ${nombre}`;
@@ -53,6 +55,7 @@ nombre.trim().toLowerCase();</pre></div>
 <h4>What it is used for in real life</h4><p>Messages, search and form cleanup.</p>
 <h4>Common mistake</h4><div class="err">Forgetting to save trim()&#39;s result.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Backticks when data goes inside.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Conditions and loops</h2><div class="codebox"><pre>if(puntos&gt;=10) nivel=&#39;pro&#39;;
@@ -62,6 +65,7 @@ for(const x of lista) console.log(x);</pre></div>
 <h4>What it is used for in real life</h4><p>Levels, validation and long lists.</p>
 <h4>Common mistake</h4><div class="err">Endless loops freezing the page.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>for…of for values; while for “until”.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Functions</h2><div class="codebox"><pre>const precio=(n,iva=.21)=&gt;n*(1+iva);
@@ -71,6 +75,7 @@ precio(100); // 121</pre></div>
 <h4>What it is used for in real life</h4><p>Math, formatting and every app action.</p>
 <h4>Common mistake</h4><div class="err">Giant functions doing ten things.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Verb + thing: calculateTotal, renderList.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Numbers and Math without surprises</h2><div class="codebox"><pre>Math.round(19.995*100)/100;
@@ -80,6 +85,7 @@ Number.isInteger(4.0); (0.1+0.2).toFixed(2)</pre></div>
 <h4>What it is used for in real life</h4><p>Prices, percentages, grades and trustworthy counters.</p>
 <h4>Common mistake</h4><div class="err">Comparing 0.1+0.2 === 0.3 and blaming JavaScript.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Money in cents; display with toFixed or Intl.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Arrays</h2><div class="codebox"><pre>const notas=[8,10,7];
@@ -89,6 +95,7 @@ notas[0]; notas.length; [...notas,9];</pre></div>
 <h4>What it is used for in real life</h4><p>Products, messages, courses and results.</p>
 <h4>Common mistake</h4><div class="err">Asking notas[3] in a list of 3.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Last = length − 1, always.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Objects and destructuring</h2><div class="codebox"><pre>const user={nombre:&#39;Ana&#39;,puntos:9};
@@ -98,6 +105,7 @@ const {nombre,puntos}=user;</pre></div>
 <h4>What it is used for in real life</h4><p>Users, products and API responses.</p>
 <h4>Common mistake</h4><div class="err">Mixing dot and bracket access without knowing why.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Dot if you know the key; brackets if variable.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>The DOM</h2><div class="codebox"><pre>const el=document.querySelector(&#39;#total&#39;);
@@ -107,6 +115,7 @@ el.textContent=&#39;121 €&#39;;</pre></div>
 <h4>What it is used for in real life</h4><p>Updating prices, lists and notices without reload.</p>
 <h4>Common mistake</h4><div class="err">innerHTML with user text (XSS).</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>querySelector finds; textContent writes safely.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Events</h2><div class="codebox"><pre>boton.addEventListener(&#39;click&#39;,e=&gt;{
@@ -117,6 +126,7 @@ el.textContent=&#39;121 €&#39;;</pre></div>
 <h4>What it is used for in real life</h4><p>Buttons, live search and games.</p>
 <h4>Common mistake</h4><div class="err">Calling pintar() instead of passing pintar.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Event → data → render, in that order.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Dates and Intl</h2><div class="codebox"><pre>new Intl.DateTimeFormat(&#39;es&#39;,{dateStyle:&#39;long&#39;}).format(new Date());
@@ -126,6 +136,7 @@ new Intl.NumberFormat(&#39;es&#39;,{style:&#39;currency&#39;,currency:&#39;USD&#
 <h4>What it is used for in real life</h4><p>Appointments, prices, sorted lists and bilingual text.</p>
 <h4>Common mistake</h4><div class="err">Storing the formatted date and losing the time zone.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Store the instant; format when painting.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Set and Map</h2><div class="codebox"><pre>const unicos=[...new Set(temas)];
@@ -135,6 +146,7 @@ const porId=new Map(cursos.map(c=&gt;[c.id,c]));</pre></div>
 <h4>What it is used for in real life</h4><p>Removing duplicates, id indexes and counters by key.</p>
 <h4>Common mistake</h4><div class="err">Using arrays with includes inside another big loop.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Unique, Set; by key, Map.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Scope and closures</h2><div class="codebox"><pre>function contador(){let n=0;return ()=&gt;++n}
@@ -144,6 +156,7 @@ const subir=contador();</pre></div>
 <h4>What it is used for in real life</h4><p>Counters, private state, debounce and React hooks.</p>
 <h4>Common mistake</h4><div class="err">Expecting a closure to see another copy&#39;s new value.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>The function carries its birth backpack.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Classes and prototypes</h2><div class="codebox"><pre>class Curso{constructor(titulo){this.titulo=titulo}
@@ -153,6 +166,7 @@ const subir=contador();</pre></div>
 <h4>What it is used for in real life</h4><p>Custom errors, API clients and models with behavior.</p>
 <h4>Common mistake</h4><div class="err">Losing this when passing a bare method as a callback.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Data on the instance; methods on the prototype.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>URL, search and history</h2><div class="codebox"><pre>const u=new URL(location.href);
@@ -163,6 +177,7 @@ history.replaceState(null,&#39;&#39;,u);</pre></div>
 <h4>What it is used for in real life</h4><p>Filters, tabs, searches and deep links.</p>
 <h4>Common mistake</h4><div class="err">Splitting the URL with split and fragile expressions.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>If it can be shared, it goes in the URL.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>map, filter, reduce, find</h2><div class="codebox"><pre>items.filter(i=&gt;i.ok).map(i=&gt;i.nombre)
@@ -172,6 +187,7 @@ precios.reduce((s,p)=&gt;s+p,0);</pre></div>
 <h4>What it is used for in real life</h4><p>Catalogs, totals and real search.</p>
 <h4>Common mistake</h4><div class="err">map when you only wanted a side effect.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>map changes, filter chooses, reduce summarizes.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Async, fetch and errors</h2><div class="codebox"><pre>async function cargar(){
@@ -183,6 +199,7 @@ precios.reduce((s,p)=&gt;s+p,0);</pre></div>
 <h4>What it is used for in real life</h4><p>APIs, Supabase, weather, payments and chats.</p>
 <h4>Common mistake</h4><div class="err">Forgetting await and reading a promise as data.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>await = pause here, page stays alive.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Modules and organization</h2><div class="codebox"><pre>export const total=…;
@@ -192,6 +209,7 @@ import { total } from &#39;./precios.js&#39;;</pre></div>
 <h4>What it is used for in real life</h4><p>Large apps teams can maintain.</p>
 <h4>Common mistake</h4><div class="err">One 4,000-line file.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>One file, one job, one clear name.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Promises in parallel</h2><div class="codebox"><pre>const [a,b]=await Promise.all([cargarCursos(),cargarPerfil()]);</pre></div>
@@ -200,6 +218,7 @@ import { total } from &#39;./precios.js&#39;;</pre></div>
 <h4>What it is used for in real life</h4><p>Dashboards loading independent sources and timeouts.</p>
 <h4>Common mistake</h4><div class="err">await after await for requests that do not depend on each other.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Independent, parallel; dependent, series.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Debounce and throttle</h2><div class="codebox"><pre>let t; entrada.addEventListener(&#39;input&#39;,e=&gt;{clearTimeout(t);
@@ -209,9 +228,10 @@ import { total } from &#39;./precios.js&#39;;</pre></div>
 <h4>What it is used for in real life</h4><p>Search boxes, autosave, scroll and resizing.</p>
 <h4>Common mistake</h4><div class="err">Calling the API on every keystroke without cancelling before.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Debounce waits for silence; throttle sets a rhythm.</b></div>
+
 </article>
 <h2>Keep learning</h2>
-<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a></nav>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a><a class="pill" href="learn-typescript.html">TypeScript</a><a class="pill" href="learn-tools-production.html">Herramientas · Producción</a><a class="pill" href="learn-http-apis-security.html">HTTP · APIs · Seguridad</a><a class="pill" href="learn-sql.html">SQL profundo</a><a class="pill" href="learn-testing.html">Pruebas</a><a class="pill" href="learn-algorithms.html">Algoritmos</a><a class="pill" href="learn-real-web-apps.html">Apps web reales</a></nav>
 </section></main>
 <footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
 </body></html>

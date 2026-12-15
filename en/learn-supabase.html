@@ -36,6 +36,7 @@
 <h4>What it is used for in real life</h4><p>Users, messages, orders and courses.</p>
 <h4>Common mistake</h4><div class="err">Everything text, no not null.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Table = thing; row = one; column = fact.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>SQL: reading with SELECT</h2><div class="codebox"><pre>select id,titulo from public.tareas
@@ -45,6 +46,7 @@ where hecha=false order by created_at desc limit 20;</pre></div>
 <h4>What it is used for in real life</h4><p>Lists, reports and dashboards.</p>
 <h4>Common mistake</h4><div class="err">Unbounded select * on large tables.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>What, from where, which, what order, how many.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Insert, update, delete</h2><div class="codebox"><pre>insert into tareas(titulo) values(&#39;Estudiar&#39;);
@@ -54,6 +56,7 @@ update tareas set hecha=true where id=$1;</pre></div>
 <h4>What it is used for in real life</h4><p>Creating posts, finishing tasks, cleaning data.</p>
 <h4>Common mistake</h4><div class="err">update or delete without where.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Before deleting, run the twin select.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Keys and relationships</h2><div class="codebox"><pre>autor_id uuid references public.perfiles(id)</pre></div>
@@ -62,6 +65,7 @@ update tareas set hecha=true where id=$1;</pre></div>
 <h4>What it is used for in real life</h4><p>Posts with author, orders with customer.</p>
 <h4>Common mistake</h4><div class="err">Copying author name into every post.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Store the id; name lives in its table.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Constraints and defaults</h2><div class="codebox"><pre>nivel int not null default 1 check (nivel between 1 and 3),
@@ -71,6 +75,7 @@ correo text unique</pre></div>
 <h4>What it is used for in real life</h4><p>Unique emails, ranges, valid states and automatic dates.</p>
 <h4>Common mistake</h4><div class="err">Validating only in React and trusting nobody calls the API.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Important rule, database constraint.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>JavaScript client</h2><div class="codebox"><pre>const supabase=createClient(url, llavePublicable);</pre></div>
@@ -79,6 +84,7 @@ correo text unique</pre></div>
 <h4>What it is used for in real life</h4><p>Web, mobile and internal panels.</p>
 <h4>Common mistake</h4><div class="err">Putting service_role in the browser.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Publishable in client; secret only on server.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>JS queries and filters</h2><div class="codebox"><pre>const {data,error}=await supabase.from(&#39;tareas&#39;)
@@ -88,6 +94,7 @@ correo text unique</pre></div>
 <h4>What it is used for in real life</h4><p>Chats, catalogs and live profiles.</p>
 <h4>Common mistake</h4><div class="err">Ignoring error and rendering null data.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>from → select → filter → order → limit.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Auth and sessions</h2><div class="codebox"><pre>await supabase.auth.signInWithPassword({email,password});
@@ -97,6 +104,7 @@ const {data:{user}}=await supabase.auth.getUser();</pre></div>
 <h4>What it is used for in real life</h4><p>Login, signup and recovery.</p>
 <h4>Common mistake</h4><div class="err">Storing passwords in your own table.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Auth knows who; RLS decides what.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Row Level Security</h2><div class="codebox"><pre>alter table public.tareas enable row level security;</pre></div>
@@ -105,6 +113,7 @@ const {data:{user}}=await supabase.auth.getUser();</pre></div>
 <h4>What it is used for in real life</h4><p>Private data in public apps.</p>
 <h4>Common mistake</h4><div class="err">Enabling RLS with no policies, seeing empty.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>RLS on + policies = locked door.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Indexes you can feel</h2><div class="codebox"><pre>create index on mensajes (chat_id, creado_en desc);</pre></div>
@@ -113,6 +122,7 @@ const {data:{user}}=await supabase.auth.getUser();</pre></div>
 <h4>What it is used for in real life</h4><p>Chats by date, lookups by user and foreign keys.</p>
 <h4>Common mistake</h4><div class="err">Indexing everything just in case, or nothing until it hurts.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Filtered and sorted together, indexed together.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Joins and views</h2><div class="codebox"><pre>create view cursos_con_autor as
@@ -122,6 +132,7 @@ select c.titulo,p.nombre from cursos c join perfiles p on p.id=c.autor_id;</pre>
 <h4>What it is used for in real life</h4><p>Lists with authors, summaries and read screens.</p>
 <h4>Common mistake</h4><div class="err">Copying the author name into every course and letting it stale.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>One fact, one place; the view joins it.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Paging and search</h2><div class="codebox"><pre>supabase.from(&#39;cursos&#39;).select(&#39;*&#39;)
@@ -131,6 +142,7 @@ select c.titulo,p.nombre from cursos c join perfiles p on p.id=c.autor_id;</pre>
 <h4>What it is used for in real life</h4><p>Large catalogs, search boxes and endless lists.</p>
 <h4>Common mistake</h4><div class="err">Downloading everything to filter twenty in React.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Stable order and a small page.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Migrations with the CLI</h2><div class="codebox"><pre>supabase migration new crear_cursos
@@ -140,6 +152,7 @@ supabase db push</pre></div>
 <h4>What it is used for in real life</h4><p>Teams, environments and recreating the project from zero.</p>
 <h4>Common mistake</h4><div class="err">Touching production by hand and not knowing what changed.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Schema in files, like code.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>RLS policies</h2><div class="codebox"><pre>create policy &quot;dueño lee&quot; on public.tareas
@@ -149,6 +162,7 @@ for select using (auth.uid()=user_id);</pre></div>
 <h4>What it is used for in real life</h4><p>Private chats and customer panels.</p>
 <h4>Common mistake</h4><div class="err">Open true policy for everything.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>auth.uid() = user_id: only mine.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Storage</h2><div class="codebox"><pre>await supabase.storage.from(&#39;fotos&#39;)
@@ -158,6 +172,7 @@ for select using (auth.uid()=user_id);</pre></div>
 <h4>What it is used for in real life</h4><p>Avatars, attachments and videos.</p>
 <h4>Common mistake</h4><div class="err">Base64 images inside tables.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>File to bucket, path to table.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Realtime</h2><div class="codebox"><pre>supabase.channel(&#39;chat&#39;)
@@ -168,6 +183,7 @@ for select using (auth.uid()=user_id);</pre></div>
 <h4>What it is used for in real life</h4><p>Chats, games and live dashboards.</p>
 <h4>Common mistake</h4><div class="err">Not unsubscribing on exit.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Subscribe on enter, clean on exit.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Security and production</h2><div class="codebox"><pre>-- índices, copias, RLS probado,
@@ -177,6 +193,7 @@ for select using (auth.uid()=user_id);</pre></div>
 <h4>What it is used for in real life</h4><p>Launching to real users safely.</p>
 <h4>Common mistake</h4><div class="err">Testing only as admin.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Test as owner, as other, as nobody.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Functions and RPC</h2><div class="codebox"><pre>const {data}=await supabase.rpc(&#39;resumen_del_usuario&#39;);</pre></div>
@@ -185,6 +202,7 @@ for select using (auth.uid()=user_id);</pre></div>
 <h4>What it is used for in real life</h4><p>Summaries, atomic operations and delicate rules.</p>
 <h4>Common mistake</h4><div class="err">security definer without checking who calls.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Many trips or all-or-nothing: RPC.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Careful triggers</h2><div class="codebox"><pre>create trigger al_crear_perfil after insert on auth.users
@@ -194,6 +212,7 @@ for each row execute function public.crear_perfil();</pre></div>
 <h4>What it is used for in real life</h4><p>Profiles on signup, updated_at and auditing.</p>
 <h4>Common mistake</h4><div class="err">Hiding huge logic in triggers nobody remembers.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Short, obvious, tested triggers.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Edge Functions</h2><div class="codebox"><pre>// Deno en el servidor: secretos en el entorno,
@@ -203,9 +222,10 @@ for each row execute function public.crear_perfil();</pre></div>
 <h4>What it is used for in real life</h4><p>Email, payments, webhooks and secret-bearing APIs.</p>
 <h4>Common mistake</h4><div class="err">Calling the private API from React with the key pasted in.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Secret or trust: server.</b></div>
+
 </article>
 <h2>Keep learning</h2>
-<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a></nav>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a><a class="pill" href="learn-typescript.html">TypeScript</a><a class="pill" href="learn-tools-production.html">Herramientas · Producción</a><a class="pill" href="learn-http-apis-security.html">HTTP · APIs · Seguridad</a><a class="pill" href="learn-sql.html">SQL profundo</a><a class="pill" href="learn-testing.html">Pruebas</a><a class="pill" href="learn-algorithms.html">Algoritmos</a><a class="pill" href="learn-real-web-apps.html">Apps web reales</a></nav>
 </section></main>
 <footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
 </body></html>

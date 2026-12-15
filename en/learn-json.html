@@ -34,6 +34,7 @@
 <h4>What it is used for in real life</h4><p>APIs, configuration files and data between programs.</p>
 <h4>Common mistake</h4><div class="err">Single quotes, unquoted keys or a trailing comma, as in JavaScript.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>JSON is not JavaScript: double quotes and data only.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Objects and arrays</h2><div class="codebox"><pre>{&quot;curso&quot;:&quot;JS&quot;,&quot;temas&quot;:[&quot;DOM&quot;,&quot;fetch&quot;],&quot;autor&quot;:{&quot;nombre&quot;:&quot;Ana&quot;}}</pre></div>
@@ -42,6 +43,7 @@
 <h4>What it is used for in real life</h4><p>A profile as an object and its messages as an array of objects.</p>
 <h4>Common mistake</h4><div class="err">Storing a list as topic1, topic2 keys instead of an array.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Braces name; brackets list.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Numbers, dates and big ids</h2><div class="codebox"><pre>{&quot;precio&quot;:19.99,&quot;creado&quot;:&quot;2026-12-14T20:00:00Z&quot;,&quot;id&quot;:&quot;9007199254740993&quot;}</pre></div>
@@ -50,6 +52,7 @@
 <h4>What it is used for in real life</h4><p>Prices, timestamps and identifiers from large APIs.</p>
 <h4>Common mistake</h4><div class="err">Writing 01, .5, NaN or sending money as text with no agreement.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Date = ISO with Z; giant id = string.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>JSON.parse and JSON.stringify</h2><div class="codebox"><pre>const datos=JSON.parse(texto);
@@ -59,6 +62,7 @@ const texto2=JSON.stringify(datos);</pre></div>
 <h4>What it is used for in real life</h4><p>Reading an API, saving state and sending a POST body.</p>
 <h4>Common mistake</h4><div class="err">Parsing something already an object or stringifying twice.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Text coming in, parse; value going out, stringify.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Strings, escapes and Unicode</h2><div class="codebox"><pre>{&quot;saludo&quot;:&quot;Hola \&quot;mundo\&quot;&quot;,&quot;linea&quot;:&quot;uno\ndos&quot;,&quot;emoji&quot;:&quot;\u2728&quot;}</pre></div>
@@ -67,6 +71,7 @@ const texto2=JSON.stringify(datos);</pre></div>
 <h4>What it is used for in real life</h4><p>Accents, emoji, paths and user text containing quotes.</p>
 <h4>Common mistake</h4><div class="err">Building JSON by concatenating strings by hand without escaping.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Never glue JSON by hand: stringify escapes for you.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>.json files</h2><div class="codebox"><pre>datos/cursos.json
@@ -76,6 +81,7 @@ const texto2=JSON.stringify(datos);</pre></div>
 <h4>What it is used for in real life</h4><p>Catalogs, translations, sample data and site settings.</p>
 <h4>Common mistake</h4><div class="err">Leaving // comments or a trailing comma in a strict .json file.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>If it needs comments or logic, it is no longer pure .json.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>package.json and scripts</h2><div class="codebox"><pre>{&quot;name&quot;:&quot;mi-app&quot;,&quot;private&quot;:true,&quot;type&quot;:&quot;module&quot;,&quot;scripts&quot;:{&quot;dev&quot;:&quot;vite&quot;}}</pre></div>
@@ -84,6 +90,7 @@ const texto2=JSON.stringify(datos);</pre></div>
 <h4>What it is used for in real life</h4><p>Team scripts, versions and type module in every project.</p>
 <h4>Common mistake</h4><div class="err">Hand-editing dependencies and forgetting the lockfile.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>package.json declares; the lockfile pins what installed.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Configuration: JSON and JSONC</h2><div class="codebox"><pre>{&quot;compilerOptions&quot;:{&quot;strict&quot;:true},&quot;include&quot;:[&quot;src&quot;]}</pre></div>
@@ -92,6 +99,7 @@ const texto2=JSON.stringify(datos);</pre></div>
 <h4>What it is used for in real life</h4><p>Editor, formatting, deployment, web manifest and compiler.</p>
 <h4>Common mistake</h4><div class="err">Assuming every .json accepts comments because tsconfig does.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Check which parser the tool uses before commenting.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>fetch and JSON APIs</h2><div class="codebox"><pre>const r=await fetch(&#39;/api/cursos&#39;);
@@ -102,6 +110,7 @@ const datos=await r.json();</pre></div>
 <h4>What it is used for in real life</h4><p>Lists, profiles, searches and POSTs with application/json.</p>
 <h4>Common mistake</h4><div class="err">Calling r.json() without checking r.ok or the content type.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Status first, JSON second.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Nested data and safe access</h2><div class="codebox"><pre>datos?.autor?.perfil?.ciudad ?? &#39;Sin ciudad&#39;</pre></div>
@@ -110,6 +119,7 @@ const datos=await r.json();</pre></div>
 <h4>What it is used for in real life</h4><p>API responses with optional or incomplete fields.</p>
 <h4>Common mistake</h4><div class="err">Chaining deep dots trusting everything exists.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Optional data, ?. and an honest ??.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>localStorage with JSON</h2><div class="codebox"><pre>localStorage.setItem(&#39;app:v2&#39;,JSON.stringify(estado));
@@ -119,6 +129,7 @@ const estado=JSON.parse(localStorage.getItem(&#39;app:v2&#39;) ?? &#39;null&#39;
 <h4>What it is used for in real life</h4><p>Preferences, drafts, progress and carts with no account.</p>
 <h4>Common mistake</h4><div class="err">Storing secrets or parsing corrupt text with no try/catch.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>localStorage is a public notebook, not a safe.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Reshaping API data</h2><div class="codebox"><pre>const cursos=datos.items.map(x=&gt;({id:x.id,titulo:x.name,nivel:x.level??1}));</pre></div>
@@ -127,6 +138,7 @@ const estado=JSON.parse(localStorage.getItem(&#39;app:v2&#39;) ?? &#39;null&#39;
 <h4>What it is used for in real life</h4><p>API adapters, imports and data for components.</p>
 <h4>Common mistake</h4><div class="err">Scattering the API&#39;s odd names across the whole interface.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Translate at the door; inside, your names.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>JSON-LD for search engines</h2><div class="codebox"><pre>&lt;script type=&quot;application/ld+json&quot;&gt;
@@ -137,6 +149,7 @@ const estado=JSON.parse(localStorage.getItem(&#39;app:v2&#39;) ?? &#39;null&#39;
 <h4>What it is used for in real life</h4><p>Courses, recipes, events, products and FAQs.</p>
 <h4>Common mistake</h4><div class="err">Promising in JSON-LD data the visible page does not show.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Honest JSON-LD: the same as the person sees.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Indent, replacer and reviver</h2><div class="codebox"><pre>JSON.stringify(datos,[&#39;id&#39;,&#39;titulo&#39;],2);
@@ -146,6 +159,7 @@ JSON.parse(texto,(k,v)=&gt;k===&#39;fecha&#39;?new Date(v):v);</pre></div>
 <h4>What it is used for in real life</h4><p>Readable exports, public data without private fields and real dates.</p>
 <h4>Common mistake</h4><div class="err">Expecting undefined, functions or BigInt to survive stringify.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Replacer going out; reviver coming in.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Validation and JSON Schema</h2><div class="codebox"><pre>{&quot;type&quot;:&quot;object&quot;,&quot;required&quot;:[&quot;id&quot;],&quot;properties&quot;:{&quot;nivel&quot;:{&quot;type&quot;:&quot;integer&quot;,&quot;minimum&quot;:1}}}</pre></div>
@@ -154,6 +168,7 @@ JSON.parse(texto,(k,v)=&gt;k===&#39;fecha&#39;?new Date(v):v);</pre></div>
 <h4>What it is used for in real life</h4><p>API bodies, webhooks, imports and configuration.</p>
 <h4>Common mistake</h4><div class="err">Believing that because it parsed, level is a number.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Parsing is not validating: contract at the edge.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Supabase and jsonb</h2><div class="codebox"><pre>select datos-&gt;&gt;&#39;ciudad&#39; from perfiles
@@ -163,6 +178,7 @@ where datos @&gt; &#39;{&quot;plan&quot;:&quot;pro&quot;}&#39;;</pre></div>
 <h4>What it is used for in real life</h4><p>Preferences, variable metadata and webhook payloads.</p>
 <h4>Common mistake</h4><div class="err">Putting columns you filter and join daily into jsonb.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Fixed and queried, column; variable, jsonb.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Security: no secrets</h2><div class="codebox"><pre>// público: {&quot;tema&quot;:&quot;oscuro&quot;}  ·  secreto: solo en el entorno del servidor</pre></div>
@@ -171,6 +187,7 @@ where datos @&gt; &#39;{&quot;plan&quot;:&quot;pro&quot;}&#39;;</pre></div>
 <h4>What it is used for in real life</h4><p>Safe public config, allowed-field lists and size limits.</p>
 <h4>Common mistake</h4><div class="err">Pasting a private key into config.json or using eval to read data.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>If it travels to the browser, it is not secret.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>NDJSON, paging and big data</h2><div class="codebox"><pre>{&quot;id&quot;:1}
@@ -181,6 +198,7 @@ where datos @&gt; &#39;{&quot;plan&quot;:&quot;pro&quot;}&#39;;</pre></div>
 <h4>What it is used for in real life</h4><p>Logs, exports, large catalogs and endless lists.</p>
 <h4>Common mistake</h4><div class="err">Downloading ten thousand rows to show twenty.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Big means by lines or by pages.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Versioning and migrating data</h2><div class="codebox"><pre>{&quot;version&quot;:2,&quot;preferencias&quot;:{&quot;tema&quot;:&quot;oscuro&quot;}}</pre></div>
@@ -189,6 +207,7 @@ where datos @&gt; &#39;{&quot;plan&quot;:&quot;pro&quot;}&#39;;</pre></div>
 <h4>What it is used for in real life</h4><p>localStorage, exports, public APIs and old jsonb.</p>
 <h4>Common mistake</h4><div class="err">Changing the shape and assuming nobody had saved data.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Version inside the data; migration on read.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Errors, debugging and production</h2><div class="codebox"><pre>try{ return JSON.parse(texto) }
@@ -198,9 +217,10 @@ catch(e){ console.error(&#39;JSON inválido&#39;,e.message); return null }</pre>
 <h4>What it is used for in real life</h4><p>Down APIs, hand-edited files and real corrupt data.</p>
 <h4>Common mistake</h4><div class="err">Hiding the error and carrying on with silently invented data.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Look at the raw text before blaming the parser.</b></div>
+
 </article>
 <h2>Keep learning</h2>
-<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a></nav>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a><a class="pill" href="learn-typescript.html">TypeScript</a><a class="pill" href="learn-tools-production.html">Herramientas · Producción</a><a class="pill" href="learn-http-apis-security.html">HTTP · APIs · Seguridad</a><a class="pill" href="learn-sql.html">SQL profundo</a><a class="pill" href="learn-testing.html">Pruebas</a><a class="pill" href="learn-algorithms.html">Algoritmos</a><a class="pill" href="learn-real-web-apps.html">Apps web reales</a></nav>
 </section></main>
 <footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
 </body></html>

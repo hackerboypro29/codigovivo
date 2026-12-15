@@ -1,25 +1,25 @@
 "use strict";
-const {TRACKS,CONCEPTS,ITEMS,COUNTS}=window.CV;
+const {TRACKS,CONCEPTS,ITEMS,COUNTS,PLAN=[]}=window.CV;
 const I18N={
-es:{home:"Inicio",learn:"Aprender",practice:"Prácticas",exams:"Exámenes",editor:"Editor",fast:"Ruta rápida",tagline:"HTML, CSS, JavaScript, JSX, React y Supabase — entendiendo el porqué.",
-heroA:"Aprende a crear la web,",heroB:"código a código.",heroP:"Lecciones que explican por qué funciona cada patrón, para qué se usa en apps reales y cómo recordarlo rápido. Miles de prácticas con explicación al instante y un editor con vista previa en vivo.",
+es:{home:"Inicio",learn:"Aprender",practice:"Prácticas",exams:"Exámenes",editor:"Editor",fast:"Ruta rápida",tagline:"HTML, CSS, JavaScript, JSX, React, XML, módulos .mjs, Supabase, Git y Brevo — entendiendo el porqué.",
+heroA:"Aprende a crear la web,",heroB:"código a código.",heroP:"Lecciones de HTML, CSS, JavaScript, JSX, React, XML, módulos .mjs, Supabase, Git y Brevo que explican por qué funciona cada patrón, para qué se usa en apps reales y cómo recordarlo rápido. Miles de prácticas con explicación al instante y un editor con vista previa y laboratorios seguros.",
 start:"Empezar a aprender",openEditor:"Abrir el editor",lessons:"lecciones",practices:"prácticas y preguntas",tracks:"rutas",free:"gratis, sin cuenta",
 yourProgress:"Tu progreso",xp:"XP",streak:"días de racha",mastery:"dominio",done:"completadas",correct:"aciertos",review:"para repasar",resetProgress:"Reiniciar progreso",resetProgressConfirm:"¿Borrar tu progreso de CódigoVivo en este navegador? Se van XP, lecciones, respuestas, errores y racha. No se puede deshacer.",
-chooseTrack:"Escoge tu ruta",chooseP:"De la primera etiqueta a una app con usuarios, datos y seguridad. Cada ruta se puede estudiar sola o en orden.",
+chooseTrack:"Escoge tu ruta",chooseP:"De la primera etiqueta a una app con usuarios, datos, control de versiones y correo seguro. Cada ruta se puede estudiar sola o en orden.",
 how:"Cómo se aprende rápido aquí",how1:"Entiende el porqué",how1p:"Cada concepto dice qué es, por qué funciona así, dónde se usa de verdad y el error que todos cometen.",
-how2:"Practica de 8 maneras",how2p:"Elegir, completar, cazar errores, predecir, ordenar, escribir código, verdadero/falso y relacionar.",
-how3:"Crea con preview en vivo",how3p:"Escribe HTML, CSS, JS o React y mira la página cambiar mientras escribes, sin pulsar nada.",
+how2:"Practica de 14 maneras",how2p:"Elegir, completar, cazar errores, predecir, ordenar, escribir código, verdadero/falso, relacionar, depurar, buenas prácticas, comandos, seguridad, refactorizar y escenarios reales.",
+how3:"Crea con preview en vivo",how3p:"Escribe HTML, CSS, JS o React y mira la página cambiar mientras escribes, y prueba laboratorios seguros de XML, .mjs, Git y Brevo sin tocar nada real.",
 all:"Todo",level:"Nivel",beginner:"Principiante",intermediate:"Intermedio",advanced:"Avanzado",search:"Buscar…",
 what:"Qué es",why:"Por qué funciona así",use:"Para qué se usa en la vida real",commonError:"Error común",fastWay:"Forma rápida de aprenderlo",
 markDone:"Marcar aprendida",learned:"Aprendida ✓",practiceThis:"Practicar esta ruta",back:"← Volver",copy:"Copiar",
 type:"Tipo",mode:"Modo",allItems:"Todas",mistakes:"Mis errores",spaced:"Repaso espaciado",newOnly:"Nuevas",available:"disponibles",
 check:"Comprobar",next:"Siguiente →",correctMsg:"Correcto. ",wrongMsg:"Casi. ",realUse:"Uso real: ",answerWas:"Respuesta: ",
 writeHere:"Escribe tu respuesta…",orderHint:"Pulsa las piezas en el orden correcto.",resetOrder:"Reiniciar orden",noItems:"No hay prácticas con esos filtros todavía. Prueba con Todo.",
-examTitle:"Exámenes con reloj",examP:"Mezclados o por ruta, con explicación en cada respuesta y nota final honesta.",questions:"preguntas",mixed:"Mezclado (las 6 rutas)",startExam:"Empezar examen",
+examTitle:"Exámenes con reloj",examP:"Mezclados o por ruta, con explicación en cada respuesta y nota final honesta.",questions:"preguntas",mixed:"Mezclado",startExam:"Empezar examen",
 timeLeft:"Tiempo",question:"Pregunta",of:"de",score:"Nota",examDone:"Examen terminado",again:"Otro examen",reviewMistakes:"Repasar errores",timesUp:"Se acabó el tiempo.",
-fastTitle:"Ruta rápida y chuletas",fastP:"Patrones que se repiten, atajos, proyectos pequeños y «si ves X, piensa Y» para cada ruta.",
+fastTitle:"Ruta rápida y chuletas",fastP:"Un plan por etapas, patrones que se repiten, atajos, proyectos pequeños y «si ves X, piensa Y» para cada ruta.",
 route:"Ruta",patterns:"Patrones que se repiten",signals:"Si ves X, piensa Y",projects:"Proyectos pequeños",cheat:"Chuleta",
-editorTitle:"Editor con vista previa en vivo",editorP:"Escribe y mira tu página al mismo tiempo. La vista se actualiza sola mientras escribes; tu código corre aislado en un marco seguro.",
+editorTitle:"Editor con vista previa en vivo",editorP:"Escribe y mira tu página al mismo tiempo. La vista se actualiza sola mientras escribes; el código web corre aislado en un marco seguro y XML, .mjs, Git y Brevo son laboratorios locales que no ejecutan ni envían nada real.",
 livePreview:"Vista previa en vivo",code:"Código",preview:"Vista previa",auto:"automática",consoleEmpty:"Consola: sin mensajes todavía.",
 desktop:"Escritorio",tablet:"Tableta",mobile:"Móvil",refresh:"Actualizar",fullscreen:"Pantalla completa",reset:"Reiniciar",download:"Descargar",
 editorHint:"Consejo: cambia un color, un texto o un número y mira la vista previa. Si algo falla, la consola lo explica sin romper el editor.",
@@ -29,27 +29,29 @@ queryPreview:"Vista de la consulta · en vivo",sbAutoNote:"Esto se actualiza mie
 sbNeed:"Pon la URL https://tu-proyecto.supabase.co y tu llave publicable para ejecutar.",running:"Ejecutando contra tu proyecto…",
 checkSql:"Revisar SQL",sqlNote:"Una página estática no puede ejecutar SQL con seguridad: aquí lo practicas, lo revisas y lo copias al SQL Editor de tu proyecto.",
 sqlDanger:"Ojo: hay UPDATE o DELETE que puede no llevar WHERE.",sqlOk:"Se ve bien: termina en ; y sin borrados a ciegas.",sqlSemi:"Falta el ; final.",
-types:{choice:"Opción múltiple",fill:"Completar código",error:"Detectar el error",predict:"Predecir el resultado",order:"Ordenar",write:"Escribir código",boolean:"Verdadero o falso",match:"Relacionar"},
+types:{choice:"Opción múltiple",fill:"Completar código",error:"Detectar el error",predict:"Predecir el resultado",order:"Ordenar",write:"Escribir código",boolean:"Verdadero o falso",match:"Relacionar",debug:"Depurar",best:"Buena práctica",command:"Comando",security:"Seguridad",refactor:"Refactorizar",scenario:"Escenario real"},
+practiceTypes:"tipos de práctica",planTitle:"Plan de aprendizaje",planP:"Un camino original por etapas: entiende una base, construye algo pequeño con ella y solo entonces sube de nivel.",stage:"Etapa",focus:"Enfoque",build:"Construye",
+studyTitle:"Cómo estudiar sin quemarte",studyTips:["Sesiones cortas y seguidas ganan: 25 minutos hoy valen más que 5 horas un domingo al mes.","Primero la lección, luego prácticas de esa ruta el mismo día: leer sin practicar se evapora.","Escribe el código a mano en el editor y rómpelo a propósito; el error que viste no se olvida.","Repite tus errores con el repaso espaciado hasta que salgan sin pensar.","Termina cada etapa construyendo su proyecto pequeño, aunque quede feo: terminado enseña más que perfecto.","Git desde temprano: un commit por avance pequeño es tu botón de deshacer."],
 footerP:"CódigoVivo es un proyecto abierto y gratuito. Tu progreso vive solo en tu navegador.",theme:"Tema",menu:"Menú"},
-en:{home:"Home",learn:"Learn",practice:"Practice",exams:"Exams",editor:"Editor",fast:"Fast track",tagline:"HTML, CSS, JavaScript, JSX, React and Supabase — understanding the why.",
-heroA:"Learn to build the web,",heroB:"code by code.",heroP:"Lessons that explain why each pattern works, what it is used for in real apps and how to remember it fast. Thousands of practices with instant explanations and an editor with live preview.",
+en:{home:"Home",learn:"Learn",practice:"Practice",exams:"Exams",editor:"Editor",fast:"Fast track",tagline:"HTML, CSS, JavaScript, JSX, React, XML, .mjs modules, Supabase, Git and Brevo — understanding the why.",
+heroA:"Learn to build the web,",heroB:"code by code.",heroP:"Lessons on HTML, CSS, JavaScript, JSX, React, XML, .mjs modules, Supabase, Git and Brevo that explain why each pattern works, what it is used for in real apps and how to remember it fast. Thousands of practices with instant explanations and an editor with live preview and safe labs.",
 start:"Start learning",openEditor:"Open the editor",lessons:"lessons",practices:"practices and questions",tracks:"tracks",free:"free, no account",
 yourProgress:"Your progress",xp:"XP",streak:"day streak",mastery:"mastery",done:"completed",correct:"correct",review:"to review",resetProgress:"Reset progress",resetProgressConfirm:"Erase your CódigoVivo progress in this browser? XP, lessons, answers, mistakes and streak will be gone. This cannot be undone.",
-chooseTrack:"Choose your track",chooseP:"From your first tag to an app with users, data and security. Study each track alone or in order.",
+chooseTrack:"Choose your track",chooseP:"From your first tag to an app with users, data, version control and safe email. Study each track alone or in order.",
 how:"How you learn fast here",how1:"Understand the why",how1p:"Every concept says what it is, why it works that way, where it is really used and the mistake everyone makes.",
-how2:"Practice 8 ways",how2p:"Choose, complete, hunt errors, predict, order, write code, true/false and match.",
-how3:"Build with live preview",how3p:"Write HTML, CSS, JS or React and watch the page change as you type, without pressing anything.",
+how2:"Practice 14 ways",how2p:"Choose, complete, hunt errors, predict, order, write code, true/false, match, debug, best practices, commands, security, refactor and real scenarios.",
+how3:"Build with live preview",how3p:"Write HTML, CSS, JS or React and watch the page change as you type, and try safe XML, .mjs, Git and Brevo labs that never touch anything real.",
 all:"All",level:"Level",beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced",search:"Search…",
 what:"What it is",why:"Why it works this way",use:"What it is used for in real life",commonError:"Common mistake",fastWay:"Fast way to learn it",
 markDone:"Mark as learned",learned:"Learned ✓",practiceThis:"Practice this track",back:"← Back",copy:"Copy",
 type:"Type",mode:"Mode",allItems:"All",mistakes:"My mistakes",spaced:"Spaced review",newOnly:"New",available:"available",
 check:"Check",next:"Next →",correctMsg:"Correct. ",wrongMsg:"Close. ",realUse:"Real use: ",answerWas:"Answer: ",
 writeHere:"Write your answer…",orderHint:"Tap the pieces in the correct order.",resetOrder:"Reset order",noItems:"No practices with those filters yet. Try All.",
-examTitle:"Timed exams",examP:"Mixed or by track, with an explanation on every answer and an honest final score.",questions:"questions",mixed:"Mixed (all 6 tracks)",startExam:"Start exam",
+examTitle:"Timed exams",examP:"Mixed or by track, with an explanation on every answer and an honest final score.",questions:"questions",mixed:"Mixed",startExam:"Start exam",
 timeLeft:"Time",question:"Question",of:"of",score:"Score",examDone:"Exam finished",again:"Another exam",reviewMistakes:"Review mistakes",timesUp:"Time is up.",
-fastTitle:"Fast track and cheat sheets",fastP:"Repeating patterns, shortcuts, small projects and “if you see X, think Y” for every track.",
+fastTitle:"Fast track and cheat sheets",fastP:"A staged plan, repeating patterns, shortcuts, small projects and “if you see X, think Y” for every track.",
 route:"Route",patterns:"Patterns that repeat",signals:"If you see X, think Y",projects:"Small projects",cheat:"Cheat sheet",
-editorTitle:"Editor with live preview",editorP:"Write and see your page at the same time. The preview updates by itself as you type; your code runs isolated in a safe frame.",
+editorTitle:"Editor with live preview",editorP:"Write and see your page at the same time. The preview updates by itself as you type; web code runs isolated in a safe frame, and XML, .mjs, Git and Brevo are local labs that never run or send anything real.",
 livePreview:"Live preview",code:"Code",preview:"Preview",auto:"automatic",consoleEmpty:"Console: no messages yet.",
 desktop:"Desktop",tablet:"Tablet",mobile:"Mobile",refresh:"Refresh",fullscreen:"Fullscreen",reset:"Reset",download:"Download",
 editorHint:"Tip: change a color, a text or a number and watch the preview. If something fails, the console explains it without breaking the editor.",
@@ -59,7 +61,9 @@ queryPreview:"Query preview · live",sbAutoNote:"This updates as you type. Nothi
 sbNeed:"Enter your https://your-project.supabase.co URL and publishable key to run.",running:"Running against your project…",
 checkSql:"Check SQL",sqlNote:"A static page cannot safely execute SQL: practice it here, check it, and copy it into your project's SQL Editor.",
 sqlDanger:"Careful: an UPDATE or DELETE may have no WHERE.",sqlOk:"Looks good: ends with ; and no blind deletes.",sqlSemi:"Missing the final ;.",
-types:{choice:"Multiple choice",fill:"Complete the code",error:"Spot the error",predict:"Predict the result",order:"Order",write:"Write code",boolean:"True or false",match:"Match"},
+types:{choice:"Multiple choice",fill:"Complete the code",error:"Spot the error",predict:"Predict the result",order:"Order",write:"Write code",boolean:"True or false",match:"Match",debug:"Debug",best:"Best practice",command:"Command",security:"Security",refactor:"Refactor",scenario:"Real scenario"},
+practiceTypes:"practice types",planTitle:"Learning plan",planP:"An original staged path: understand one base, build something small with it, and only then level up.",stage:"Stage",focus:"Focus",build:"Build",
+studyTitle:"How to study without burning out",studyTips:["Short, frequent sessions win: 25 minutes today beat 5 hours one Sunday a month.","Lesson first, then that track's practices the same day: reading without practice evaporates.","Type the code by hand in the editor and break it on purpose; an error you have seen sticks.","Repeat your mistakes with spaced review until they come out without thinking.","Finish each stage by building its small project, even if it is ugly: finished teaches more than perfect.","Git from early on: one commit per small step is your undo button."],
 footerP:"CódigoVivo is a free, open project. Your progress lives only in your browser.",theme:"Theme",menu:"Menu"}};
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -71,6 +75,9 @@ let theme=store.get("theme","dark");
 let progress=store.get("progress",{lessons:{},answers:{},days:[]});
 const t=()=>I18N[lang];
 const tx=o=>o[lang]||o.es;
+const countTracks=()=>COUNTS.tracks||TRACKS.length;
+const countTypes=()=>COUNTS.types||Object.keys(t().types).length;
+const countProjects=()=>COUNTS.projects!=null?COUNTS.projects:TRACKS.reduce((n,tr)=>n+(tr.projects||[]).length,0);
 function save(){store.set("progress",progress)}
 function touchDay(){const d=new Date().toISOString().slice(0,10);if(!progress.days.includes(d)){progress.days.push(d);save()}}
 function streak(){let n=0;const d=new Date();for(;;){const s=d.toISOString().slice(0,10);if(progress.days.includes(s)){n++;d.setDate(d.getDate()-1)}else if(n===0){d.setDate(d.getDate()-1);if(!progress.days.includes(d.toISOString().slice(0,10)))break}else break}return n}
@@ -80,7 +87,7 @@ function stats(){
 }
 function applyChrome(){
  document.documentElement.lang=lang;document.documentElement.dataset.theme=theme;
- document.title=lang==="en"?"CódigoVivo — Learn HTML, CSS, JavaScript, React and Supabase":"CódigoVivo — Aprende HTML, CSS, JavaScript, React y Supabase";
+ document.title=lang==="en"?"CódigoVivo — Learn HTML, CSS, JavaScript, JSX, React, XML, .mjs, Supabase, Git and Brevo":"CódigoVivo — Aprende HTML, CSS, JavaScript, JSX, React, XML, .mjs, Supabase, Git y Brevo";
  const T=t();
  $("#nav").innerHTML=[["inicio",T.home],["aprender",T.learn],["practicas",T.practice],["examenes",T.exams],["editor",T.editor],["ruta",T.fast]]
   .map(([h,n])=>`<a href="#${h}" data-route="${h}">${esc(n)}</a>`).join("");
@@ -94,7 +101,7 @@ function trackCard(tr){
  return `<article class="card track" style="--c:${tr.color}">
   <div class="row spread"><span class="mark">${esc(tr.mark)}</span><span class="pill">${esc(tx(tr.level))}</span></div>
   <h3 style="font-size:1.35rem;margin-top:.8rem">${esc(tr.name)}</h3><p>${esc(tx(tr.desc))}</p>
-  <p class="small muted">${les.length} ${T.lessons} · ${COUNTS.byTrack[tr.id].toLocaleString(lang)} ${T.practice.toLowerCase()}</p>
+  <p class="small muted">${les.length} ${T.lessons} · ${(COUNTS.byTrack[tr.id]||0).toLocaleString(lang)} ${T.practice.toLowerCase()}</p>
   <div class="bar" role="progressbar" aria-valuenow="${Math.round(done/les.length*100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${done/les.length*100}%"></i></div>
   <div class="cta"><a class="btn small" href="#aprender/${tr.id}">${T.learn}</a><a class="btn small ghost" href="#practicas/${tr.id}">${T.practice}</a></div></article>`;
 }
@@ -109,7 +116,7 @@ function viewHome(el){
   <div class="stats">
    <div><b>${COUNTS.lessons}</b><span>${T.lessons}</span></div>
    <div><b>${COUNTS.items.toLocaleString(lang)}</b><span>${T.practices}</span></div>
-   <div><b>6</b><span>${T.tracks}</span></div></div></div>
+   <div><b>${countTracks()}</b><span>${T.tracks}</span></div></div></div>
   <div class="window" aria-hidden="true"><div class="winbar"><i style="background:#ff7a59"></i><i style="background:#ffd23f"></i><i style="background:#3ecf8e"></i><span style="margin-left:.5rem">codigovivo — editor</span><span class="live" style="margin-left:auto"><i></i>LIVE</span></div>
   <pre><span class="tok-c">${lang==="en"?"// why it works: state changes, screen follows":"// por qué funciona: cambia el estado, sigue la pantalla"}</span>
 <span class="tok-k">function</span> <span class="tok-f">App</span>() {
@@ -129,7 +136,7 @@ function viewHome(el){
  <section class="block"><h2>${T.chooseTrack}</h2><p class="lead">${esc(T.chooseP)}</p>
   <div class="grid c3" style="margin-top:1.2rem">${TRACKS.map(trackCard).join("")}</div></section>
  <section class="block"><h2>${T.how}</h2><div class="grid c3">
-  ${[[T.how1,T.how1p],[T.how2,T.how2p],[T.how3,T.how3p]].map(([a,b],i)=>`<div class="card"><span class="mark" style="--c:${["#3ecf8e","#53d8fb","#8b6cff"][i]}">${i+1}</span><h3 style="margin-top:.7rem">${esc(a)}</h3><p>${esc(b)}</p></div>`).join("")}
+  ${[[T.how1,T.how1p],[lang==="en"?`Practice ${countTypes()} ways`:`Practica de ${countTypes()} maneras`,T.how2p],[T.how3,T.how3p]].map(([a,b],i)=>`<div class="card"><span class="mark" style="--c:${["#3ecf8e","#53d8fb","#8b6cff"][i]}">${i+1}</span><h3 style="margin-top:.7rem">${esc(a)}</h3><p>${esc(b)}</p></div>`).join("")}
  </div></section>`;
  $("#resetprogress",el).onclick=()=>{if(!window.confirm(T.resetProgressConfirm))return;progress={lessons:{},answers:{},days:[]};save();viewHome(el)};
 }
@@ -185,7 +192,7 @@ function renderQuestion(el,item,onNext){
  const T=t(),tr=TRACKS.find(x=>x.id===item.track);let answered=false,selected=null,picked=[];
  el.innerHTML=`<article class="card qcard">
   <div class="row spread"><span class="row"><span class="mark" style="--c:${tr.color};width:38px;height:38px">${esc(tr.mark)}</span>
-  <span class="pill">${tr.name}</span><span class="pill">${T.level} ${item.level}</span><span class="pill">${esc(T.types[item.type])}</span></span></div>
+  <span class="pill">${tr.name}</span><span class="pill">${T.level} ${item.level}</span><span class="pill">${esc(T.types[item.type]||item.type)}</span></span></div>
   <h3 style="font-size:1.25rem;margin-top:1rem">${esc(tx(item.prompt))}</h3>
   ${item.code?`<div class="codebox"><pre>${esc(item.code)}</pre></div>`:""}
   <div id="qbody"></div><div id="qfeed" aria-live="polite"></div>
@@ -225,7 +232,7 @@ function renderQuestion(el,item,onNext){
 function viewPractice(el,trackId){
  const T=t();
  el.innerHTML=`<section class="block"><h1>${T.practice}</h1>
-  <p class="lead">${COUNTS.items.toLocaleString(lang)} ${T.practices} · 8 ${lang==="en"?"ways to practice":"maneras de practicar"}</p>
+  <p class="lead">${COUNTS.items.toLocaleString(lang)} ${T.practices} · ${countTypes()} ${lang==="en"?"ways to practice":"maneras de practicar"} · ${countTracks()} ${T.tracks}</p>
   <div class="filters">
    <select id="f-track" aria-label="${T.tracks}"><option value="">${T.all}</option>${TRACKS.map(tr=>`<option value="${tr.id}" ${tr.id===trackId?"selected":""}>${tr.name}</option>`).join("")}</select>
    <select id="f-level" aria-label="${T.level}"><option value="">${T.level}: ${T.all}</option>${[1,2,3].map(n=>`<option value="${n}">${T.level} ${n}</option>`).join("")}</select>
@@ -259,7 +266,7 @@ function viewExams(el){
  const T=t();
  el.innerHTML=`<section class="block"><h1>${T.examTitle}</h1><p class="lead">${esc(T.examP)}</p>
   <div class="card qcard"><div class="filters">
-   <select id="e-track"><option value="">${T.mixed}</option>${TRACKS.map(tr=>`<option value="${tr.id}">${tr.name}</option>`).join("")}</select>
+   <select id="e-track"><option value="">${T.mixed} (${countTracks()} ${T.tracks})</option>${TRACKS.map(tr=>`<option value="${tr.id}">${tr.name}</option>`).join("")}</select>
    <select id="e-level"><option value="">${T.level}: ${T.all}</option>${[1,2,3].map(n=>`<option value="${n}">${T.level} ${n}</option>`).join("")}</select>
    <select id="e-n">${[10,20,30].map(n=>`<option value="${n}">${n} ${T.questions}</option>`).join("")}</select>
    <button class="btn" id="e-start">${T.startExam}</button></div>
@@ -292,7 +299,24 @@ function viewExams(el){
 }
 function viewFast(el){
  const T=t();
+ const plan=Array.isArray(PLAN)?PLAN:[];
  el.innerHTML=`<section class="block"><h1>${T.fastTitle}</h1><p class="lead">${esc(T.fastP)}</p>
+  <div class="kpi" style="margin-top:1.2rem">
+   ${[[COUNTS.lessons,T.lessons],[COUNTS.items.toLocaleString(lang),T.practices],[countTracks(),T.tracks],[countTypes(),T.practiceTypes],[countProjects(),T.projects]]
+    .map(([v,n])=>`<div class="card"><b>${v}</b><span class="muted small">${esc(n)}</span></div>`).join("")}
+  </div>
+  ${plan.length?`<h2 style="margin-top:2rem">${T.planTitle}</h2><p class="lead">${esc(T.planP)}</p>
+  <div class="grid c2" style="margin-top:1.2rem">${plan.map((st,i)=>`
+   <article class="card">
+    <div class="row"><span class="mark" style="--c:${(TRACKS.find(x=>x.id===(st.tracks||[])[0])||{}).color||"#3ecf8e"}">${i+1}</span>
+    <span class="pill">${T.stage} ${i+1}</span></div>
+    <h3 style="margin-top:.7rem">${esc(tx(st.title))}</h3>
+    <h4>${T.focus}</h4><p>${esc(tx(st.focus))}</p>
+    <h4>${T.build}</h4><p>${esc(tx(st.build))}</p>
+    <p>${(st.tracks||[]).map(id=>{const tr=TRACKS.find(x=>x.id===id);return tr?`<a class="pill" href="#aprender/${tr.id}">${esc(tr.name)}</a>`:""}).join(" ")}</p>
+   </article>`).join("")}</div>`:""}
+  <h2 style="margin-top:2rem">${T.studyTitle}</h2>
+  <div class="card" style="margin-top:1rem"><ul>${T.studyTips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
   <div class="grid c2" style="margin-top:1.2rem">${TRACKS.map(tr=>`
    <article class="card track" style="--c:${tr.color}">
     <div class="row"><span class="mark">${esc(tr.mark)}</span><h2 style="margin:0">${tr.name}</h2></div>
@@ -307,7 +331,7 @@ function viewFast(el){
 function viewEditor(el,mode){
  const T=t();
  el.innerHTML=`<section class="block"><h1>${T.editorTitle}</h1><p class="lead">${esc(T.editorP)}</p><div id="editor"></div></section>`;
- window.CVEditor.render($("#editor"),{lang,t:T,mode:["web","react","supabase"].includes(mode)?mode:"web"});
+ window.CVEditor.render($("#editor"),{lang,t:T,mode:["web","react","xml","mjs","supabase","git","brevo"].includes(mode)?mode:"web"});
 }
 function route(){
  applyChrome();

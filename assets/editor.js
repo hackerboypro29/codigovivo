@@ -147,15 +147,327 @@ create policy "owner reads" on public.tareas
 create policy "owner creates" on public.tareas
   for insert with check (auth.uid() = user_id);`}
 };
+/* Laboratorios locales y seguros: XML, .mjs, Git (simulador) y Brevo (sin enviar).
+   Nada de esto ejecuta Node, toca Git real, hace red ni pide llaves.
+   Límites honestos: la revisión XML básica (Node, o con DOCTYPE) no resuelve
+   DTD/entidades y puede marcar sintaxis si un atributo lleva ">" — en el navegador
+   sin DOCTYPE manda DOMParser; la revisión .mjs es con regex, no un parser, así
+   que texto dentro de cadenas puede dar falsos avisos; Git simula un repo en
+   memoria con comandos conocidos, sin conflictos ni red, y bloquea los
+   destructivos; Brevo solo arma y revisa el JSON, sin comprobar dominios,
+   plantillas ni entregabilidad, y el detector de secretos es una red de
+   seguridad, no una garantía. */
+const LAB={
+es:{check:"Revisión local",xmlValid:"Bien formado ✓",xmlBad:"Todavía no es XML válido",root:"Raíz",elements:"elementos",
+ xmlNote:"Validación local en tu navegador: nada se envía ni se descarga de fuera. Un DOCTYPE se revisa solo con la comprobación básica, sin cargar entidades.",
+ xmlErrors:{empty:"Está vacío.",syntax:"Una etiqueta o atributo no tiene forma válida (recuerda comillas en los atributos).",mismatch:"Una etiqueta cierra con otro nombre del que abrió.",unclosed:"Quedan etiquetas sin cerrar.",multipleRoots:"XML permite una sola raíz.",noRoot:"No hay elemento raíz.",outside:"Hay texto fuera de la raíz.",entity:"Un & suelto debe escribirse &amp; (o usar una entidad válida).",parser:"El parser del navegador lo rechaza."},
+ xmlWarnings:{doctype:"Hay DOCTYPE: aquí no se cargan DTD ni entidades externas."},
+ mjsNote:"Revisión estática local: este código NO se ejecuta aquí. Guárdalo y córrelo tú con: node app.mjs",
+ imports:"Imports",exports:"Exports",none:"ninguno",mjsOk:"Sin avisos: se ve como un módulo ESM limpio.",
+ mjsWarnings:{require:"require() es CommonJS; en .mjs usa import.",moduleExports:"module.exports es CommonJS; en .mjs usa export.",missingExtension:"Un import relativo va sin extensión: en Node ESM escribe la ruta completa, ./archivo.mjs.",dirname:"__dirname y __filename no existen en ESM; usa import.meta.url.",noExports:"No exporta nada: bien si es el archivo principal, raro si es una librería."},
+ gitNote:"Simulador: no es Git real, no toca tus archivos ni GitHub y no hace red. Prueba el ciclo completo sin miedo; los comandos destructivos se bloquean y se explican.",
+ gitRun:"Probar comando",gitTry:"Prueba:",gitState:"Estado simulado",branch:"Rama",staged:"en stage",modified:"modificados",untracked:"sin seguir",commits:"commits",gitReset:"Reiniciar simulador",gitEmpty:"Escribe un comando, por ejemplo: git status",
+ brevoNote:"Constructor local: NO envía correo y no pide ninguna llave. La llave de Brevo vive solo en el servidor, en una variable de entorno (por ejemplo BREVO_API_KEY), jamás en el navegador ni en Git. Por SMTP se usa el puerto 587 con STARTTLS.",
+ senderName:"Nombre del remitente",senderEmail:"Correo del remitente",toEmail:"Correo destino",toName:"Nombre destino",subject:"Asunto",html:"HTML del correo",templateId:"ID de plantilla (opcional)",params:"Parámetros de plantilla (JSON)",
+ templateHint:"Con ID de plantilla se usan templateId + params; sin él, htmlContent.",brevoPreview:"JSON que enviaría tu servidor",brevoValid:"Payload válido ✓ (no se ha enviado nada)",
+ brevoErrors:{senderEmail:"El correo del remitente no parece válido.",toEmail:"El correo destino no parece válido.",subject:"Falta el asunto.",htmlOrTemplate:"Pon HTML o un ID de plantilla.",paramsJson:"Los parámetros no son JSON válido.",json:"Eso no es JSON válido."},
+ secretWarn:"Parece que hay una llave o secreto en el texto. Bórralo: los secretos van en variables de entorno del servidor. Copiar y descargar quedan bloqueados hasta quitarlo."},
+en:{check:"Local check",xmlValid:"Well-formed ✓",xmlBad:"Not valid XML yet",root:"Root",elements:"elements",
+ xmlNote:"Local validation in your browser: nothing is sent or fetched. A DOCTYPE gets only the basic check, with no entities loaded.",
+ xmlErrors:{empty:"It is empty.",syntax:"A tag or attribute is not shaped right (remember quotes on attributes).",mismatch:"A tag closes with a different name than it opened with.",unclosed:"Some tags are still unclosed.",multipleRoots:"XML allows a single root.",noRoot:"There is no root element.",outside:"There is text outside the root.",entity:"A bare & must be written &amp; (or use a valid entity).",parser:"The browser parser rejects it."},
+ xmlWarnings:{doctype:"There is a DOCTYPE: no DTDs or external entities are loaded here."},
+ mjsNote:"Local static check: this code is NOT run here. Save it and run it yourself with: node app.mjs",
+ imports:"Imports",exports:"Exports",none:"none",mjsOk:"No warnings: it looks like a clean ESM module.",
+ mjsWarnings:{require:"require() is CommonJS; in .mjs use import.",moduleExports:"module.exports is CommonJS; in .mjs use export.",missingExtension:"A relative import has no extension: in Node ESM write the full path, ./file.mjs.",dirname:"__dirname and __filename do not exist in ESM; use import.meta.url.",noExports:"It exports nothing: fine for a main file, odd for a library."},
+ gitNote:"Simulator: this is not real Git, it touches neither your files nor GitHub, and it makes no network calls. Try the whole cycle safely; destructive commands are blocked and explained.",
+ gitRun:"Try command",gitTry:"Try:",gitState:"Simulated state",branch:"Branch",staged:"staged",modified:"modified",untracked:"untracked",commits:"commits",gitReset:"Reset simulator",gitEmpty:"Type a command, for example: git status",
+ brevoNote:"Local builder: it does NOT send email and never asks for a key. The Brevo key lives only on the server, in an environment variable (for example BREVO_API_KEY), never in the browser or in Git. Over SMTP, use port 587 with STARTTLS.",
+ senderName:"Sender name",senderEmail:"Sender email",toEmail:"Recipient email",toName:"Recipient name",subject:"Subject",html:"Email HTML",templateId:"Template ID (optional)",params:"Template params (JSON)",
+ templateHint:"With a template ID it uses templateId + params; without one, htmlContent.",brevoPreview:"JSON your server would send",brevoValid:"Valid payload ✓ (nothing was sent)",
+ brevoErrors:{senderEmail:"The sender email does not look valid.",toEmail:"The recipient email does not look valid.",subject:"The subject is missing.",htmlOrTemplate:"Add HTML or a template ID.",paramsJson:"The params are not valid JSON.",json:"That is not valid JSON."},
+ secretWarn:"There seems to be a key or secret in the text. Delete it: secrets belong in server environment variables. Copy and download stay blocked until you remove it."}};
+function validateXMLText(text){
+ const errors=[],warnings=[],add=c=>{if(!errors.includes(c))errors.push(c)};
+ let s=String(text==null?"":text).replace(/^\uFEFF/,"");
+ if(!s.trim())return {valid:false,wellFormed:false,root:null,elements:0,elementCount:0,errors:["empty"],warnings};
+ const hasDoctype=/<!DOCTYPE/i.test(s);
+ if(hasDoctype)warnings.push("doctype");
+ s=s.replace(/<!--[\s\S]*?-->/g,"").replace(/<!\[CDATA\[[\s\S]*?\]\]>/g,"x")
+    .replace(/<\?[\s\S]*?\?>/g,"").replace(/<!DOCTYPE(?:[^>\[]|\[[\s\S]*?\])*>/i,"");
+ if(s.includes("<!--")||s.includes("<!["))add("syntax");
+ if(!hasDoctype&&/&(?!(amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)/.test(s))add("entity");
+ const stack=[];let root=null,elements=0,roots=0,i=0;
+ while(i<s.length){
+  const lt=s.indexOf("<",i);
+  if(lt<0){if(s.slice(i).trim()&&!stack.length)add("outside");break}
+  if(s.slice(i,lt).trim()&&!stack.length)add("outside");
+  const gt=s.indexOf(">",lt);
+  if(gt<0){add("syntax");break}
+  const m=s.slice(lt,gt+1).match(/^<(\/)?([A-Za-z_][\w:.-]*)((?:\s+[A-Za-z_][\w:.-]*\s*=\s*(?:"[^"]*"|'[^']*'))*)\s*(\/)?>$/);
+  if(!m)add("syntax");
+  else if(m[1]){
+   if(m[3]||m[4])add("syntax");
+   if(stack.pop()!==m[2])add("mismatch");
+  }else{
+   const names=[...m[3].matchAll(/\s+([A-Za-z_][\w:.-]*)\s*=/g)].map(x=>x[1]);
+   if(new Set(names).size!==names.length)add("syntax");
+   elements++;
+   if(!stack.length){roots++;root=root||m[2]}
+   if(!m[4])stack.push(m[2]);
+  }
+  i=gt+1;
+ }
+ if(stack.length)add("unclosed");
+ if(!roots)add("noRoot");
+ if(roots>1)add("multipleRoots");
+ /* En el navegador el parser real manda (salvo DOCTYPE, que no se carga);
+    en Node quedan las comprobaciones básicas de arriba, que son las que se prueban. */
+ if(typeof DOMParser!=="undefined"&&!hasDoctype){
+  try{
+   const doc=new DOMParser().parseFromString(String(text),"application/xml");
+   if(doc.getElementsByTagName("parsererror").length){if(!errors.length)add("parser")}
+   else return {valid:true,wellFormed:true,root:doc.documentElement.nodeName,
+    elements:doc.getElementsByTagName("*").length,elementCount:doc.getElementsByTagName("*").length,errors:[],warnings};
+  }catch(e){if(!errors.length)add("parser")}
+ }
+ return {valid:!errors.length,wellFormed:!errors.length,root,elements,elementCount:elements,errors,warnings};
+}
+function checkMjs(code){
+ const s=String(code==null?"":code).replace(/\/\*[\s\S]*?\*\//g,"")
+  .split("\n").filter(l=>!l.trim().startsWith("//")).join("\n");
+ const imports=[...s.matchAll(/(?:^|\n)\s*import\s+(?:[^'";]+?\s+from\s+)?["']([^"']+)["']/g)].map(m=>m[1]);
+ const dynamicImports=[...s.matchAll(/\bimport\s*\(\s*["']([^"']+)["']/g)].map(m=>m[1]);
+ const exports=[];
+ for(const m of s.matchAll(/\bexport\s+(?:async\s+function|function|class|const|let|var)\s+([A-Za-z_$][\w$]*)/g))exports.push(m[1]);
+ for(const m of s.matchAll(/\bexport\s*\{([^}]+)\}/g))
+  m[1].split(",").map(x=>x.trim()).filter(Boolean).forEach(x=>exports.push(x.split(/\s+as\s+/).pop().trim()));
+ if(/\bexport\s+default\b/.test(s))exports.push("default");
+ const warnings=[];
+ if(/\brequire\s*\(/.test(s))warnings.push("require");
+ if(/\bmodule\.exports\b|\bexports\.[A-Za-z_$]/.test(s))warnings.push("moduleExports");
+ if(imports.concat(dynamicImports).some(x=>/^\.\.?\//.test(x)&&!/\.(mjs|js|cjs|json|node)$/.test(x)))warnings.push("missingExtension");
+ if(/\b__dirname\b|\b__filename\b/.test(s))warnings.push("dirname");
+ if(!exports.length)warnings.push("noExports");
+ return {imports,dynamicImports,exports,warnings};
+}
+function gitHash(s){let h=5381;for(let i=0;i<String(s).length;i++)h=((h*33)^String(s).charCodeAt(i))>>>0;return h.toString(16).padStart(7,"0").slice(0,7)}
+function createGitState(){
+ return {branch:"main",branches:["main"],modified:["index.html","app.js"],untracked:["README.md"],
+  staged:[],ahead:0,stash:[],commits:[{hash:gitHash("initial commit"),message:"initial commit",branch:"main"}]};
+}
+function runGitCommand(state,input){
+ state=state||createGitState();
+ const raw=String(input==null?"":input).trim().replace(/^\$\s*/,"");
+ const done=(ok,output)=>({state,ok,output,command:raw});
+ if(!raw)return done(true,"");
+ if(/\bgit\s+(reset\s+--hard|clean\s+-[a-z]*f|push\b.*--force|branch\s+-D)/.test(raw))
+  return done(false,"Simulator: blocked. That command can destroy real work — in real Git, read `git status` and `git log` first, and prefer a new branch or `git revert`.");
+ if(!/^git(\s|$)/.test(raw))return done(false,"Simulator: only git commands here. Try: git status");
+ const cm=raw.match(/^git\s+commit\s+-m\s+(?:"([^"]+)"|'([^']+)'|(.+))$/);
+ const args=raw.slice(3).trim().split(/\s+/).filter(Boolean);
+ const cmd=args[0]||"help",rest=args.slice(1);
+ const list=(title,xs)=>xs.length?title+"\n"+xs.map(x=>"        "+x).join("\n"):"";
+ if(cmd==="status"){
+  const parts=["On branch "+state.branch];
+  if(state.ahead)parts.push("Your branch is ahead of 'origin/"+state.branch+"' by "+state.ahead+" commit(s).");
+  [list("Changes to be committed:",state.staged),list("Changes not staged for commit:",state.modified),
+   list("Untracked files:",state.untracked)].filter(Boolean).forEach(x=>parts.push(x));
+  if(!state.staged.length&&!state.modified.length&&!state.untracked.length)parts.push("nothing to commit, working tree clean");
+  return done(true,parts.join("\n"));
+ }
+ if(cmd==="add"){
+  if(!rest.length)return done(false,"Nothing specified, nothing added. Try: git add .");
+  const all=rest.some(x=>[".","-A","--all"].includes(x));
+  const files=all?state.modified.concat(state.untracked):rest;
+  const bad=files.filter(f=>!state.modified.includes(f)&&!state.untracked.includes(f)&&!state.staged.includes(f));
+  if(bad.length)return done(false,"fatal: pathspec '"+bad[0]+"' did not match any files (simulated)");
+  state.staged=[...new Set(state.staged.concat(files))];
+  state.modified=state.modified.filter(f=>!files.includes(f));
+  state.untracked=state.untracked.filter(f=>!files.includes(f));
+  return done(true,files.length?"(simulator) staged: "+files.join(", "):"(simulator) nothing to stage");
+ }
+ if(cmd==="commit"){
+  const message=cm&&(cm[1]||cm[2]||cm[3]||"").trim();
+  if(!message)return done(false,'Simulator: give the message here, like: git commit -m "my progress"');
+  if(!state.staged.length)return done(false,"nothing to commit — stage something first with git add .");
+  const c={hash:gitHash(message+state.commits.length),message,branch:state.branch};
+  state.commits.push(c);state.ahead++;
+  const n=state.staged.length;state.staged=[];
+  return done(true,"["+state.branch+" "+c.hash+"] "+message+"\n "+n+" file(s) changed (simulated)");
+ }
+ if(cmd==="branch"){
+  if(!rest.length)return done(true,state.branches.map(b=>(b===state.branch?"* ":"  ")+b).join("\n"));
+  if(state.branches.includes(rest[0]))return done(false,"fatal: a branch named '"+rest[0]+"' already exists (simulated)");
+  state.branches.push(rest[0]);return done(true,"(simulator) branch created: "+rest[0]);
+ }
+ if(cmd==="switch"||cmd==="checkout"){
+  const create=rest.includes("-c")||rest.includes("-b");
+  const name=rest.filter(x=>!x.startsWith("-"))[0];
+  if(!name)return done(false,"Simulator: which branch? Try: git switch -c feature");
+  if(create&&!state.branches.includes(name))state.branches.push(name);
+  if(!state.branches.includes(name))return done(false,"fatal: invalid reference: "+name+" (simulated) — create it with git switch -c "+name);
+  state.branch=name;
+  return done(true,"Switched to "+(create?"a new ":"")+"branch '"+name+"'");
+ }
+ if(cmd==="log"){
+  const rows=state.commits.slice().reverse();
+  return done(true,rest.includes("--oneline")?rows.map(c=>c.hash+" "+c.message).join("\n")
+   :rows.map(c=>"commit "+c.hash+" ("+c.branch+")\n    "+c.message).join("\n\n"));
+ }
+ if(cmd==="diff"){
+  const xs=rest.includes("--staged")||rest.includes("--cached")?state.staged:state.modified;
+  return done(true,xs.length?xs.map(f=>"diff --git a/"+f+" b/"+f+"\n+ (simulated changes)").join("\n"):"(simulator) no differences");
+ }
+ if(cmd==="push"){
+  if(!state.ahead)return done(true,"Everything up-to-date");
+  const n=state.ahead;state.ahead=0;
+  return done(true,"To github.com:ejemplo/proyecto.git (simulated, no network)\n   "+state.branch+" -> "+state.branch+"  ("+n+" commit(s))");
+ }
+ if(cmd==="pull"||cmd==="fetch")return done(true,"Already up to date. (simulated, no network)");
+ if(cmd==="remote")return done(true,rest.includes("-v")
+  ?"origin  https://github.com/ejemplo/proyecto.git (fetch, simulated)\norigin  https://github.com/ejemplo/proyecto.git (push, simulated)":"origin");
+ if(cmd==="merge"){
+  const name=rest.filter(x=>!x.startsWith("-"))[0];
+  if(!name||!state.branches.includes(name)||name===state.branch)return done(false,"Simulator: merge another existing branch, like: git merge feature");
+  const c={hash:gitHash("merge"+name+state.commits.length),message:"Merge branch '"+name+"'",branch:state.branch};
+  state.commits.push(c);state.ahead++;
+  return done(true,"Merge made by the 'ort' strategy. (simulated, no conflicts) "+c.hash);
+ }
+ if(cmd==="restore"||cmd==="reset"){
+  if(cmd==="reset"||rest.includes("--staged")){
+   state.modified=[...new Set(state.modified.concat(state.staged))];state.staged=[];
+   return done(true,"(simulator) unstaged; your changes are still there");
+  }
+  const files=rest.filter(x=>!x.startsWith("-"));
+  state.modified=files.includes(".")||!files.length?[]:state.modified.filter(f=>!files.includes(f));
+  return done(true,"(simulator) local edits discarded for: "+(files.join(", ")||"."));
+ }
+ if(cmd==="stash"){
+  if(rest[0]==="pop"){
+   const s=state.stash.pop();
+   if(!s)return done(false,"No stash entries found. (simulated)");
+   state.modified=s.modified;state.staged=s.staged;state.untracked=s.untracked;
+   return done(true,"(simulator) stash restored");
+  }
+  state.stash.push({modified:state.modified,staged:state.staged,untracked:state.untracked});
+  state.modified=[];state.staged=[];state.untracked=[];
+  return done(true,"Saved working directory (simulated). Bring it back with: git stash pop");
+ }
+ if(cmd==="init")return done(true,"Reinitialized existing Git repository (simulated)");
+ if(cmd==="clone")return done(false,"Simulator: no network here. In real life: git clone https://github.com/usuario/proyecto.git");
+ if(cmd==="help"||cmd==="--help")
+  return done(true,"Simulator knows: status, add, commit -m, branch, switch, checkout, log, diff, push, pull, fetch, remote, merge, restore, reset, stash, init");
+ return done(false,"git: '"+cmd+"' is not a git command the simulator knows. Try: git help");
+}
+function gitSim(input,state){
+ state=state||createGitState();
+ const lines=Array.isArray(input)?input:String(input==null?"":input).split("\n");
+ const outputs=lines.map(l=>runGitCommand(state,l)).filter(o=>o.command);
+ return {state,outputs,ok:outputs.every(o=>o.ok),output:outputs.map(o=>o.output).filter(Boolean).join("\n")};
+}
+const SECRET_RE=/(xkeysib-|api[_-]?key\s*[:=]|service_role|bearer\s+[A-Za-z0-9._-]{12,}|(?:password|secret|token)\s*[:=]\s*["']?[^\s"',}]{6,})/i;
+function brevoPayload(f){
+ f=f||{};
+ const trim=x=>String(x==null?"":x).trim();
+ let params=f.params;
+ if(typeof params==="string"){try{params=params.trim()?JSON.parse(params):{}}catch(e){params={}}}
+ const templateId=parseInt(f.templateId,10);
+ const to={email:trim(f.toEmail)};
+ if(trim(f.toName))to.name=trim(f.toName);
+ const payload={sender:{name:trim(f.senderName),email:trim(f.senderEmail)},to:[to]};
+ if(trim(f.subject))payload.subject=trim(f.subject);
+ if(templateId>0){payload.templateId=templateId;if(params&&Object.keys(params).length)payload.params=params}
+ else payload.htmlContent=String(f.html==null?"":f.html);
+ return payload;
+}
+function brevoCheck(input){
+ const errors=[],warnings=[];
+ const text=typeof input==="string"?input:JSON.stringify(input||{});
+ const secret=SECRET_RE.test(text);
+ if(secret)warnings.push("secret");
+ let payload=null;
+ if(typeof input==="string"){
+  try{payload=JSON.parse(input)}catch(e){return {valid:false,secret,errors:["json"],warnings,payload:null}}
+ }else if(input&&(input.sender||input.to))payload=input;
+ else{
+  input=input||{};
+  if(typeof input.params==="string"&&input.params.trim()){
+   try{JSON.parse(input.params)}catch(e){errors.push("paramsJson")}
+  }
+  payload=brevoPayload(input);
+ }
+ const mail=x=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(x||""));
+ if(!mail(payload.sender&&payload.sender.email))errors.push("senderEmail");
+ if(!mail(payload.to&&payload.to[0]&&payload.to[0].email))errors.push("toEmail");
+ if(!payload.templateId&&!String(payload.subject||"").trim())errors.push("subject");
+ if(!payload.templateId&&!String(payload.htmlContent||"").trim())errors.push("htmlOrTemplate");
+ return {valid:!errors.length&&!secret,secret,errors,warnings,payload};
+}
+TEMPLATES.xml=(lang,kind)=>kind==="product"?`<?xml version="1.0" encoding="UTF-8"?>
+<!-- ${lang==="en"?"One root, every tag closed, attributes in quotes":"Una sola raíz, cada etiqueta cerrada, atributos entre comillas"} -->
+<product id="cafe-01" currency="USD">
+  <name>${lang==="en"?"Ground coffee":"Café molido"}</name>
+  <price>8.50</price>
+  <stock>24</stock>
+  <tags>
+    <tag>${lang==="en"?"breakfast":"desayuno"}</tag>
+    <tag>${lang==="en"?"local &amp; fresh":"local &amp; fresco"}</tag>
+  </tags>
+</product>`:`<?xml version="1.0" encoding="UTF-8"?>
+<!-- ${lang==="en"?"The sitemap Google reads: one url per page":"El sitemap que lee Google: un url por página"} -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://ejemplo.com/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ejemplo.com/aprender/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>`;
+TEMPLATES.mjs=lang=>lang==="en"?`// app.mjs — an ES module. Run it yourself with: node app.mjs
+import { greet } from "./greetings.mjs";   // full extension, always
+import { readFile } from "node:fs/promises";
+
+export function total(prices) {
+  return prices.reduce((sum, p) => sum + p, 0);
+}
+
+const name = process.argv[2] || "world";
+console.log(greet(name), total([3, 4, 5]));
+// top-level await works in .mjs, not in CommonJS
+const text = await readFile(new URL("./notes.txt", import.meta.url), "utf8");
+console.log(text.length, "characters");`:`// app.mjs — un módulo ES. Córrelo tú con: node app.mjs
+import { saludar } from "./saludos.mjs";   // extensión completa, siempre
+import { readFile } from "node:fs/promises";
+
+export function total(precios) {
+  return precios.reduce((suma, p) => suma + p, 0);
+}
+
+const nombre = process.argv[2] || "mundo";
+console.log(saludar(nombre), total([3, 4, 5]));
+// el await de nivel superior funciona en .mjs, no en CommonJS
+const texto = await readFile(new URL("./notas.txt", import.meta.url), "utf8");
+console.log(texto.length, "caracteres");`;
+TEMPLATES.brevo=lang=>lang==="en"
+ ?{senderName:"My App",senderEmail:"hello@example.com",toEmail:"ana@example.com",toName:"Ana",
+   subject:"Welcome, Ana",html:"<h1>Hi, Ana</h1>\n<p>Your account is ready.</p>",templateId:"",params:'{"name":"Ana"}'}
+ :{senderName:"Mi App",senderEmail:"hola@ejemplo.com",toEmail:"ana@ejemplo.com",toName:"Ana",
+   subject:"Bienvenida, Ana",html:"<h1>Hola, Ana</h1>\n<p>Tu cuenta ya está lista.</p>",templateId:"",params:'{"nombre":"Ana"}'};
 function debounce(fn,ms){let h;return(...a)=>{clearTimeout(h);h=setTimeout(()=>fn(...a),ms)}}
 function render(el,ctx){
  const {lang,t}=ctx;let mode=ctx.mode||"web",file="html",width="100%";
  let web=TEMPLATES.web(lang),react=TEMPLATES.react(lang),sb=TEMPLATES.supabase(lang),sql=TEMPLATES.sql[lang];
  let conn={url:"",key:""}; // solo memoria de esta sesión; nunca localStorage
  let logs=[];
+ let xmlKind="sitemap",xml=TEMPLATES.xml(lang,xmlKind),mjs=TEMPLATES.mjs(lang),brevo=TEMPLATES.brevo(lang);
+ let gitState=createGitState(),gitHistory=[];
  el.innerHTML=`
  <div class="edtabs" role="tablist" aria-label="${esc(t.editor)}">
-  ${[["web","HTML · CSS · JS"],["react","JSX · React"],["supabase","Supabase"]].map(([m,n])=>`<button class="edtab" role="tab" data-mode="${m}" aria-selected="${m===mode}">${n}</button>`).join("")}
+  ${[["web","HTML · CSS · JS"],["react","JSX · React"],["xml","XML"],["mjs",".mjs"],["supabase","Supabase"],["git","Git"],["brevo","Brevo"]].map(([m,n])=>`<button class="edtab" role="tab" data-mode="${m}" aria-selected="${m===mode}">${n}</button>`).join("")}
   <span class="live" style="margin-left:auto"><i></i>${esc(t.livePreview)}</span>
  </div>
  <div class="mobiletabs"><button class="edtab" data-show="code">${esc(t.code)}</button><button class="edtab" data-show="preview">${esc(t.preview)}</button></div>
@@ -171,6 +483,10 @@ function render(el,ctx){
  function paint(){
   logs=[];
   if(mode==="supabase"){paintSupabase();return}
+  if(mode==="xml"){paintXML();return}
+  if(mode==="mjs"){paintMjs();return}
+  if(mode==="git"){paintGit();return}
+  if(mode==="brevo"){paintBrevo();return}
   const files=mode==="web"?[["html","index.html"],["css","styles.css"],["js","app.js"]]:[["jsx","App.jsx"]];
   if(mode==="react")file="jsx"; else if(file==="jsx")file="html";
   body.innerHTML=`<div class="split" data-show="code">
@@ -244,6 +560,157 @@ function render(el,ctx){
   body.querySelector("#sqlcopy").addEventListener("click",()=>navigator.clipboard&&navigator.clipboard.writeText(body.querySelector("#sqlcode").value));
   wire(summary,ta,frame);summary();
  }
+ function labDownload(name,content){
+  const u=URL.createObjectURL(new Blob([content],{type:"text/plain"}));
+  const l=document.createElement("a");l.href=u;l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(u),500);
+ }
+ function wireLab(handlers){
+  body.querySelectorAll("[data-lab]").forEach(b=>b.onclick=()=>handlers[b.dataset.lab]&&handlers[b.dataset.lab]());
+ }
+ function labTab(ta){
+  ta.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();ta.setRangeText("  ",ta.selectionStart,ta.selectionEnd,"end");ta.dispatchEvent(new Event("input"))}});
+ }
+ function labActions(){
+  return `<span style="margin-left:auto" class="row">
+   <button class="iconbtn" data-lab="reset">${esc(t.reset)}</button>
+   <button class="iconbtn" data-lab="copy">${esc(t.copy)}</button>
+   <button class="iconbtn" data-lab="download">${esc(t.download)}</button></span>`;
+ }
+ function paintXML(){
+  const L=LAB[lang]||LAB.es;
+  body.innerHTML=`<div class="split" data-show="code">
+   <div class="pane codepane"><div class="panebar">
+    ${[["sitemap","sitemap.xml"],["product","product.xml"]].map(([k,n])=>`<button class="filetab" data-xml="${k}" aria-selected="${k===xmlKind}">${n}</button>`).join("")}
+    ${labActions()}</div>
+    <textarea class="code" id="edcode" spellcheck="false" aria-label="XML"></textarea></div>
+   <div class="pane previewpane"><div class="panebar"><span class="live"><i></i>${esc(L.check)} · ${esc(t.auto)}</span></div>
+    <div id="labout" style="padding:1.1rem"></div></div></div>
+   <p class="muted small">${esc(L.xmlNote)}</p>`;
+  const ta=body.querySelector("#edcode");ta.value=xml;labTab(ta);
+  const summary=()=>{
+   const r=validateXMLText(xml);
+   body.querySelector("#labout").innerHTML=`
+    <div class="feedback ${r.valid?"good":"bad"}"><b>${esc(r.valid?L.xmlValid:L.xmlBad)}</b>
+    ${r.errors.map(c=>`<p>${esc(L.xmlErrors[c]||c)}</p>`).join("")}
+    ${r.warnings.map(c=>`<p class="muted small">${esc(L.xmlWarnings[c]||c)}</p>`).join("")}</div>
+    <p><span class="pill">${esc(L.root)}: <code>${esc(r.root||"—")}</code></span>
+    <span class="pill">${r.elementCount} ${esc(L.elements)}</span></p>
+    <div class="codebox"><pre>${esc(xml)}</pre></div>`;
+  };
+  const auto=debounce(summary,250);
+  ta.addEventListener("input",()=>{xml=ta.value;auto()}); // validación local; sin red
+  body.querySelectorAll("[data-xml]").forEach(b=>b.onclick=()=>{xmlKind=b.dataset.xml;xml=TEMPLATES.xml(lang,xmlKind);paint()});
+  wireLab({reset:()=>{xml=TEMPLATES.xml(lang,xmlKind);paint()},
+   copy:()=>navigator.clipboard&&navigator.clipboard.writeText(xml),
+   download:()=>labDownload(xmlKind==="product"?"product.xml":"sitemap.xml",xml)});
+  summary();
+ }
+ function paintMjs(){
+  const L=LAB[lang]||LAB.es;
+  body.innerHTML=`<div class="split" data-show="code">
+   <div class="pane codepane"><div class="panebar"><span class="filetab" aria-selected="true">app.mjs</span>${labActions()}</div>
+    <textarea class="code" id="edcode" spellcheck="false" aria-label=".mjs"></textarea></div>
+   <div class="pane previewpane"><div class="panebar"><span class="live"><i></i>${esc(L.check)} · ${esc(t.auto)}</span></div>
+    <div id="labout" style="padding:1.1rem"></div></div></div>
+   <p class="muted small">${esc(L.mjsNote)}</p>`;
+  const ta=body.querySelector("#edcode");ta.value=mjs;labTab(ta);
+  const pills=xs=>xs.length?xs.map(x=>`<span class="pill"><code>${esc(x)}</code></span>`).join(" "):`<span class="muted">${esc(L.none)}</span>`;
+  const summary=()=>{
+   const r=checkMjs(mjs);
+   body.querySelector("#labout").innerHTML=`
+    <h3>${esc(L.imports)}</h3><p>${pills(r.imports.concat(r.dynamicImports))}</p>
+    <h3>${esc(L.exports)}</h3><p>${pills(r.exports)}</p>
+    <div class="feedback ${r.warnings.length?"bad":"good"}">${r.warnings.length
+      ?r.warnings.map(c=>`<p>${esc(L.mjsWarnings[c]||c)}</p>`).join(""):`<b>${esc(L.mjsOk)}</b>`}</div>
+    <div class="codebox"><pre>node app.mjs</pre></div>`;
+  };
+  const auto=debounce(summary,250);
+  ta.addEventListener("input",()=>{mjs=ta.value;auto()}); // revisión estática; nunca se ejecuta
+  wireLab({reset:()=>{mjs=TEMPLATES.mjs(lang);paint()},
+   copy:()=>navigator.clipboard&&navigator.clipboard.writeText(mjs),
+   download:()=>labDownload("app.mjs",mjs)});
+  summary();
+ }
+ function paintGit(){
+  const L=LAB[lang]||LAB.es;
+  const examples=["git status","git add .",`git commit -m "${lang==="en"?"my progress":"mi avance"}"`,
+   "git switch -c feature","git log --oneline","git push"];
+  body.innerHTML=`<div class="warn">${esc(L.gitNote)}</div>
+  <div class="split" data-show="code" style="margin-top:1rem">
+   <div class="pane codepane"><div class="panebar"><span class="filetab" aria-selected="true">git — ${lang==="en"?"simulator":"simulador"}</span>
+    <span style="margin-left:auto" class="row"><button class="iconbtn" data-lab="reset">${esc(L.gitReset)}</button></span></div>
+    <div style="padding:1rem" class="grid">
+     <label><code>$</code> <input type="text" id="gitcmd" style="width:100%" placeholder="git status" autocomplete="off" spellcheck="false" aria-label="Git"></label>
+     <button class="btn" id="gitrun">▶ ${esc(L.gitRun)}</button>
+     <p class="muted small">${esc(L.gitTry)}</p>
+     <p>${examples.map(x=>`<button class="iconbtn" data-gitex="${esc(x)}"><code>${esc(x)}</code></button>`).join(" ")}</p>
+    </div></div>
+   <div class="pane previewpane"><div class="panebar"><span class="live"><i></i>${esc(L.gitState)}</span>
+    <span style="margin-left:auto" class="row"><button class="iconbtn" data-lab="copy">${esc(t.copy)}</button>
+    <button class="iconbtn" data-lab="download">${esc(t.download)}</button></span></div>
+    <div id="labout" style="padding:1.1rem"></div></div></div>`;
+  const input=body.querySelector("#gitcmd");
+  const summary=()=>{
+   body.querySelector("#labout").innerHTML=`
+    <p><span class="pill">${esc(L.branch)}: <code>${esc(gitState.branch)}</code></span>
+    <span class="pill">${gitState.staged.length} ${esc(L.staged)}</span>
+    <span class="pill">${gitState.modified.length} ${esc(L.modified)}</span>
+    <span class="pill">${gitState.untracked.length} ${esc(L.untracked)}</span>
+    <span class="pill">${gitState.commits.length} ${esc(L.commits)}</span></p>
+    <div class="codebox"><pre>${esc(gitHistory.length?gitHistory.join("\n\n"):L.gitEmpty)}</pre></div>`;
+  };
+  const run=()=>{
+   const value=input.value.trim();if(!value)return;
+   const r=runGitCommand(gitState,value); // estado en memoria; Git real no se toca
+   gitHistory.push("$ "+value+(r.output?"\n"+r.output:""));
+   gitHistory=gitHistory.slice(-20);
+   input.value="";summary();input.focus();
+  };
+  body.querySelector("#gitrun").addEventListener("click",run);
+  input.addEventListener("keydown",e=>{if(e.key==="Enter")run()});
+  body.querySelectorAll("[data-gitex]").forEach(b=>b.onclick=()=>{input.value=b.dataset.gitex;run()});
+  wireLab({reset:()=>{gitState=createGitState();gitHistory=[];paint()},
+   copy:()=>navigator.clipboard&&navigator.clipboard.writeText(gitHistory.join("\n\n")),
+   download:()=>labDownload("git-simulator.txt",gitHistory.join("\n\n"))});
+  summary();
+ }
+ function paintBrevo(){
+  const L=LAB[lang]||LAB.es;
+  const field=(k,type)=>`<label>${esc(L[k])}<br><input type="${type||"text"}" id="br-${k}" style="width:100%" autocomplete="off"></label>`;
+  body.innerHTML=`<div class="warn">${esc(L.brevoNote)}</div>
+  <div class="split" data-show="code" style="margin-top:1rem">
+   <div class="pane codepane"><div class="panebar"><span class="filetab" aria-selected="true">Brevo · payload</span>
+    <span style="margin-left:auto" class="row"><button class="iconbtn" data-lab="reset">${esc(t.reset)}</button></span></div>
+    <div style="padding:1rem" class="grid">
+     ${field("senderName")}${field("senderEmail","email")}${field("toEmail","email")}${field("toName")}${field("subject")}
+     <label>${esc(L.html)}<br><textarea class="code" id="br-html" style="min-height:110px;border-radius:12px" spellcheck="false"></textarea></label>
+     ${field("templateId","number")}
+     <label>${esc(L.params)}<br><textarea class="code" id="br-params" style="min-height:70px;border-radius:12px" spellcheck="false"></textarea></label>
+     <span class="muted small">${esc(L.templateHint)}</span></div></div>
+   <div class="pane previewpane"><div class="panebar"><span class="live"><i></i>${esc(L.brevoPreview)}</span>
+    <span style="margin-left:auto" class="row"><button class="iconbtn" data-lab="copy">${esc(t.copy)}</button>
+    <button class="iconbtn" data-lab="download">${esc(t.download)}</button></span></div>
+    <div id="labout" style="padding:1.1rem"></div></div></div>`;
+  const keys=["senderName","senderEmail","toEmail","toName","subject","html","templateId","params"];
+  keys.forEach(k=>{body.querySelector("#br-"+k).value=brevo[k]==null?"":brevo[k]});
+  const summary=()=>{
+   const r=brevoCheck(brevo); // solo se revisa y se muestra: no hay botón de enviar
+   body.querySelectorAll('[data-lab="copy"],[data-lab="download"]').forEach(b=>{b.disabled=r.secret});
+   body.querySelector("#labout").innerHTML=`
+    ${r.secret?`<div class="warn">${esc(L.secretWarn)}</div>`:""}
+    ${r.valid||r.errors.length?`<div class="feedback ${r.valid?"good":"bad"}">${r.valid?`<b>${esc(L.brevoValid)}</b>`
+      :r.errors.map(c=>`<p>${esc(L.brevoErrors[c]||c)}</p>`).join("")}</div>`:""}
+    <div class="codebox"><pre>${esc(JSON.stringify(r.payload,null,2))}</pre></div>
+    <p class="muted small">SMTP · 587 · STARTTLS</p>`;
+  };
+  const auto=debounce(summary,250);
+  keys.forEach(k=>body.querySelector("#br-"+k).addEventListener("input",e=>{brevo[k]=e.target.value;auto()}));
+  const json=()=>{const r=brevoCheck(brevo);return r.secret?null:JSON.stringify(r.payload,null,2)};
+  wireLab({reset:()=>{brevo=TEMPLATES.brevo(lang);paint()},
+   copy:()=>{const j=json();if(j&&navigator.clipboard)navigator.clipboard.writeText(j)},
+   download:()=>{const j=json();if(j)labDownload("brevo-payload.json",j)}});
+  summary();
+ }
  function wire(update,ta,frame){
   body.querySelectorAll("[data-file]").forEach(b=>b.onclick=()=>{file=b.dataset.file;paint()});
   body.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{width=b.dataset.w;frame.style.width=width;body.querySelectorAll("[data-w]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
@@ -270,7 +737,7 @@ function render(el,ctx){
  el.querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>{const s=body.querySelector(".split");if(s)s.dataset.show=b.dataset.show});
  paint();
 }
-return {render,webDoc,reactDoc,supabaseDoc,debounce,TEMPLATES};
+return {render,webDoc,reactDoc,supabaseDoc,debounce,TEMPLATES,LAB,validateXMLText,checkMjs,mjsCheck:checkMjs,createGitState,runGitCommand,gitSim,brevoPayload,brevoCheck};
 })();
 if(typeof module!=="undefined"&&module.exports)module.exports=CVEditor;
 if(typeof window!=="undefined")window.CVEditor=CVEditor;

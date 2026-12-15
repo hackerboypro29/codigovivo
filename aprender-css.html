@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aprende CSS desde cero — lecciones, prácticas y editor en vivo | CódigoVivo</title>
+<meta name="description" content="Color, espacio, Flexbox, Grid, responsive y movimiento con criterio profesional. 12 lecciones con el porqué de cada patrón y 992 prácticas con explicación al instante. Gratis y sin cuenta.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/aprender-css.html">
+<link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-css.html">
+<link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-css.html">
+<link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-css.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Aprende CSS desde cero — lecciones, prácticas y editor en vivo | CódigoVivo">
+<meta property="og:description" content="Color, espacio, Flexbox, Grid, responsive y movimiento con criterio profesional. 12 lecciones con el porqué de cada patrón y 992 prácticas con explicación al instante. Gratis y sin cuenta."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/aprender-css.html">
+<meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Aprende CSS desde cero — lecciones, prácticas y editor en vivo | CódigoVivo","description":"Color, espacio, Flexbox, Grid, responsive y movimiento con criterio profesional. 12 lecciones con el porqué de cada patrón y 992 prácticas con explicación al instante. Gratis y sin cuenta.","url":"https://hackerboypro29.github.io/codigovivo/aprender-css.html","inLanguage":"es","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+</head>
+<body><header class="top"><div class="wrap topin"><a class="logo" href="./"><img src="./assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
+<nav class="main" style="display:flex"><a href="./#aprender/css">Aprender</a><a href="./#practicas/css">Prácticas</a><a href="./#editor">Editor en vivo</a><a href="https://hackerboypro29.github.io/codigovivo/en/learn-css.html">EN</a></nav></div></header>
+<main class="wrap"><section class="block">
+<span class="eyebrow"><span class="dot"></span>12 lecciones · 992 prácticas</span>
+<h1>Aprende <span class="grad">CSS</span> entendiendo el porqué</h1>
+<p class="lead">Color, espacio, Flexbox, Grid, responsive y movimiento con criterio profesional.</p>
+<div class="cta"><a class="btn" href="./#aprender/css">Empezar las lecciones</a>
+<a class="btn ghost" href="./#practicas/css">Practicar ahora</a>
+<a class="btn ghost" href="./#editor">Editor con vista previa en vivo</a></div>
+<h2 style="margin-top:2.5rem">La ruta</h2><p>1) Selectores y caja. 2) Texto y unidades. 3) Flexbox y Grid. 4) Responsive, variables y movimiento.</p>
+<h2>Patrones que se repiten</h2><ul><li>selector { propiedad: valor; } es toda la gramática.</li><li>Flexbox ordena una fila o columna; Grid ordena filas y columnas.</li><li>Primero flujo normal, después Flex/Grid, posición absoluta al final.</li></ul>
+<article class="card detail" style="margin:1rem 0">
+<h2>Selectores</h2><div class="codebox"><pre>p { }  .tarjeta { }  #menu { }
+nav a:hover { color: gold; }</pre></div>
+<h4>Qué es</h4><p>Patrones que escogen qué elementos reciben estilo.</p>
+<h4>Por qué funciona así</h4><p>CSS separa el «a quién» del «cómo se ve».</p>
+<h4>Para qué se usa en la vida real</h4><p>Temas, componentes y estados interactivos.</p>
+<h4>Error común</h4><div class="err">Selectores gigantes atados al HTML.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>. = clase reutilizable, # = uno solo.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Cascada y especificidad</h2><div class="codebox"><pre>.btn{color:blue}
+#enviar{color:green} /* gana el id */</pre></div>
+<h4>Qué es</h4><p>Las reglas que deciden qué estilo gana en un conflicto.</p>
+<h4>Por qué funciona así</h4><p>Varias hojas conviven: origen, especificidad y orden desempatan.</p>
+<h4>Para qué se usa en la vida real</h4><p>Sistemas de diseño y correcciones sin !important.</p>
+<h4>Error común</h4><div class="err">Usar !important como martillo.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>id &gt; clase &gt; etiqueta; empate = el último.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Modelo de caja</h2><div class="codebox"><pre>*{box-sizing:border-box}
+.card{width:300px;padding:20px;border:1px solid}</pre></div>
+<h4>Qué es</h4><p>Contenido + padding + borde + margen en cada elemento.</p>
+<h4>Por qué funciona así</h4><p>border-box hace que width incluya padding y borde.</p>
+<h4>Para qué se usa en la vida real</h4><p>Tarjetas que no desbordan y espacios predecibles.</p>
+<h4>Error común</h4><div class="err">Sumar mal y romper la fila.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Padding = aire dentro; margin = aire fuera.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Colores y unidades</h2><div class="codebox"><pre>color:#e8f0ff; font-size:1rem;
+width:min(90%,70rem); height:100dvh;</pre></div>
+<h4>Qué es</h4><p>Medidas absolutas, relativas y colores con intención.</p>
+<h4>Por qué funciona así</h4><p>rem respeta el tamaño del usuario; % y fr se adaptan.</p>
+<h4>Para qué se usa en la vida real</h4><p>Diseño responsive y accesible de verdad.</p>
+<h4>Error común</h4><div class="err">Píxeles fijos para todo el texto.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Texto en rem, aire en rem, bordes en px.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Tipografía</h2><div class="codebox"><pre>body{font:400 1rem/1.6 system-ui}
+h1{letter-spacing:-.02em;text-wrap:balance}</pre></div>
+<h4>Qué es</h4><p>Tamaño, peso, interlínea y medida que se lee sin esfuerzo.</p>
+<h4>Por qué funciona así</h4><p>La legibilidad nace del contraste y del aire entre líneas.</p>
+<h4>Para qué se usa en la vida real</h4><p>Blogs, dashboards y páginas de venta.</p>
+<h4>Error común</h4><div class="err">Líneas de 140 caracteres.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>1rem/1.6 y máximo ~70 caracteres por línea.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Flexbox</h2><div class="codebox"><pre>.fila{display:flex;gap:1rem;
+ justify-content:space-between;align-items:center}</pre></div>
+<h4>Qué es</h4><p>Ordena elementos en una fila o columna flexible.</p>
+<h4>Por qué funciona así</h4><p>El contenedor reparte espacio; los hijos negocian tamaño.</p>
+<h4>Para qué se usa en la vida real</h4><p>Barras, botones, tarjetas y centrado perfecto.</p>
+<h4>Error común</h4><div class="err">Márgenes a mano en vez de gap.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>justify = eje principal, align = el otro.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Grid</h2><div class="codebox"><pre>.rejilla{display:grid;gap:1rem;
+ grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}</pre></div>
+<h4>Qué es</h4><p>Filas y columnas declaradas por el contenedor.</p>
+<h4>Por qué funciona así</h4><p>fr reparte el espacio sobrante en fracciones justas.</p>
+<h4>Para qué se usa en la vida real</h4><p>Dashboards, galerías y catálogos responsive.</p>
+<h4>Error común</h4><div class="err">Grid para una simple fila de botones.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>auto-fit + minmax = responsive sin media queries.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Posición y capas</h2><div class="codebox"><pre>.padre{position:relative}
+.sello{position:absolute;top:8px;right:8px}</pre></div>
+<h4>Qué es</h4><p>Sacar algo del flujo y anclarlo a una referencia.</p>
+<h4>Por qué funciona así</h4><p>absolute busca el ancestro posicionado más cercano.</p>
+<h4>Para qué se usa en la vida real</h4><p>Sellos, menús, modales y cabeceras fijas.</p>
+<h4>Error común</h4><div class="err">z-index sin posición no hace nada.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>absolute siempre pregunta: ¿relativo a quién?</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Diseño responsive</h2><div class="codebox"><pre>@media (max-width:700px){
+ .rejilla{grid-template-columns:1fr}
+}</pre></div>
+<h4>Qué es</h4><p>Una página que se adapta a cada pantalla.</p>
+<h4>Por qué funciona así</h4><p>Las media queries cambian reglas según el espacio real.</p>
+<h4>Para qué se usa en la vida real</h4><p>La mayoría de visitas llegan del móvil.</p>
+<h4>Error común</h4><div class="err">Diseñar solo en monitor grande.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Móvil primero: añade columnas al crecer.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Variables y temas</h2><div class="codebox"><pre>:root{--fondo:#0b1020;--texto:#eef}
+body{background:var(--fondo);color:var(--texto)}</pre></div>
+<h4>Qué es</h4><p>Valores con nombre que cambian en un solo sitio.</p>
+<h4>Por qué funciona así</h4><p>La variable se hereda y puede redefinirse por tema.</p>
+<h4>Para qué se usa en la vida real</h4><p>Modo oscuro, marcas y sistemas de diseño.</p>
+<h4>Error común</h4><div class="err">Repetir el mismo hex 80 veces.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Si lo escribes tres veces, es variable.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Transiciones y animación</h2><div class="codebox"><pre>.btn{transition:transform .18s}
+.btn:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){*{transition:none}}</pre></div>
+<h4>Qué es</h4><p>Movimiento breve que explica un cambio de estado.</p>
+<h4>Por qué funciona así</h4><p>transform y opacity se animan sin recalcular diseño.</p>
+<h4>Para qué se usa en la vida real</h4><p>Botones vivos y paneles que se sienten pro.</p>
+<h4>Error común</h4><div class="err">Animar width y marear al usuario.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>150–250 ms, transform/opacity, respeta reduced-motion.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Pseudo-clases y elementos</h2><div class="codebox"><pre>a:focus-visible{outline:2px solid}
+li:nth-child(odd){background:#111}
+.card::before{content:&quot;&quot;}</pre></div>
+<h4>Qué es</h4><p>Estados y partes virtuales sin tocar el HTML.</p>
+<h4>Por qué funciona así</h4><p>El navegador conoce hover, foco y posición entre hermanos.</p>
+<h4>Para qué se usa en la vida real</h4><p>Foco visible, cebras y decoración limpia.</p>
+<h4>Error común</h4><div class="err">Quitar el outline sin sustituto.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>: = estado, :: = pieza inventada.</b></div>
+</article>
+<h2>Sigue aprendiendo</h2>
+<nav class="row"><a class="pill" href="aprender-html.html">HTML</a><a class="pill" href="aprender-javascript.html">JavaScript</a><a class="pill" href="aprender-jsx.html">JSX</a><a class="pill" href="aprender-react.html">React</a><a class="pill" href="aprender-supabase.html">Supabase</a></nav>
+</section></main>
+<footer><div class="wrap"><p>CódigoVivo — gratis, sin cuenta, en español e inglés.</p></div></footer>
+</body></html>

@@ -4,7 +4,7 @@ const require=createRequire(import.meta.url);
 const {TRACKS,CONCEPTS,COUNTS}=require("../assets/data.js");
 const BASE="https://hackerboypro29.github.io/codigovivo";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const slug={html:"html",css:"css",js:"javascript",jsx:"jsx",react:"react",supabase:"supabase"};
+const slug={html:"html",css:"css",js:"javascript",jsx:"jsx",react:"react",xml:"xml",mjs:"mjs",supabase:"supabase",git:"git-github",brevo:"brevo"};
 function page(lang,tr){
  const es=lang==="es",L=o=>o[lang];
  const title=es?`Aprende ${tr.name} desde cero — lecciones, prácticas y editor en vivo | CódigoVivo`

@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Learn JavaScript from scratch — lessons, practice and live editor | CódigoVivo</title>
-<meta name="description" content="Data, functions, DOM, events, arrays and async code that brings pages to life. 12 lessons with the why behind every pattern and 2176 practices with instant explanations. Free, no account.">
+<meta name="description" content="Data, functions, DOM, events, arrays and async code that brings pages to life. 20 lessons with the why behind every pattern and 2224 practices with instant explanations. Free, no account.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/en/learn-javascript.html">
 <link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-javascript.html">
 <link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-javascript.html">
 <link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-javascript.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Learn JavaScript from scratch — lessons, practice and live editor | CódigoVivo">
-<meta property="og:description" content="Data, functions, DOM, events, arrays and async code that brings pages to life. 12 lessons with the why behind every pattern and 2176 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-javascript.html">
+<meta property="og:description" content="Data, functions, DOM, events, arrays and async code that brings pages to life. 20 lessons with the why behind every pattern and 2224 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-javascript.html">
 <meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn JavaScript from scratch — lessons, practice and live editor | CódigoVivo","description":"Data, functions, DOM, events, arrays and async code that brings pages to life. 12 lessons with the why behind every pattern and 2176 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-javascript.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn JavaScript from scratch — lessons, practice and live editor | CódigoVivo","description":"Data, functions, DOM, events, arrays and async code that brings pages to life. 20 lessons with the why behind every pattern and 2224 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-javascript.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
 </head>
 <body><header class="top"><div class="wrap topin"><a class="logo" href="../?lang=en"><img src="../assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
 <nav class="main" style="display:flex"><a href="../#aprender/js">Learn</a><a href="../#practicas/js">Practice</a><a href="../#editor">Live editor</a><a href="https://hackerboypro29.github.io/codigovivo/aprender-javascript.html">ES</a></nav></div></header>
 <main class="wrap"><section class="block">
-<span class="eyebrow"><span class="dot"></span>12 lessons · 2176 practices</span>
+<span class="eyebrow"><span class="dot"></span>20 lessons · 2224 practices</span>
 <h1>Learn <span class="grad">JavaScript</span> by understanding the why</h1>
 <p class="lead">Data, functions, DOM, events, arrays and async code that brings pages to life.</p>
 <div class="cta"><a class="btn" href="../?lang=en#aprender/js">Start the lessons</a>
@@ -73,6 +73,15 @@ precio(100); // 121</pre></div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Verb + thing: calculateTotal, renderList.</b></div>
 </article>
 <article class="card detail" style="margin:1rem 0">
+<h2>Numbers and Math without surprises</h2><div class="codebox"><pre>Math.round(19.995*100)/100;
+Number.isInteger(4.0); (0.1+0.2).toFixed(2)</pre></div>
+<h4>What it is</h4><p>Binary decimals, rounding, integers and safe limits.</p>
+<h4>Why it works this way</h4><p>0.1 is not exact in binary; money is counted in whole cents.</p>
+<h4>What it is used for in real life</h4><p>Prices, percentages, grades and trustworthy counters.</p>
+<h4>Common mistake</h4><div class="err">Comparing 0.1+0.2 === 0.3 and blaming JavaScript.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Money in cents; display with toFixed or Intl.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
 <h2>Arrays</h2><div class="codebox"><pre>const notas=[8,10,7];
 notas[0]; notas.length; [...notas,9];</pre></div>
 <h4>What it is</h4><p>Ordered lists starting at index 0.</p>
@@ -110,6 +119,52 @@ el.textContent=&#39;121 €&#39;;</pre></div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Event → data → render, in that order.</b></div>
 </article>
 <article class="card detail" style="margin:1rem 0">
+<h2>Dates and Intl</h2><div class="codebox"><pre>new Intl.DateTimeFormat(&#39;es&#39;,{dateStyle:&#39;long&#39;}).format(new Date());
+new Intl.NumberFormat(&#39;es&#39;,{style:&#39;currency&#39;,currency:&#39;USD&#39;}).format(19.99)</pre></div>
+<h4>What it is</h4><p>Dates as instants and human formatting by language and region.</p>
+<h4>Why it works this way</h4><p>You store one UTC instant and each person sees their zone and format.</p>
+<h4>What it is used for in real life</h4><p>Appointments, prices, sorted lists and bilingual text.</p>
+<h4>Common mistake</h4><div class="err">Storing the formatted date and losing the time zone.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Store the instant; format when painting.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Set and Map</h2><div class="codebox"><pre>const unicos=[...new Set(temas)];
+const porId=new Map(cursos.map(c=&gt;[c.id,c]));</pre></div>
+<h4>What it is</h4><p>Set keeps values without repeats; Map looks up by any key.</p>
+<h4>Why it works this way</h4><p>A Map lookup does not walk the whole list like find in a loop.</p>
+<h4>What it is used for in real life</h4><p>Removing duplicates, id indexes and counters by key.</p>
+<h4>Common mistake</h4><div class="err">Using arrays with includes inside another big loop.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Unique, Set; by key, Map.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Scope and closures</h2><div class="codebox"><pre>function contador(){let n=0;return ()=&gt;++n}
+const subir=contador();</pre></div>
+<h4>What it is</h4><p>A function remembers the variables of the place where it was born.</p>
+<h4>Why it works this way</h4><p>The closure keeps that backpack alive after the outer function ends.</p>
+<h4>What it is used for in real life</h4><p>Counters, private state, debounce and React hooks.</p>
+<h4>Common mistake</h4><div class="err">Expecting a closure to see another copy&#39;s new value.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>The function carries its birth backpack.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Classes and prototypes</h2><div class="codebox"><pre>class Curso{constructor(titulo){this.titulo=titulo}
+ saludar(){return &#39;Curso: &#39;+this.titulo}}</pre></div>
+<h4>What it is</h4><p>Molds with a constructor and methods shared through the prototype.</p>
+<h4>Why it works this way</h4><p>Methods live once on the prototype, not copied into every object.</p>
+<h4>What it is used for in real life</h4><p>Custom errors, API clients and models with behavior.</p>
+<h4>Common mistake</h4><div class="err">Losing this when passing a bare method as a callback.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Data on the instance; methods on the prototype.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>URL, search and history</h2><div class="codebox"><pre>const u=new URL(location.href);
+u.searchParams.set(&#39;tema&#39;,&#39;json&#39;);
+history.replaceState(null,&#39;&#39;,u);</pre></div>
+<h4>What it is</h4><p>Reading and writing the address as data, without reloading.</p>
+<h4>Why it works this way</h4><p>The URL is shareable state: whoever gets the link sees the same.</p>
+<h4>What it is used for in real life</h4><p>Filters, tabs, searches and deep links.</p>
+<h4>Common mistake</h4><div class="err">Splitting the URL with split and fragile expressions.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>If it can be shared, it goes in the URL.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
 <h2>map, filter, reduce, find</h2><div class="codebox"><pre>items.filter(i=&gt;i.ok).map(i=&gt;i.nombre)
 precios.reduce((s,p)=&gt;s+p,0);</pre></div>
 <h4>What it is</h4><p>Transforming lists by stating intent.</p>
@@ -138,8 +193,25 @@ import { total } from &#39;./precios.js&#39;;</pre></div>
 <h4>Common mistake</h4><div class="err">One 4,000-line file.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>One file, one job, one clear name.</b></div>
 </article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Promises in parallel</h2><div class="codebox"><pre>const [a,b]=await Promise.all([cargarCursos(),cargarPerfil()]);</pre></div>
+<h4>What it is</h4><p>Promise.all, allSettled and race to wait for several things at once.</p>
+<h4>Why it works this way</h4><p>In series waits add up; in parallel the slowest one rules.</p>
+<h4>What it is used for in real life</h4><p>Dashboards loading independent sources and timeouts.</p>
+<h4>Common mistake</h4><div class="err">await after await for requests that do not depend on each other.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Independent, parallel; dependent, series.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Debounce and throttle</h2><div class="codebox"><pre>let t; entrada.addEventListener(&#39;input&#39;,e=&gt;{clearTimeout(t);
+ t=setTimeout(()=&gt;buscar(e.target.value),300)});</pre></div>
+<h4>What it is</h4><p>Waiting until the person stops, or limiting how often something runs.</p>
+<h4>Why it works this way</h4><p>Every keystroke does not deserve a request; the last pause does.</p>
+<h4>What it is used for in real life</h4><p>Search boxes, autosave, scroll and resizing.</p>
+<h4>Common mistake</h4><div class="err">Calling the API on every keystroke without cancelling before.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Debounce waits for silence; throttle sets a rhythm.</b></div>
+</article>
 <h2>Keep learning</h2>
-<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a></nav>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a></nav>
 </section></main>
 <footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
 </body></html>

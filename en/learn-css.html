@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Learn CSS from scratch — lessons, practice and live editor | CódigoVivo</title>
-<meta name="description" content="Color, spacing, Flexbox, Grid, responsive design and professional motion. 12 lessons with the why behind every pattern and 1544 practices with instant explanations. Free, no account.">
+<meta name="description" content="Color, spacing, Flexbox, Grid, responsive design and professional motion. 20 lessons with the why behind every pattern and 1592 practices with instant explanations. Free, no account.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/en/learn-css.html">
 <link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-css.html">
 <link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-css.html">
 <link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-css.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Learn CSS from scratch — lessons, practice and live editor | CódigoVivo">
-<meta property="og:description" content="Color, spacing, Flexbox, Grid, responsive design and professional motion. 12 lessons with the why behind every pattern and 1544 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-css.html">
+<meta property="og:description" content="Color, spacing, Flexbox, Grid, responsive design and professional motion. 20 lessons with the why behind every pattern and 1592 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-css.html">
 <meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn CSS from scratch — lessons, practice and live editor | CódigoVivo","description":"Color, spacing, Flexbox, Grid, responsive design and professional motion. 12 lessons with the why behind every pattern and 1544 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-css.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn CSS from scratch — lessons, practice and live editor | CódigoVivo","description":"Color, spacing, Flexbox, Grid, responsive design and professional motion. 20 lessons with the why behind every pattern and 1592 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-css.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
 </head>
 <body><header class="top"><div class="wrap topin"><a class="logo" href="../?lang=en"><img src="../assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
 <nav class="main" style="display:flex"><a href="../#aprender/css">Learn</a><a href="../#practicas/css">Practice</a><a href="../#editor">Live editor</a><a href="https://hackerboypro29.github.io/codigovivo/aprender-css.html">ES</a></nav></div></header>
 <main class="wrap"><section class="block">
-<span class="eyebrow"><span class="dot"></span>12 lessons · 1544 practices</span>
+<span class="eyebrow"><span class="dot"></span>20 lessons · 1592 practices</span>
 <h1>Learn <span class="grad">CSS</span> by understanding the why</h1>
 <p class="lead">Color, spacing, Flexbox, Grid, responsive design and professional motion.</p>
 <div class="cta"><a class="btn" href="../?lang=en#aprender/css">Start the lessons</a>
@@ -73,6 +73,25 @@ h1{letter-spacing:-.02em;text-wrap:balance}</pre></div>
 <h4>Fast way to learn it</h4><div class="fast"><b>1rem/1.6 and about 70 characters per line.</b></div>
 </article>
 <article class="card detail" style="margin:1rem 0">
+<h2>display and visibility</h2><div class="codebox"><pre>.oculto{display:none}
+.invisible{visibility:hidden}
+.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden}</pre></div>
+<h4>What it is</h4><p>How a box takes part: block, inline, none, or invisible keeping its space.</p>
+<h4>Why it works this way</h4><p>display:none also removes it from screen readers; it is not just paint.</p>
+<h4>What it is used for in real life</h4><p>Menus, states, screen-reader text and stable spacing.</p>
+<h4>Common mistake</h4><div class="err">Hiding with display:none something the reader must announce.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>none does not exist; hidden is unseen.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Backgrounds, borders and shadows</h2><div class="codebox"><pre>.tarjeta{background:linear-gradient(160deg,#141b33,#0b1020);
+ border:1px solid #ffffff22;border-radius:16px;box-shadow:0 12px 32px #0008}</pre></div>
+<h4>What it is</h4><p>Background layers, gradients, radii and shadows that give depth.</p>
+<h4>Why it works this way</h4><p>A shadow fakes light: offset, blur and color with alpha.</p>
+<h4>What it is used for in real life</h4><p>Cards, buttons, heroes and dark themes with relief.</p>
+<h4>Common mistake</h4><div class="err">Hard black shadows on everything, like stickers.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>One imaginary light for the whole page.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
 <h2>Flexbox</h2><div class="codebox"><pre>.fila{display:flex;gap:1rem;
  justify-content:space-between;align-items:center}</pre></div>
 <h4>What it is</h4><p>Arranges items in a flexible row or column.</p>
@@ -110,6 +129,32 @@ h1{letter-spacing:-.02em;text-wrap:balance}</pre></div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Mobile first: add columns as it grows.</b></div>
 </article>
 <article class="card detail" style="margin:1rem 0">
+<h2>Overflow and scrolling</h2><div class="codebox"><pre>.lista{max-height:20rem;overflow:auto;overscroll-behavior:contain}</pre></div>
+<h4>What it is</h4><p>What happens when content does not fit: clip, scroll or spill.</p>
+<h4>Why it works this way</h4><p>A container with overflow auto becomes its own scrolling window.</p>
+<h4>What it is used for in real life</h4><p>Chats, wide tables, long code and side panels.</p>
+<h4>Common mistake</h4><div class="err">Global overflow:hidden to hide a broken layout.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>If it overflows, you decide: scroll, clip or redesign.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Forms and visible focus</h2><div class="codebox"><pre>input{accent-color:#53d8fb}
+:focus-visible{outline:2px solid #ffd23f;outline-offset:2px}</pre></div>
+<h4>What it is</h4><p>Controls in your color, clear states and focus that always shows.</p>
+<h4>Why it works this way</h4><p>focus-visible tells keyboard from mouse and punishes nobody.</p>
+<h4>What it is used for in real life</h4><p>Sign-ups, settings and any Tab-navigable interface.</p>
+<h4>Common mistake</h4><div class="err">Removing the outline without adding your own focus.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Never delete focus: improve it.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Grid areas and subgrid</h2><div class="codebox"><pre>main{display:grid;grid-template-areas:&quot;menu datos&quot; &quot;menu pie&quot;;
+ grid-template-columns:16rem 1fr}</pre></div>
+<h4>What it is</h4><p>Drawing the layout with names and aligning children to the parent grid.</p>
+<h4>Why it works this way</h4><p>Areas read like the sketch and change wholesale on mobile.</p>
+<h4>What it is used for in real life</h4><p>Panels, dashboards and cards with aligned rows.</p>
+<h4>Common mistake</h4><div class="err">Counting numeric lines in a layout that changes weekly.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>If you can sketch it, name it with areas.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
 <h2>Variables and themes</h2><div class="codebox"><pre>:root{--fondo:#0b1020;--texto:#eef}
 body{background:var(--fondo);color:var(--texto)}</pre></div>
 <h4>What it is</h4><p>Named values changed in one place.</p>
@@ -138,8 +183,35 @@ li:nth-child(odd){background:#111}
 <h4>Common mistake</h4><div class="err">Removing outline with no replacement.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>: = state, :: = invented piece.</b></div>
 </article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Container queries</h2><div class="codebox"><pre>.envoltura{container-type:inline-size}
+@container (min-width:480px){.tarjeta{display:flex}}</pre></div>
+<h4>What it is</h4><p>Responding to the container&#39;s size, not only the window&#39;s.</p>
+<h4>Why it works this way</h4><p>The same card lives wide in main and narrow in the sidebar.</p>
+<h4>What it is used for in real life</h4><p>Reusable components that adapt wherever they land.</p>
+<h4>Common mistake</h4><div class="err">Window media queries for a component problem.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Window for the page; container for the piece.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Layers with @layer</h2><div class="codebox"><pre>@layer base, componentes, utilidades;
+@layer componentes{.boton{padding:.6rem 1rem}}</pre></div>
+<h4>What it is</h4><p>Ordering the cascade by declared layers instead of fighting specificity.</p>
+<h4>Why it works this way</h4><p>A later layer wins even when its selector is simpler.</p>
+<h4>What it is used for in real life</h4><p>Design systems, resets and utilities that must win.</p>
+<h4>Common mistake</h4><div class="err">Escalating specificity with ids and chained !important.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Declared order beats a shouting selector.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Modern color and preferences</h2><div class="codebox"><pre>.acento{color:oklch(78% .14 210)}
+@media (prefers-reduced-motion:reduce){*{animation:none}}</pre></div>
+<h4>What it is</h4><p>oklch and color-mix while respecting motion, contrast and system theme.</p>
+<h4>Why it works this way</h4><p>oklch spreads lightness as the eye sees it, not as RGB stores it.</p>
+<h4>What it is used for in real life</h4><p>Even palettes, themes and motion-sensitive users.</p>
+<h4>Common mistake</h4><div class="err">Animating everything while ignoring prefers-reduced-motion.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Color for the eye; motion only if accepted.</b></div>
+</article>
 <h2>Keep learning</h2>
-<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a></nav>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a></nav>
 </section></main>
 <footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
 </body></html>

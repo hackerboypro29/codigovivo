@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Learn .mjs from scratch — lessons, practice and live editor | CódigoVivo</title>
-<meta name="description" content="JavaScript with import and export in Node: files, packages, environment and clean architecture. 12 lessons with the why behind every pattern and 662 practices with instant explanations. Free, no account.">
+<meta name="description" content="JavaScript with import and export in Node: files, packages, environment and clean architecture. 20 lessons with the why behind every pattern and 710 practices with instant explanations. Free, no account.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/en/learn-mjs.html">
 <link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-mjs.html">
 <link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-mjs.html">
 <link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-mjs.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Learn .mjs from scratch — lessons, practice and live editor | CódigoVivo">
-<meta property="og:description" content="JavaScript with import and export in Node: files, packages, environment and clean architecture. 12 lessons with the why behind every pattern and 662 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-mjs.html">
+<meta property="og:description" content="JavaScript with import and export in Node: files, packages, environment and clean architecture. 20 lessons with the why behind every pattern and 710 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-mjs.html">
 <meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn .mjs from scratch — lessons, practice and live editor | CódigoVivo","description":"JavaScript with import and export in Node: files, packages, environment and clean architecture. 12 lessons with the why behind every pattern and 662 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-mjs.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn .mjs from scratch — lessons, practice and live editor | CódigoVivo","description":"JavaScript with import and export in Node: files, packages, environment and clean architecture. 20 lessons with the why behind every pattern and 710 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-mjs.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
 </head>
 <body><header class="top"><div class="wrap topin"><a class="logo" href="../?lang=en"><img src="../assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
 <nav class="main" style="display:flex"><a href="../#aprender/mjs">Learn</a><a href="../#practicas/mjs">Practice</a><a href="../#editor">Live editor</a><a href="https://hackerboypro29.github.io/codigovivo/aprender-mjs.html">ES</a></nav></div></header>
 <main class="wrap"><section class="block">
-<span class="eyebrow"><span class="dot"></span>12 lessons · 662 practices</span>
+<span class="eyebrow"><span class="dot"></span>20 lessons · 710 practices</span>
 <h1>Learn <span class="grad">.mjs</span> by understanding the why</h1>
 <p class="lead">JavaScript with import and export in Node: files, packages, environment and clean architecture.</p>
 <div class="cta"><a class="btn" href="../?lang=en#aprender/mjs">Start the lessons</a>
@@ -68,6 +68,15 @@ import datos from &#39;../datos/cursos.json&#39; with { type:&#39;json&#39; };</
 <h4>Fast way to learn it</h4><div class="fast"><b>./ here, ../ up, extension always.</b></div>
 </article>
 <article class="card detail" style="margin:1rem 0">
+<h2>Terminal arguments</h2><div class="codebox"><pre>const [,,archivo=&#39;datos.json&#39;]=process.argv;
+console.log(&#39;Leyendo&#39;,archivo);</pre></div>
+<h4>What it is</h4><p>process.argv carries what was typed after the script name.</p>
+<h4>Why it works this way</h4><p>The first two are Node and the script; yours starts at index 2.</p>
+<h4>What it is used for in real life</h4><p>Your own tools, generators and maintenance scripts.</p>
+<h4>Common mistake</h4><div class="err">Hard-coding paths inside the code for every different use.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>argv[2] onward is your interface.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
 <h2>package.json and type</h2><div class="codebox"><pre>{
  &quot;type&quot;: &quot;module&quot;,
  &quot;scripts&quot;: { &quot;start&quot;: &quot;node src/main.mjs&quot; }
@@ -106,6 +115,43 @@ const texto=await readFile(ruta,&#39;utf8&#39;);</pre></div>
 <h4>What it is used for in real life</h4><p>Generators, backups, reports and sitemaps.</p>
 <h4>Common mistake</h4><div class="err">Relative paths that only work from one folder.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Neighbor file = new URL beside import.meta.url.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Exit codes and stderr</h2><div class="codebox"><pre>console.error(&#39;Falta el archivo&#39;);
+process.exitCode=1;</pre></div>
+<h4>What it is</h4><p>Data on stdout, complaints on stderr and a code saying if it went well.</p>
+<h4>Why it works this way</h4><p>CI and other scripts decide by the code, not by reading your prose.</p>
+<h4>What it is used for in real life</h4><p>Tests, generators and piped commands.</p>
+<h4>Common mistake</h4><div class="err">Printing the error and exiting 0 as if nothing happened.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>0 is fine; non-zero is a problem.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>EventEmitter</h2><div class="codebox"><pre>import {EventEmitter} from &#39;node:events&#39;;
+const bus=new EventEmitter(); bus.on(&#39;listo&#39;,x=&gt;console.log(x));</pre></div>
+<h4>What it is</h4><p>Named notices between pieces that do not know each other.</p>
+<h4>Why it works this way</h4><p>The emitter neither waits nor knows how many listen.</p>
+<h4>What it is used for in real life</h4><p>Task progress, servers and decoupled pieces.</p>
+<h4>Common mistake</h4><div class="err">Using events where a clear return told the story.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Events to announce; return to answer.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>A server with node:http</h2><div class="codebox"><pre>import {createServer} from &#39;node:http&#39;;
+createServer((req,res)=&gt;{res.setHeader(&#39;content-type&#39;,&#39;application/json&#39;);
+ res.end(JSON.stringify({ok:true}))}).listen(3000);</pre></div>
+<h4>What it is</h4><p>Raw request and response, with no framework in between.</p>
+<h4>Why it works this way</h4><p>Seeing the bare cycle explains what any framework automates.</p>
+<h4>What it is used for in real life</h4><p>Small APIs, webhooks and understanding the web inside.</p>
+<h4>Common mistake</h4><div class="err">Forgetting to end the response or set its content type.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>req comes in, a finished res goes out.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>node:util and debugging</h2><div class="codebox"><pre>import {inspect,parseArgs} from &#39;node:util&#39;;
+console.log(inspect(datos,{depth:null,colors:true}));</pre></div>
+<h4>What it is</h4><p>Inspecting deep objects and parsing flags with no dependencies.</p>
+<h4>Why it works this way</h4><p>Node already ships the common parts; every dependency is surface to maintain.</p>
+<h4>What it is used for in real life</h4><p>CLIs, readable logs and structure debugging.</p>
+<h4>Common mistake</h4><div class="err">Installing a package for what node: already solved.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>node: first; npm after.</b></div>
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Top-level await</h2><div class="codebox"><pre>const texto=await readFile(ruta,&#39;utf8&#39;);
@@ -147,8 +193,36 @@ test(&#39;total&#39;,()=&gt;assert.equal(total(100),121));</pre></div>
 <h4>Common mistake</h4><div class="err">Fixing the cycle with more imports instead of moving the shared part.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Shared code drops into a module that imports nobody.</b></div>
 </article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Streams and pipelines</h2><div class="codebox"><pre>import {pipeline} from &#39;node:stream/promises&#39;;
+await pipeline(leer,transformar,escribir);</pre></div>
+<h4>What it is</h4><p>Data in chunks with backpressure, without loading the whole file.</p>
+<h4>Why it works this way</h4><p>If the destination is slow, the stream slows the source instead of flooding memory.</p>
+<h4>What it is used for in real life</h4><p>Large files, compression, logs and downloads.</p>
+<h4>Common mistake</h4><div class="err">readFile on a gigabyte to process line by line.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Big means chunks with pipeline.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Tests with node:test</h2><div class="codebox"><pre>import test from &#39;node:test&#39;;
+import assert from &#39;node:assert/strict&#39;;
+test(&#39;suma&#39;,()=&gt;assert.equal(2+2,4));</pre></div>
+<h4>What it is</h4><p>The test runner that ships with Node, installing nothing.</p>
+<h4>Why it works this way</h4><p>Strict assert compares without conversions hiding failures.</p>
+<h4>What it is used for in real life</h4><p>Libraries, generators and business rules with a safety net.</p>
+<h4>Common mistake</h4><div class="err">Testing only the happy path you already knew worked.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>One test per rule and per scare.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Child processes safely</h2><div class="codebox"><pre>import {execFile} from &#39;node:child_process&#39;;
+execFile(&#39;git&#39;,[&#39;status&#39;,&#39;--short&#39;],(e,salida)=&gt;console.log(salida));</pre></div>
+<h4>What it is</h4><p>Calling other programs with an argument array, not shell text.</p>
+<h4>Why it works this way</h4><p>With no shell, odd data never becomes an extra command.</p>
+<h4>What it is used for in real life</h4><p>Git, images, tests and system tools.</p>
+<h4>Common mistake</h4><div class="err">Pasting user input inside a shell command.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Program plus array; shell only if needed.</b></div>
+</article>
 <h2>Keep learning</h2>
-<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a></nav>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a></nav>
 </section></main>
 <footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
 </body></html>

@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Learn React from scratch — lessons, practice and live editor | CódigoVivo</title>
-<meta name="description" content="Components, state, effects, forms, data and real application architecture. 12 lessons with the why behind every pattern and 1032 practices with instant explanations. Free, no account.">
+<meta name="description" content="Components, state, effects, forms, data and real application architecture. 20 lessons with the why behind every pattern and 1080 practices with instant explanations. Free, no account.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/en/learn-react.html">
 <link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-react.html">
 <link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-react.html">
 <link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-react.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Learn React from scratch — lessons, practice and live editor | CódigoVivo">
-<meta property="og:description" content="Components, state, effects, forms, data and real application architecture. 12 lessons with the why behind every pattern and 1032 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-react.html">
+<meta property="og:description" content="Components, state, effects, forms, data and real application architecture. 20 lessons with the why behind every pattern and 1080 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-react.html">
 <meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn React from scratch — lessons, practice and live editor | CódigoVivo","description":"Components, state, effects, forms, data and real application architecture. 12 lessons with the why behind every pattern and 1032 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-react.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn React from scratch — lessons, practice and live editor | CódigoVivo","description":"Components, state, effects, forms, data and real application architecture. 20 lessons with the why behind every pattern and 1080 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-react.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
 </head>
 <body><header class="top"><div class="wrap topin"><a class="logo" href="../?lang=en"><img src="../assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
 <nav class="main" style="display:flex"><a href="../#aprender/react">Learn</a><a href="../#practicas/react">Practice</a><a href="../#editor">Live editor</a><a href="https://hackerboypro29.github.io/codigovivo/aprender-react.html">ES</a></nav></div></header>
 <main class="wrap"><section class="block">
-<span class="eyebrow"><span class="dot"></span>12 lessons · 1032 practices</span>
+<span class="eyebrow"><span class="dot"></span>20 lessons · 1080 practices</span>
 <h1>Learn <span class="grad">React</span> by understanding the why</h1>
 <p class="lead">Components, state, effects, forms, data and real application architecture.</p>
 <div class="cta"><a class="btn" href="../?lang=en#aprender/react">Start the lessons</a>
@@ -62,6 +62,15 @@
 <h4>Fast way to learn it</h4><div class="fast"><b>If it depends on before, use a function.</b></div>
 </article>
 <article class="card detail" style="margin:1rem 0">
+<h2>Lifting state up</h2><div class="codebox"><pre>// el buscador y la lista comparten &#39;texto&#39;:
+// el estado vive en el padre común</pre></div>
+<h4>What it is</h4><p>Moving state to the common ancestor of those who need it.</p>
+<h4>Why it works this way</h4><p>One source prevents two copies drifting out of sync.</p>
+<h4>What it is used for in real life</h4><p>Search with list, tabs and step forms.</p>
+<h4>Common mistake</h4><div class="err">Syncing siblings with effects chasing each other.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Who reads it? Their common parent keeps it.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
 <h2>Array and object state</h2><div class="codebox"><pre>setItems(xs=&gt;[...xs,nuevo]);
 setUser(u=&gt;({...u,nombre:&#39;Ana&#39;}));</pre></div>
 <h4>What it is</h4><p>New copies instead of mutating stored data.</p>
@@ -94,6 +103,32 @@ if(error) return &lt;p&gt;{error}&lt;/p&gt;;</pre></div>
 <h4>What it is used for in real life</h4><p>Every API or Supabase app.</p>
 <h4>Common mistake</h4><div class="err">Blank screen while loading.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Loading, error, data: the network trio.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Derived state, not duplicated</h2><div class="codebox"><pre>const visibles=cursos.filter(c=&gt;c.titulo.includes(texto));
+// sin useState ni useEffect para visibles</pre></div>
+<h4>What it is</h4><p>Computing during render what follows from existing props and state.</p>
+<h4>Why it works this way</h4><p>Derived data kept in state goes stale the moment something changes.</p>
+<h4>What it is used for in real life</h4><p>Filters, totals, full names and validations.</p>
+<h4>Common mistake</h4><div class="err">A useEffect copying props into state on every change.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>If it can be computed, do not store it.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>useRef and the DOM</h2><div class="codebox"><pre>const entrada=useRef(null);
+&lt;button onClick={()=&gt;entrada.current?.focus()}&gt;Buscar&lt;/button&gt;</pre></div>
+<h4>What it is</h4><p>A mutable box that does not re-render: nodes, timers and previous values.</p>
+<h4>Why it works this way</h4><p>Changing a ref does not tell React, so it cannot drive painting.</p>
+<h4>What it is used for in real life</h4><p>Focusing, measuring, scrolling and keeping interval ids.</p>
+<h4>Common mistake</h4><div class="err">Keeping in a ref what the screen must show.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Painted means state; merely remembered means ref.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>key to reset state</h2><div class="codebox"><pre>&lt;Formulario key={usuarioId} usuario={usuario}/&gt;</pre></div>
+<h4>What it is</h4><p>Changing the key tells React it is a different piece and starts fresh.</p>
+<h4>Why it works this way</h4><p>Identity rules: same key keeps state, a new one discards it.</p>
+<h4>What it is used for in real life</h4><p>Switching user or document, or restarting a game.</p>
+<h4>Common mistake</h4><div class="err">Clearing ten states by hand inside an effect.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Different identity, different key.</b></div>
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Context</h2><div class="codebox"><pre>const Tema=createContext(&#39;oscuro&#39;);
@@ -130,8 +165,45 @@ function reducer(estado,accion){ switch(accion.type){…} }</pre></div>
 <h4>Common mistake</h4><div class="err">All logic inside App.jsx.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Page orchestrates, component renders, lib computes.</b></div>
 </article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Custom hooks</h2><div class="codebox"><pre>function useLocal(clave,inicial){const [v,setV]=useState(()=&gt;leer(clave,inicial));
+ useEffect(()=&gt;localStorage.setItem(clave,JSON.stringify(v)),[clave,v]);return [v,setV]}</pre></div>
+<h4>What it is</h4><p>Extracting stateful logic into a reusable use… function.</p>
+<h4>Why it works this way</h4><p>Behavior is shared, not state: every call has its own.</p>
+<h4>What it is used for in real life</h4><p>Local data, media queries, forms and requests.</p>
+<h4>Common mistake</h4><div class="err">Calling hooks in conditions or inside loops.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Same logic twice means a custom hook.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>lazy and Suspense</h2><div class="codebox"><pre>const Panel=lazy(()=&gt;import(&#39;./Panel.jsx&#39;));
+&lt;Suspense fallback={&lt;p&gt;Cargando…&lt;/p&gt;}&gt;&lt;Panel/&gt;&lt;/Suspense&gt;</pre></div>
+<h4>What it is</h4><p>Loading heavy code only when the screen asks for it.</p>
+<h4>Why it works this way</h4><p>The initial bundle shrinks and first paint comes sooner.</p>
+<h4>What it is used for in real life</h4><p>Routes, editors, charts and admin panels.</p>
+<h4>Common mistake</h4><div class="err">Splitting so small that requests dominate.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Heavy and late means lazy with an honest fallback.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Error boundaries</h2><div class="codebox"><pre>&lt;LimiteDeError fallback={&lt;p&gt;Algo falló aquí&lt;/p&gt;}&gt;
+ &lt;Grafica/&gt;
+&lt;/LimiteDeError&gt;</pre></div>
+<h4>What it is</h4><p>A fence catching a subtree failure and painting a fallback.</p>
+<h4>Why it works this way</h4><p>Without a fence, one broken component blanks the whole app.</p>
+<h4>What it is used for in real life</h4><p>Charts, external widgets and independent sections.</p>
+<h4>Common mistake</h4><div class="err">Expecting it to catch event or fetch errors by itself.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>The piece fails, not the page.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Testing components</h2><div class="codebox"><pre>// pintar, buscar por rol, teclear, afirmar lo visible:
+// getByRole(&#39;button&#39;,{name:&#39;Guardar&#39;})</pre></div>
+<h4>What it is</h4><p>Testing like a person: roles, text and actions, not internals.</p>
+<h4>Why it works this way</h4><p>If the test uses the role, it also checks accessibility.</p>
+<h4>What it is used for in real life</h4><p>Forms, error states and flows that must not break.</p>
+<h4>Common mistake</h4><div class="err">Asserting internal classes that change every redesign.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Find by role; assert what is seen.</b></div>
+</article>
 <h2>Keep learning</h2>
-<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a></nav>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a></nav>
 </section></main>
 <footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
 </body></html>

@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Learn XML from scratch — lessons, practice and live editor | CódigoVivo</title>
-<meta name="description" content="Strict documents for sitemaps, feeds, SVG, configuration and data exchange. 12 lessons with the why behind every pattern and 632 practices with instant explanations. Free, no account.">
+<meta name="description" content="Strict documents for sitemaps, feeds, SVG, configuration and data exchange. 20 lessons with the why behind every pattern and 680 practices with instant explanations. Free, no account.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/en/learn-xml.html">
 <link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-xml.html">
 <link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-xml.html">
 <link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-xml.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Learn XML from scratch — lessons, practice and live editor | CódigoVivo">
-<meta property="og:description" content="Strict documents for sitemaps, feeds, SVG, configuration and data exchange. 12 lessons with the why behind every pattern and 632 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-xml.html">
+<meta property="og:description" content="Strict documents for sitemaps, feeds, SVG, configuration and data exchange. 20 lessons with the why behind every pattern and 680 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-xml.html">
 <meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn XML from scratch — lessons, practice and live editor | CódigoVivo","description":"Strict documents for sitemaps, feeds, SVG, configuration and data exchange. 12 lessons with the why behind every pattern and 632 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-xml.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn XML from scratch — lessons, practice and live editor | CódigoVivo","description":"Strict documents for sitemaps, feeds, SVG, configuration and data exchange. 20 lessons with the why behind every pattern and 680 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-xml.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
 </head>
 <body><header class="top"><div class="wrap topin"><a class="logo" href="../?lang=en"><img src="../assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
 <nav class="main" style="display:flex"><a href="../#aprender/xml">Learn</a><a href="../#practicas/xml">Practice</a><a href="../#editor">Live editor</a><a href="https://hackerboypro29.github.io/codigovivo/aprender-xml.html">ES</a></nav></div></header>
 <main class="wrap"><section class="block">
-<span class="eyebrow"><span class="dot"></span>12 lessons · 632 practices</span>
+<span class="eyebrow"><span class="dot"></span>20 lessons · 680 practices</span>
 <h1>Learn <span class="grad">XML</span> by understanding the why</h1>
 <p class="lead">Strict documents for sitemaps, feeds, SVG, configuration and data exchange.</p>
 <div class="cta"><a class="btn" href="../?lang=en#aprender/xml">Start the lessons</a>
@@ -66,6 +66,24 @@
 <h4>Fast way to learn it</h4><div class="fast"><b>&amp;amp; first; CDATA when there is lots of code.</b></div>
 </article>
 <article class="card detail" style="margin:1rem 0">
+<h2>When XML and when not</h2><div class="codebox"><pre>&lt;!-- documento con orden y texto mezclado: XML --&gt;
+&lt;!-- registro de API: JSON suele bastar --&gt;</pre></div>
+<h4>What it is</h4><p>XML shines for documents; JSON for simple API records.</p>
+<h4>Why it works this way</h4><p>Text mixed with markup and formal vocabularies ask for tags.</p>
+<h4>What it is used for in real life</h4><p>Sitemaps, feeds, SVG, books and regulated data.</p>
+<h4>Common mistake</h4><div class="err">Inventing new XML for an API everyone expects in JSON.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Document, XML; record, JSON.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>CDATA and comments</h2><div class="codebox"><pre>&lt;codigo&gt;&lt;![CDATA[if(a&lt;b &amp;&amp; c&gt;d){}]]&gt;&lt;/codigo&gt;
+&lt;!-- nota para humanos --&gt;</pre></div>
+<h4>What it is</h4><p>CDATA keeps uninterpreted text; a comment is not data.</p>
+<h4>Why it works this way</h4><p>Inside CDATA, &lt; and &amp; stop being orders to the parser.</p>
+<h4>What it is used for in real life</h4><p>Embedded code, feed descriptions and templates.</p>
+<h4>Common mistake</h4><div class="err">Hiding real data in comments others ignore.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Symbol-heavy text, CDATA; human note, comment.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
 <h2>Namespaces</h2><div class="codebox"><pre>&lt;catalogo xmlns=&quot;urn:ejemplo:catalogo&quot;
  xmlns:img=&quot;urn:ejemplo:imagenes&quot;&gt;
  &lt;img:foto nombre=&quot;portada&quot;/&gt;&lt;/catalogo&gt;</pre></div>
@@ -107,6 +125,30 @@
 <h4>Fast way to learn it</h4><div class="fast"><b>viewBox is the canvas; width, how big it shows.</b></div>
 </article>
 <article class="card detail" style="margin:1rem 0">
+<h2>xml:lang, xml:id and xml:base</h2><div class="codebox"><pre>&lt;curso xml:lang=&quot;es&quot; xml:id=&quot;json&quot;&gt;JSON&lt;/curso&gt;</pre></div>
+<h4>What it is</h4><p>Reserved attributes for language, identity and relative paths.</p>
+<h4>Why it works this way</h4><p>The xml prefix is predefined: every tool understands it.</p>
+<h4>What it is used for in real life</h4><p>Multilingual documents and stable internal references.</p>
+<h4>Common mistake</h4><div class="err">Inventing language= when xml:lang already means that.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Reserved names come pre-agreed.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>GPX and KML: maps in XML</h2><div class="codebox"><pre>&lt;trkpt lat=&quot;18.46&quot; lon=&quot;-66.10&quot;&gt;&lt;ele&gt;12&lt;/ele&gt;&lt;/trkpt&gt;</pre></div>
+<h4>What it is</h4><p>Routes, points and places as XML read by watches and maps.</p>
+<h4>Why it works this way</h4><p>A shared vocabulary moves the route between devices.</p>
+<h4>What it is used for in real life</h4><p>Runs, trails, deliveries and your own maps.</p>
+<h4>Common mistake</h4><div class="err">Swapping lat and lon and landing in another ocean.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Latitude first in GPX; always check the order.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Office documents inside</h2><div class="codebox"><pre>documento.docx = ZIP con word/document.xml y sus partes</pre></div>
+<h4>What it is</h4><p>docx, xlsx and epub are ZIPs of XML with relationships between parts.</p>
+<h4>Why it works this way</h4><p>Being open XML, a script can read and generate documents.</p>
+<h4>What it is used for in real life</h4><p>Automatic reports, books and text extraction.</p>
+<h4>Common mistake</h4><div class="err">Hand-editing the XML and breaking package relationships.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>A docx is a ZIP suitcase of XML.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
 <h2>Reading XML with DOMParser</h2><div class="codebox"><pre>const doc=new DOMParser().parseFromString(texto,&#39;application/xml&#39;);
 if(doc.querySelector(&#39;parsererror&#39;)) throw new Error(&#39;XML roto&#39;);
 const titulos=[...doc.querySelectorAll(&#39;titulo&#39;)].map(n=&gt;n.textContent);</pre></div>
@@ -145,8 +187,33 @@ const titulos=[...doc.querySelectorAll(&#39;titulo&#39;)].map(n=&gt;n.textConten
 <h4>Common mistake</h4><div class="err">Parsing untrusted XML with default settings.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Foreign XML = hostile input until proven otherwise.</b></div>
 </article>
+<article class="card detail" style="margin:1rem 0">
+<h2>XSLT: transforming documents</h2><div class="codebox"><pre>&lt;xsl:template match=&quot;curso&quot;&gt;&lt;li&gt;&lt;xsl:value-of select=&quot;titulo&quot;/&gt;&lt;/li&gt;&lt;/xsl:template&gt;</pre></div>
+<h4>What it is</h4><p>Rule sheets converting XML into HTML or other XML.</p>
+<h4>Why it works this way</h4><p>Each template matches a pattern and declares what comes out.</p>
+<h4>What it is used for in real life</h4><p>Catalogs, reports and publishing from one source.</p>
+<h4>Common mistake</h4><div class="err">Writing an imperative program for a declared transformation.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Pattern in, drawing out.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Stream versus tree: SAX and DOM</h2><div class="codebox"><pre>// DOM: todo el árbol en memoria · SAX: eventos al pasar</pre></div>
+<h4>What it is</h4><p>Reading by events when the document does not fit comfortably in memory.</p>
+<h4>Why it works this way</h4><p>The tree lets you jump; the stream remembers only what you keep.</p>
+<h4>What it is used for in real life</h4><p>Giant exports, huge feeds and logs.</p>
+<h4>Common mistake</h4><div class="err">Loading 500 MB into DOM to count three tags.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Small, tree; huge, stream.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>XQuery and collections</h2><div class="codebox"><pre>for $c in doc(&#39;cursos.xml&#39;)//curso
+where $c/nivel = 1 return $c/titulo</pre></div>
+<h4>What it is</h4><p>A full query language over XML documents and collections.</p>
+<h4>Why it works this way</h4><p>FLWOR walks, filters, sorts and builds new XML.</p>
+<h4>What it is used for in real life</h4><p>Editorial archives and document databases.</p>
+<h4>Common mistake</h4><div class="err">Using XPath alone for grouping and building.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>XPath points; XQuery cooks.</b></div>
+</article>
 <h2>Keep learning</h2>
-<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a></nav>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a></nav>
 </section></main>
 <footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
 </body></html>

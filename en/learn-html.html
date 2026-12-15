@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Learn HTML from scratch — lessons, practice and live editor | CódigoVivo</title>
-<meta name="description" content="The skeleton of every page: text, links, forms, accessibility and SEO. 12 lessons with the why behind every pattern and 1066 practices with instant explanations. Free, no account.">
+<meta name="description" content="The skeleton of every page: text, links, forms, accessibility and SEO. 20 lessons with the why behind every pattern and 1114 practices with instant explanations. Free, no account.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/en/learn-html.html">
 <link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-html.html">
 <link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-html.html">
 <link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-html.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Learn HTML from scratch — lessons, practice and live editor | CódigoVivo">
-<meta property="og:description" content="The skeleton of every page: text, links, forms, accessibility and SEO. 12 lessons with the why behind every pattern and 1066 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-html.html">
+<meta property="og:description" content="The skeleton of every page: text, links, forms, accessibility and SEO. 20 lessons with the why behind every pattern and 1114 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-html.html">
 <meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn HTML from scratch — lessons, practice and live editor | CódigoVivo","description":"The skeleton of every page: text, links, forms, accessibility and SEO. 12 lessons with the why behind every pattern and 1066 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-html.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn HTML from scratch — lessons, practice and live editor | CódigoVivo","description":"The skeleton of every page: text, links, forms, accessibility and SEO. 20 lessons with the why behind every pattern and 1114 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-html.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
 </head>
 <body><header class="top"><div class="wrap topin"><a class="logo" href="../?lang=en"><img src="../assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
 <nav class="main" style="display:flex"><a href="../#aprender/html">Learn</a><a href="../#practicas/html">Practice</a><a href="../#editor">Live editor</a><a href="https://hackerboypro29.github.io/codigovivo/aprender-html.html">ES</a></nav></div></header>
 <main class="wrap"><section class="block">
-<span class="eyebrow"><span class="dot"></span>12 lessons · 1066 practices</span>
+<span class="eyebrow"><span class="dot"></span>20 lessons · 1114 practices</span>
 <h1>Learn <span class="grad">HTML</span> by understanding the why</h1>
 <p class="lead">The skeleton of every page: text, links, forms, accessibility and SEO.</p>
 <div class="cta"><a class="btn" href="../?lang=en#aprender/html">Start the lessons</a>
@@ -75,6 +75,25 @@
 <h4>Fast way to learn it</h4><div class="fast"><b>Order matters? ol. Not? ul.</b></div>
 </article>
 <article class="card detail" style="margin:1rem 0">
+<h2>Paths and URLs</h2><div class="codebox"><pre>&lt;a href=&quot;cursos/&quot;&gt;Relativa&lt;/a&gt;
+&lt;a href=&quot;/cursos/&quot;&gt;Desde la raíz&lt;/a&gt;
+&lt;a href=&quot;#temas&quot;&gt;En la página&lt;/a&gt;</pre></div>
+<h4>What it is</h4><p>Relative, root-relative and absolute addresses, plus # anchors.</p>
+<h4>Why it works this way</h4><p>A leading slash changes the starting point: site root, not current folder.</p>
+<h4>What it is used for in real life</h4><p>Menus that work in subfolders, on GitHub Pages and across sections.</p>
+<h4>Common mistake</h4><div class="err">Using /assets on a site published under /project/.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>No slash, from here; slash, from the root.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Quotes, code and time</h2><div class="codebox"><pre>&lt;time datetime=&quot;2026-12-14&quot;&gt;14 de diciembre&lt;/time&gt;
+&lt;abbr title=&quot;HyperText Markup Language&quot;&gt;HTML&lt;/abbr&gt;</pre></div>
+<h4>What it is</h4><p>time, abbr, blockquote, code and mark give text fine-grained meaning.</p>
+<h4>Why it works this way</h4><p>datetime holds the machine-readable date even when the text is human.</p>
+<h4>What it is used for in real life</h4><p>Article dates, quotes, inline code and abbreviations.</p>
+<h4>Common mistake</h4><div class="err">Painting a quote with divs and decorative quote marks.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Human text outside; exact data in the attribute.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
 <h2>Semantic HTML</h2><div class="codebox"><pre>&lt;header&gt;…&lt;/header&gt;&lt;nav&gt;…&lt;/nav&gt;
 &lt;main&gt;&lt;article&gt;…&lt;/article&gt;&lt;/main&gt;&lt;footer&gt;…&lt;/footer&gt;</pre></div>
 <h4>What it is</h4><p>Tags that name each region&#39;s role.</p>
@@ -115,6 +134,31 @@
 <h4>Fast way to learn it</h4><div class="fast"><b>If it fits a spreadsheet, it is a table.</b></div>
 </article>
 <article class="card detail" style="margin:1rem 0">
+<h2>Native validation and autocomplete</h2><div class="codebox"><pre>&lt;input name=&quot;correo&quot; type=&quot;email&quot; required autocomplete=&quot;email&quot;&gt;</pre></div>
+<h4>What it is</h4><p>required, pattern, min, max and autocomplete help before any JavaScript.</p>
+<h4>Why it works this way</h4><p>The browser knows the expected type and can fill and warn by itself.</p>
+<h4>What it is used for in real life</h4><p>Fast mobile sign-ups with fewer typing errors.</p>
+<h4>Common mistake</h4><div class="err">Trusting only the browser and never validating on the server.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Native to help; server to decide.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Responsive images: srcset</h2><div class="codebox"><pre>&lt;img src=&quot;foto-800.webp&quot; srcset=&quot;foto-400.webp 400w, foto-800.webp 800w&quot; sizes=&quot;(max-width:600px) 100vw, 50vw&quot; alt=&quot;Equipo&quot;&gt;</pre></div>
+<h4>What it is</h4><p>srcset offers sizes and sizes says how much space the image will take.</p>
+<h4>Why it works this way</h4><p>The browser picks the right file for screen and density.</p>
+<h4>What it is used for in real life</h4><p>Sharp desktop covers without punishing mobile.</p>
+<h4>Common mistake</h4><div class="err">Serving the 2400px photo to every phone.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>You offer sizes; the browser chooses.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>dialog, details and popover</h2><div class="codebox"><pre>&lt;details&gt;&lt;summary&gt;Ver más&lt;/summary&gt;&lt;p&gt;Contenido&lt;/p&gt;&lt;/details&gt;
+&lt;dialog id=&quot;aviso&quot;&gt;Hola&lt;/dialog&gt;</pre></div>
+<h4>What it is</h4><p>Native interactive pieces with keyboard and focus already handled.</p>
+<h4>Why it works this way</h4><p>showModal traps focus and Escape closes, with no modal library.</p>
+<h4>What it is used for in real life</h4><p>FAQs, notices, menus and confirmations.</p>
+<h4>Common mistake</h4><div class="err">Building a modal from divs and forgetting focus and Escape.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>If the browser ships it, use it first.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
 <h2>Video, audio and iframe</h2><div class="codebox"><pre>&lt;video controls src=&quot;clase.mp4&quot;&gt;&lt;/video&gt;
 &lt;iframe title=&quot;Mapa&quot; src=&quot;…&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</pre></div>
 <h4>What it is</h4><p>Native media and titled embedded pages.</p>
@@ -142,8 +186,35 @@
 <h4>Common mistake</h4><div class="err">Same title on every page.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Each page answers a different question.</b></div>
 </article>
+<article class="card detail" style="margin:1rem 0">
+<h2>template and inert content</h2><div class="codebox"><pre>&lt;template id=&quot;tarjeta&quot;&gt;&lt;article&gt;&lt;h3&gt;&lt;/h3&gt;&lt;/article&gt;&lt;/template&gt;</pre></div>
+<h4>What it is</h4><p>HTML stored unrendered until JavaScript clones it.</p>
+<h4>Why it works this way</h4><p>Template content loads no images and runs no scripts until used.</p>
+<h4>What it is used for in real life</h4><p>Repeated cards, rows and framework-free components.</p>
+<h4>Common mistake</h4><div class="err">Building HTML strings and innerHTML from user data.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Mold in template; data with textContent.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Loading: lazy, preload and priority</h2><div class="codebox"><pre>&lt;img src=&quot;abajo.webp&quot; loading=&quot;lazy&quot; alt=&quot;&quot;&gt;
+&lt;link rel=&quot;preload&quot; as=&quot;font&quot; href=&quot;fuente.woff2&quot; crossorigin&gt;</pre></div>
+<h4>What it is</h4><p>Saying what loads now, what waits and what matters most.</p>
+<h4>Why it works this way</h4><p>Bandwidth is finite: prioritizing paints what is visible sooner.</p>
+<h4>What it is used for in real life</h4><p>Fast covers, long galleries and jump-free fonts.</p>
+<h4>Common mistake</h4><div class="err">Putting lazy on the main cover image.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Visible first; below the fold, lazy.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Languages, dir and hreflang</h2><div class="codebox"><pre>&lt;html lang=&quot;es&quot;&gt;
+&lt;link rel=&quot;alternate&quot; hreflang=&quot;en&quot; href=&quot;en/&quot;&gt;
+&lt;p dir=&quot;rtl&quot; lang=&quot;ar&quot;&gt;…&lt;/p&gt;</pre></div>
+<h4>What it is</h4><p>Declaring each text&#39;s language and direction and its sibling versions.</p>
+<h4>Why it works this way</h4><p>Screen readers pronounce by lang and layout flips with dir.</p>
+<h4>What it is used for in real life</h4><p>Bilingual sites and mixed Arabic or Hebrew content.</p>
+<h4>Common mistake</h4><div class="err">Leaving lang=en on a page written in Spanish.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Every text declares its language.</b></div>
+</article>
 <h2>Keep learning</h2>
-<nav class="row"><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a></nav>
+<nav class="row"><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-git-github.html">Git · GitHub</a><a class="pill" href="learn-brevo.html">Brevo</a></nav>
 </section></main>
 <footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
 </body></html>

@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Learn Git · GitHub from scratch — lessons, practice and live editor | CódigoVivo</title>
-<meta name="description" content="Versions, branches, collaboration, publishing and well-kept secrets, without fear of breaking things. 12 lessons with the why behind every pattern and 698 practices with instant explanations. Free, no account.">
+<meta name="description" content="Versions, branches, collaboration, publishing and well-kept secrets, without fear of breaking things. 20 lessons with the why behind every pattern and 746 practices with instant explanations. Free, no account.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/en/learn-git-github.html">
 <link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-git-github.html">
 <link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-git-github.html">
 <link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-git-github.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Learn Git · GitHub from scratch — lessons, practice and live editor | CódigoVivo">
-<meta property="og:description" content="Versions, branches, collaboration, publishing and well-kept secrets, without fear of breaking things. 12 lessons with the why behind every pattern and 698 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-git-github.html">
+<meta property="og:description" content="Versions, branches, collaboration, publishing and well-kept secrets, without fear of breaking things. 20 lessons with the why behind every pattern and 746 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-git-github.html">
 <meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn Git · GitHub from scratch — lessons, practice and live editor | CódigoVivo","description":"Versions, branches, collaboration, publishing and well-kept secrets, without fear of breaking things. 12 lessons with the why behind every pattern and 698 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-git-github.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn Git · GitHub from scratch — lessons, practice and live editor | CódigoVivo","description":"Versions, branches, collaboration, publishing and well-kept secrets, without fear of breaking things. 20 lessons with the why behind every pattern and 746 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-git-github.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
 </head>
 <body><header class="top"><div class="wrap topin"><a class="logo" href="../?lang=en"><img src="../assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
 <nav class="main" style="display:flex"><a href="../#aprender/git">Learn</a><a href="../#practicas/git">Practice</a><a href="../#editor">Live editor</a><a href="https://hackerboypro29.github.io/codigovivo/aprender-git-github.html">ES</a></nav></div></header>
 <main class="wrap"><section class="block">
-<span class="eyebrow"><span class="dot"></span>12 lessons · 698 practices</span>
+<span class="eyebrow"><span class="dot"></span>20 lessons · 746 practices</span>
 <h1>Learn <span class="grad">Git · GitHub</span> by understanding the why</h1>
 <p class="lead">Versions, branches, collaboration, publishing and well-kept secrets, without fear of breaking things.</p>
 <div class="cta"><a class="btn" href="../?lang=en#aprender/git">Start the lessons</a>
@@ -66,6 +66,25 @@ git branch</pre></div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Short branch, clear name, deleted when merged.</b></div>
 </article>
 <article class="card detail" style="margin:1rem 0">
+<h2>Configuration and aliases</h2><div class="codebox"><pre>git config --global user.name &#39;Tu Nombre&#39;
+git config --global alias.st &#39;status --short&#39;</pre></div>
+<h4>What it is</h4><p>Your identity and shortcuts, global or only for this repo.</p>
+<h4>Why it works this way</h4><p>Every commit signs with the active configuration&#39;s name and email.</p>
+<h4>What it is used for in real life</h4><p>Several projects, work email and everyday commands.</p>
+<h4>Common mistake</h4><div class="err">Committing with the wrong email in the work repo.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Global for you; local when the repo rules.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Messages that help</h2><div class="codebox"><pre>fix(chat): no perder el borrador al recargar
+
+El estado vivía solo en memoria.</pre></div>
+<h4>What it is</h4><p>A short imperative subject and the why in the body.</p>
+<h4>Why it works this way</h4><p>The diff already says what changed; the message must say why.</p>
+<h4>What it is used for in real life</h4><p>Readable history, reviews and finding regressions.</p>
+<h4>Common mistake</h4><div class="err">Messages like changes, fix2 or finally.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Subject what it does; body why.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
 <h2>Merge</h2><div class="codebox"><pre>git switch main
 git merge correo-bienvenida</pre></div>
 <h4>What it is</h4><p>Joining two histories into one, commits intact.</p>
@@ -104,6 +123,34 @@ git pull</pre></div>
 <h4>What it is used for in real life</h4><p>Teams, open source and your future self reviewing.</p>
 <h4>Common mistake</h4><div class="err">A 3,000-line PR with no description.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Small, with the why on top and how to test it.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Tags and releases</h2><div class="codebox"><pre>git tag -a v1.2.0 -m &#39;JSON y más lecciones&#39;
+git push origin v1.2.0</pre></div>
+<h4>What it is</h4><p>Fixed marks on a commit that name a version.</p>
+<h4>Why it works this way</h4><p>The branch moves; the tag stays pointing at what shipped.</p>
+<h4>What it is used for in real life</h4><p>Versions, release notes and returning to the known.</p>
+<h4>Common mistake</h4><div class="err">Moving a published tag as if it were a branch.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Branches walk; tags stand.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Local hooks</h2><div class="codebox"><pre># .git/hooks/pre-commit
+npm test</pre></div>
+<h4>What it is</h4><p>Scripts Git runs before commit or push.</p>
+<h4>Why it works this way</h4><p>They catch the cheap stuff on your machine before spending CI.</p>
+<h4>What it is used for in real life</h4><p>Formatting, fast tests and catching pasted secrets.</p>
+<h4>Common mistake</h4><div class="err">Slow hooks the whole team learns to skip.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>A fast hook or an ignored hook.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Issues and templates</h2><div class="codebox"><pre>## Qué pasa
+## Qué esperaba
+## Cómo repetirlo</pre></div>
+<h4>What it is</h4><p>Problems with reproduction steps, labels and repo templates.</p>
+<h4>Why it works this way</h4><p>A failure you can reproduce is a failure you can fix.</p>
+<h4>What it is used for in real life</h4><p>Bugs, ideas, tasks and closing with the PR that solves it.</p>
+<h4>Common mistake</h4><div class="err">Issues saying it does not work with no steps or environment.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>What happens, what I expected, how to repeat it.</b></div>
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Undoing: restore and revert</h2><div class="codebox"><pre>git restore src/app.mjs     // descarta lo no guardado
@@ -149,8 +196,35 @@ node_modules/
 <h4>Common mistake</h4><div class="err">Pushing .env once and believing deletion is enough.</div>
 <h4>Fast way to learn it</h4><div class="fast"><b>Exposed secret = rotated; .gitignore from the first commit.</b></div>
 </article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Cherry-pick</h2><div class="codebox"><pre>git cherry-pick a1b2c3d</pre></div>
+<h4>What it is</h4><p>Copying one specific commit to another branch without the rest.</p>
+<h4>Why it works this way</h4><p>A new commit is born with the same change and another parent.</p>
+<h4>What it is used for in real life</h4><p>Urgent fixes to the released branch and pinpoint rescues.</p>
+<h4>Common mistake</h4><div class="err">Cherry-picking half a branch instead of an honest merge.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>One commit, cherry; a history, merge.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Bisect and blame</h2><div class="codebox"><pre>git bisect start
+git bisect bad
+git bisect good v1.1.0</pre></div>
+<h4>What it is</h4><p>Binary search for the commit that broke something, and who touched each line.</p>
+<h4>Why it works this way</h4><p>A thousand commits take about ten tests by halving.</p>
+<h4>What it is used for in real life</h4><p>Regressions with no clear culprit and understanding old code.</p>
+<h4>Common mistake</h4><div class="err">Reading the whole log by eye hunting the failure.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Known good and bad: bisect does the rest.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Large files and LFS</h2><div class="codebox"><pre>git lfs track &#39;*.psd&#39;
+git add .gitattributes</pre></div>
+<h4>What it is</h4><p>Small pointers in Git and heavy binaries in another store.</p>
+<h4>Why it works this way</h4><p>Git keeps every whole binary version and the repo fattens forever.</p>
+<h4>What it is used for in real life</h4><p>Designs, video, audio and versioned heavy data.</p>
+<h4>Common mistake</h4><div class="err">Pushing the 400 MB video and discovering LFS after.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Heavy and binary: LFS before the first commit.</b></div>
+</article>
 <h2>Keep learning</h2>
-<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-brevo.html">Brevo</a></nav>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-json.html">JSON · .json</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-xml.html">XML</a><a class="pill" href="learn-mjs.html">.mjs</a><a class="pill" href="learn-supabase.html">Supabase</a><a class="pill" href="learn-brevo.html">Brevo</a></nav>
 </section></main>
 <footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
 </body></html>

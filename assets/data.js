@@ -1,3 +1,4 @@
+(()=>{
 "use strict";
 /* CódigoVivo — contenido bilingüe y motor determinista de prácticas.
    Sin claves, sin servicios externos de traducción. */
@@ -640,3 +641,4 @@ const COUNTS={items:ITEMS.length,lessons:CONCEPTS.length,tracks:TRACKS.length,
 const CV={TRACKS,CONCEPTS,ITEMS,COUNTS,L};
 if(typeof module!=="undefined"&&module.exports)module.exports=CV;
 if(typeof window!=="undefined")window.CV=CV;
+})();

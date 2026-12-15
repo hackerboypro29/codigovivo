@@ -9,15 +9,15 @@ const root=new URL("../",import.meta.url);
 const read=p=>readFileSync(new URL(p,root),"utf8");
 let n=0;const ok=(c,m)=>{assert(c,m);n++};
 /* Contenido */
-ok(CV.TRACKS.length===10,"10 rutas");
-ok(CV.CONCEPTS.length===120,"120 lecciones");
-for(const tr of CV.TRACKS)ok(CV.CONCEPTS.filter(c=>c.track===tr.id).length===12,tr.id+" 12 lecciones");
+ok(CV.TRACKS.length===11,"11 rutas");
+ok(CV.CONCEPTS.length===220,"220 lecciones");
+for(const tr of CV.TRACKS)ok(CV.CONCEPTS.filter(c=>c.track===tr.id).length===20,tr.id+" 20 lecciones");
 const BASELINE=5008; /* total verificado antes de la expansión */
 ok(CV.ITEMS.length-BASELINE>5000,"más de 5000 prácticas nuevas: "+(CV.ITEMS.length-BASELINE));
-ok(CV.ITEMS.length===10812,"total exacto 10812: "+CV.ITEMS.length);
+ok(CV.ITEMS.length===11952,"total exacto 11952: "+CV.ITEMS.length);
 ok(CV.PLAN.length===10&&CV.PLAN.every(x=>x.title.es&&x.title.en&&x.focus.es&&x.focus.en&&x.build.es&&x.build.en&&x.tracks.length),"plan original bilingüe de 10 etapas");
-ok(CV.COUNTS.tracks===10&&CV.COUNTS.types===14&&CV.COUNTS.projects===34,"conteos rutas/tipos/proyectos");
-for(const id of ["html","css","js","jsx","react","xml","mjs","supabase","git","brevo"]){
+ok(CV.COUNTS.tracks===11&&CV.COUNTS.types===14&&CV.COUNTS.projects===38,"conteos rutas/tipos/proyectos");
+for(const id of ["html","css","js","json","jsx","react","xml","mjs","supabase","git","brevo"]){
  ok(CV.COUNTS.byTrack[id]>500,id+" banco de examen amplio");
  for(const lv of [1,2,3])ok(CV.ITEMS.some(i=>i.track===id&&i.level===lv),id+" nivel "+lv+" en exámenes");
 }
@@ -77,11 +77,14 @@ ok(!ED.validateXMLText("<r><a></r>").valid,"XML roto detectado");
 ok(ED.checkMjs("import x from './x.mjs'; export const y=1;").exports.length>=1,".mjs exportaciones");
 ok(ED.gitSim(["git status"]).ok!==undefined,"simulador Git en memoria");
 ok(ED.brevoCheck(ED.brevoPayload({senderName:"A",senderEmail:"a@b.co",toEmail:"c@d.co",toName:"C",subject:"Hola",html:"<p>Hola</p>"})).valid,"payload Brevo local válido");
-ok(!/fetch\(/.test(edsrc),"editor sin fetch: Brevo/Git/XML/.mjs no envían nada");
+ok(ED.checkJSON('{"a":[1,true,null]}').valid&&ED.checkJSON('{"a":[1,true,null]}').stats.totalKeys===1,"JSON válido local");
+ok(!ED.checkJSON('{"a":1,}').valid,"JSON con coma final detectado");
+ok(ED.minifyJSON('{ "a" : 1 }')==='{"a":1}'&&ED.formatJSON('{"a":1}').includes("\n"),"JSON formatear/minificar");
+ok(!/fetch\(/.test(edsrc),"editor sin fetch: JSON/Brevo/Git/XML/.mjs no envían nada");
 /* Páginas, SEO, enlaces, secretos */
 const pages=["index.html","en/index.html",...readdirSync(root).filter(f=>f.startsWith("aprender-")),
  ...readdirSync(new URL("en/",root)).filter(f=>f.startsWith("learn-")).map(f=>"en/"+f)];
-ok(pages.length===22,"22 páginas SEO: "+pages.length);
+ok(pages.length===24,"24 páginas SEO: "+pages.length);
 for(const p of pages){
  const h=read(p);
  ok(/<title>[^<]+<\/title>/.test(h)&&h.includes('name="description"')&&h.includes('rel="canonical"'),p+" SEO básico");
@@ -96,9 +99,9 @@ for(const p of pages){
  }
 }
 const sm=read("sitemap.xml");
-ok((sm.match(/<loc>/g)||[]).length===22,"sitemap 22 URLs");
+ok((sm.match(/<loc>/g)||[]).length===24,"sitemap 24 URLs");
 ok(read("robots.txt").includes("sitemap.xml"),"robots apunta al sitemap");
-ok(read("en/index.html").includes("10,812")&&read("en/index.html").includes("120 lessons"),"conteo real en portada EN"); /* index.html ES local no se toca: la copia de GitHub lleva la etiqueta de Google; sus conteos se editan allí con cuidado */
+ok(read("en/index.html").includes("11,952")&&read("en/index.html").includes("220 lessons")&&read("en/index.html").includes("learn-json.html"),"conteo real en portada EN"); /* index.html ES local no se toca: la copia de GitHub lleva la etiqueta de Google; sus conteos se editan allí con cuidado */
 const all=pages.map(read).join("")+read("assets/data.js")+read("assets/app.js")+edsrc;
 ok(!/(service_role\s*[:=]\s*['"][A-Za-z0-9]|sb_secret_|eyJhbGciOi|ghp_[A-Za-z0-9]|github_pat_)/.test(all),"sin secretos");
 console.log(`OK ${n} comprobaciones · ${CV.ITEMS.length} prácticas · ${CV.CONCEPTS.length} lecciones ·`,JSON.stringify(CV.COUNTS.byTrack),JSON.stringify(CV.COUNTS.byType));

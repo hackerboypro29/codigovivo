@@ -9,10 +9,19 @@ const root=new URL("../",import.meta.url);
 const read=p=>readFileSync(new URL(p,root),"utf8");
 let n=0;const ok=(c,m)=>{assert(c,m);n++};
 /* Contenido */
-ok(CV.TRACKS.length===6,"6 rutas");
-ok(CV.CONCEPTS.length===72,"72 lecciones");
+ok(CV.TRACKS.length===10,"10 rutas");
+ok(CV.CONCEPTS.length===120,"120 lecciones");
 for(const tr of CV.TRACKS)ok(CV.CONCEPTS.filter(c=>c.track===tr.id).length===12,tr.id+" 12 lecciones");
-ok(CV.ITEMS.length>=5000,"al menos 5000 prácticas: "+CV.ITEMS.length);
+const BASELINE=5008; /* total verificado antes de la expansión */
+ok(CV.ITEMS.length-BASELINE>5000,"más de 5000 prácticas nuevas: "+(CV.ITEMS.length-BASELINE));
+ok(CV.ITEMS.length===10812,"total exacto 10812: "+CV.ITEMS.length);
+ok(CV.PLAN.length===10&&CV.PLAN.every(x=>x.title.es&&x.title.en&&x.focus.es&&x.focus.en&&x.build.es&&x.build.en&&x.tracks.length),"plan original bilingüe de 10 etapas");
+ok(CV.COUNTS.tracks===10&&CV.COUNTS.types===14&&CV.COUNTS.projects===34,"conteos rutas/tipos/proyectos");
+for(const id of ["html","css","js","jsx","react","xml","mjs","supabase","git","brevo"]){
+ ok(CV.COUNTS.byTrack[id]>500,id+" banco de examen amplio");
+ for(const lv of [1,2,3])ok(CV.ITEMS.some(i=>i.track===id&&i.level===lv),id+" nivel "+lv+" en exámenes");
+}
+ok(!/(youtube\.com|youtu\.be|freecodecamp|classcentral|kepowob)/i.test(read("assets/data.js")),"sin enlaces ni vídeos del correo");
 ok(CV.COUNTS.items===CV.ITEMS.length,"conteo honesto");
 const ids=new Set(),prompts={es:new Set(),en:new Set()};
 const types=new Set();
@@ -32,7 +41,7 @@ for(const i of CV.ITEMS){
  }else if(i.type==="order"){ok(i.steps.length>=3,i.id+" pasos")}
  else ok(i.expected&&i.expected.length&&i.expected[0],i.id+" esperado");
 }
-for(const t of ["choice","fill","error","predict","order","write","boolean","match"])ok(types.has(t),"tipo "+t);
+for(const t of ["choice","fill","error","predict","order","write","boolean","match","debug","best","command","security","refactor","scenario"])ok(types.has(t)&&CV.COUNTS.byType[t]>=100,"tipo real "+t);
 for(const c of CV.CONCEPTS)for(const k of ["title","what","why","use","error","fast"])
  ok(c[k].es&&c[k].en,c.id+" "+k+" bilingüe");
 /* Editor: preview, sandbox, debounce, Supabase manual */
@@ -62,10 +71,17 @@ const appsrc=read("assets/app.js");
 ok(appsrc.includes('id="resetprogress"')&&appsrc.includes("Reiniciar progreso")&&appsrc.includes("Reset progress"),"botón de reiniciar progreso ES/EN");
 ok(appsrc.includes("window.confirm(T.resetProgressConfirm)"),"reinicio pide confirmación");
 ok(appsrc.includes("progress={lessons:{},answers:{},days:[]};save();viewHome(el)"),"reinicio borra lecciones, respuestas y racha y repinta");
+/* Laboratorios seguros */
+ok(ED.validateXMLText("<r><a>1</a></r>").valid,"XML válido local");
+ok(!ED.validateXMLText("<r><a></r>").valid,"XML roto detectado");
+ok(ED.checkMjs("import x from './x.mjs'; export const y=1;").exports.length>=1,".mjs exportaciones");
+ok(ED.gitSim(["git status"]).ok!==undefined,"simulador Git en memoria");
+ok(ED.brevoCheck(ED.brevoPayload({senderName:"A",senderEmail:"a@b.co",toEmail:"c@d.co",toName:"C",subject:"Hola",html:"<p>Hola</p>"})).valid,"payload Brevo local válido");
+ok(!/fetch\(/.test(edsrc),"editor sin fetch: Brevo/Git/XML/.mjs no envían nada");
 /* Páginas, SEO, enlaces, secretos */
 const pages=["index.html","en/index.html",...readdirSync(root).filter(f=>f.startsWith("aprender-")),
  ...readdirSync(new URL("en/",root)).filter(f=>f.startsWith("learn-")).map(f=>"en/"+f)];
-ok(pages.length===14,"14 páginas SEO: "+pages.length);
+ok(pages.length===22,"22 páginas SEO: "+pages.length);
 for(const p of pages){
  const h=read(p);
  ok(/<title>[^<]+<\/title>/.test(h)&&h.includes('name="description"')&&h.includes('rel="canonical"'),p+" SEO básico");
@@ -80,9 +96,9 @@ for(const p of pages){
  }
 }
 const sm=read("sitemap.xml");
-ok((sm.match(/<loc>/g)||[]).length===14,"sitemap 14 URLs");
+ok((sm.match(/<loc>/g)||[]).length===22,"sitemap 22 URLs");
 ok(read("robots.txt").includes("sitemap.xml"),"robots apunta al sitemap");
-ok(read("index.html").includes(String(CV.ITEMS.length).replace(/(\d)(\d{3})$/,"$1.$2"))||read("index.html").includes(String(CV.ITEMS.length)),"conteo real en portada");
+ok(read("en/index.html").includes("10,812")&&read("en/index.html").includes("120 lessons"),"conteo real en portada EN"); /* index.html ES local no se toca: la copia de GitHub lleva la etiqueta de Google; sus conteos se editan allí con cuidado */
 const all=pages.map(read).join("")+read("assets/data.js")+read("assets/app.js")+edsrc;
 ok(!/(service_role\s*[:=]\s*['"][A-Za-z0-9]|sb_secret_|eyJhbGciOi|ghp_[A-Za-z0-9]|github_pat_)/.test(all),"sin secretos");
 console.log(`OK ${n} comprobaciones · ${CV.ITEMS.length} prácticas · ${CV.CONCEPTS.length} lecciones ·`,JSON.stringify(CV.COUNTS.byTrack),JSON.stringify(CV.COUNTS.byType));

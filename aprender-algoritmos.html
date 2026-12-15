@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aprende Algoritmos desde cero — lecciones, prácticas y editor en vivo | CódigoVivo</title>
+<meta name="description" content="Big O, mapas, pilas, árboles, grafos, búsqueda binaria, ordenación, recursión y programación dinámica. 10 lecciones con el porqué de cada patrón y 120 prácticas con explicación al instante. Gratis y sin cuenta.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/aprender-algoritmos.html">
+<link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-algoritmos.html">
+<link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-algorithms.html">
+<link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-algoritmos.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Aprende Algoritmos desde cero — lecciones, prácticas y editor en vivo | CódigoVivo">
+<meta property="og:description" content="Big O, mapas, pilas, árboles, grafos, búsqueda binaria, ordenación, recursión y programación dinámica. 10 lecciones con el porqué de cada patrón y 120 prácticas con explicación al instante. Gratis y sin cuenta."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/aprender-algoritmos.html">
+<meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Aprende Algoritmos desde cero — lecciones, prácticas y editor en vivo | CódigoVivo","description":"Big O, mapas, pilas, árboles, grafos, búsqueda binaria, ordenación, recursión y programación dinámica. 10 lecciones con el porqué de cada patrón y 120 prácticas con explicación al instante. Gratis y sin cuenta.","url":"https://hackerboypro29.github.io/codigovivo/aprender-algoritmos.html","inLanguage":"es","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+</head>
+<body><header class="top"><div class="wrap topin"><a class="logo" href="./"><img src="./assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
+<nav class="main" style="display:flex"><a href="./#aprender/algo">Aprender</a><a href="./#practicas/algo">Prácticas</a><a href="./#editor">Editor en vivo</a><a href="https://hackerboypro29.github.io/codigovivo/en/learn-algorithms.html">EN</a></nav></div></header>
+<main class="wrap"><section class="block">
+<span class="eyebrow"><span class="dot"></span>10 lecciones · 120 prácticas</span>
+<h1>Aprende <span class="grad">Algoritmos</span> entendiendo el porqué</h1>
+<p class="lead">Big O, mapas, pilas, árboles, grafos, búsqueda binaria, ordenación, recursión y programación dinámica.</p>
+<div class="cta"><a class="btn" href="./#aprender/algo">Empezar las lecciones</a>
+<a class="btn ghost" href="./#practicas/algo">Practicar ahora</a>
+<a class="btn ghost" href="./#editor">Editor con vista previa en vivo</a></div>
+<h2 style="margin-top:2.5rem">La ruta</h2><p>1) Coste y estructuras. 2) Buscar y ordenar. 3) Árboles y grafos. 4) Recursión y dinámica.</p>
+<h2>Patrones que se repiten</h2><ul><li>Primero correcto, luego rápido, siempre medido.</li><li>Un Map convierte buscar en casi gratis.</li><li>Divide el problema hasta que sea obvio.</li></ul>
+<article class="card detail" style="margin:1rem 0">
+<h2>Big O sin miedo</h2><div class="codebox"><pre>// O(1) directo · O(log n) mitad · O(n) todo · O(n²) todo con todo</pre></div>
+<h4>Qué es</h4><p>Cómo crece el trabajo cuando crecen los datos.</p>
+<h4>Por qué funciona así</h4><p>Con diez da igual; con un millón decide.</p>
+<h4>Para qué se usa en la vida real</h4><p>Listas, buscadores y paneles.</p>
+<h4>Error común</h4><div class="err">Optimizar lo que corre una vez.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Cuenta bucles sobre los datos.</b></div>
+<h4>Paso a paso</h4><ol><li>Cuenta pasadas sobre n</li><li>Pregunta qué pasa con 100 veces más</li><li>Mide antes de reescribir</li></ol><h4>Reto de comprobación</h4><p>Clasifica cinco funciones tuyas por su O.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Arrays y strings</h2><div class="codebox"><pre>let i = 0, j = xs.length - 1; // dos punteros</pre></div>
+<h4>Qué es</h4><p>Recorrer con intención: punteros y ventana.</p>
+<h4>Por qué funciona así</h4><p>Muchos O(n²) son un O(n) con dos índices.</p>
+<h4>Para qué se usa en la vida real</h4><p>Palíndromos, sumas y ventanas.</p>
+<h4>Error común</h4><div class="err">Bucle dentro de bucle por reflejo.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Dos punteros antes que dos bucles.</b></div>
+<h4>Paso a paso</h4><ol><li>Dibuja la lista</li><li>Coloca los punteros</li><li>Mueve uno por regla clara</li></ol><h4>Reto de comprobación</h4><p>Resuelve un par que suma X en una pasada.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Mapas hash</h2><div class="codebox"><pre>const porId = new Map(filas.map(f =&gt; [f.id, f]));
+porId.get(id); // casi O(1)</pre></div>
+<h4>Qué es</h4><p>Buscar por clave sin recorrer.</p>
+<h4>Por qué funciona así</h4><p>Cambias memoria por tiempo.</p>
+<h4>Para qué se usa en la vida real</h4><p>Unir datos, contar y deduplicar.</p>
+<h4>Error común</h4><div class="err">find dentro de un map.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Si buscas mucho, indexa una vez.</b></div>
+<h4>Paso a paso</h4><ol><li>Construye el Map una vez</li><li>Busca por clave</li><li>Compara tiempos</li></ol><h4>Reto de comprobación</h4><p>Quita un find dentro de un bucle con un Map.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Pilas y colas</h2><div class="codebox"><pre>pila.push(x); pila.pop();      // último en entrar
+cola.push(x); cola.shift();    // primero en entrar</pre></div>
+<h4>Qué es</h4><p>Orden de salida como herramienta.</p>
+<h4>Por qué funciona así</h4><p>Deshacer es pila; atender es cola.</p>
+<h4>Para qué se usa en la vida real</h4><p>Editores, navegación y trabajos.</p>
+<h4>Error común</h4><div class="err">shift en colas enormes sin pensar.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Pila revierte; cola respeta turno.</b></div>
+<h4>Paso a paso</h4><ol><li>Pregunta quién sale primero</li><li>Elige pila o cola</li><li>Prueba con tres elementos</li></ol><h4>Reto de comprobación</h4><p>Haz deshacer/rehacer con dos pilas.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Listas enlazadas</h2><div class="codebox"><pre>const nodo = { valor: 7, siguiente: otro };</pre></div>
+<h4>Qué es</h4><p>Nodos que se señalan; insertar sin mover a nadie.</p>
+<h4>Por qué funciona así</h4><p>El array gana en acceso; la lista, en cirugía.</p>
+<h4>Para qué se usa en la vida real</h4><p>Historiales y estructuras internas.</p>
+<h4>Error común</h4><div class="err">Usarla donde un array bastaba.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Acceso directo o cirugía: elige.</b></div>
+<h4>Paso a paso</h4><ol><li>Dibuja nodos y flechas</li><li>Inserta cambiando dos flechas</li><li>Recorre hasta null</li></ol><h4>Reto de comprobación</h4><p>Inserta y borra en el medio dibujándolo primero.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Búsqueda binaria</h2><div class="codebox"><pre>while (lo &lt;= hi) { const m = (lo + hi) &gt;&gt; 1; /* mitad fuera */ }</pre></div>
+<h4>Qué es</h4><p>Cada paso descarta la mitad, si está ordenado.</p>
+<h4>Por qué funciona así</h4><p>Un millón en veinte preguntas.</p>
+<h4>Para qué se usa en la vida real</h4><p>Catálogos ordenados y versiones.</p>
+<h4>Error común</h4><div class="err">Binaria sobre datos sin ordenar.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Ordenado primero, mitad después.</b></div>
+<h4>Paso a paso</h4><ol><li>Confirma el orden</li><li>Mira el centro</li><li>Descarta una mitad</li></ol><h4>Reto de comprobación</h4><p>Encuentra un precio entre mil contando pasos.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Ordenar con criterio</h2><div class="codebox"><pre>filas.sort((a, b) =&gt; a.precio - b.precio);</pre></div>
+<h4>Qué es</h4><p>El comparador es la política; el motor, del lenguaje.</p>
+<h4>Por qué funciona así</h4><p>Ordenar cuesta O(n log n) y a veces ni hace falta.</p>
+<h4>Para qué se usa en la vida real</h4><p>Precios, fechas y rankings.</p>
+<h4>Error común</h4><div class="err">sort sin comparador para números.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Comparador que devuelve signo.</b></div>
+<h4>Paso a paso</h4><ol><li>Decide el criterio</li><li>Escribe el comparador</li><li>Prueba empates</li></ol><h4>Reto de comprobación</h4><p>Ordena por precio y desempata por nombre.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Árboles</h2><div class="codebox"><pre>function ver(n) { if (!n) return; ver(n.izq); ver(n.der); }</pre></div>
+<h4>Qué es</h4><p>Jerarquías que se recorren recursivamente.</p>
+<h4>Por qué funciona así</h4><p>El DOM, las carpetas y los comentarios ya son árboles.</p>
+<h4>Para qué se usa en la vida real</h4><p>Menús, comentarios y archivos.</p>
+<h4>Error común</h4><div class="err">Aplanar perdiendo al padre.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Nodo, hijos, caso base.</b></div>
+<h4>Paso a paso</h4><ol><li>Define el nodo</li><li>Recorre con caso base</li><li>Elige orden de visita</li></ol><h4>Reto de comprobación</h4><p>Pinta comentarios anidados recursivamente.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Grafos: BFS y DFS</h2><div class="codebox"><pre>// BFS con cola: lo cercano primero
+// DFS con pila: a fondo y vuelta</pre></div>
+<h4>Qué es</h4><p>Nodos y conexiones, por capas o a fondo.</p>
+<h4>Por qué funciona así</h4><p>BFS da el camino más corto sin pesos.</p>
+<h4>Para qué se usa en la vida real</h4><p>Amigos, rutas y dependencias.</p>
+<h4>Error común</h4><div class="err">Olvidar los visitados y girar en círculo.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Cola capas; pila fondo; visitados siempre.</b></div>
+<h4>Paso a paso</h4><ol><li>Modela vecinos</li><li>Marca visitados</li><li>Elige BFS o DFS por la pregunta</li></ol><h4>Reto de comprobación</h4><p>Encuentra el camino más corto entre dos personas.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Recursión y programación dinámica</h2><div class="codebox"><pre>const memo = new Map();
+function f(n) { if (memo.has(n)) return memo.get(n); /* … */ }</pre></div>
+<h4>Qué es</h4><p>Problemas que se repiten, resueltos una vez.</p>
+<h4>Por qué funciona así</h4><p>La recursión ingenua recalcula el mismo mundo.</p>
+<h4>Para qué se usa en la vida real</h4><p>Precios, rutas y edición de texto.</p>
+<h4>Error común</h4><div class="err">Memoizar sin caso base claro.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Caso base, paso, memoria.</b></div>
+<h4>Paso a paso</h4><ol><li>Escribe la recursión clara</li><li>Encuentra lo repetido</li><li>Guarda por clave</li></ol><h4>Reto de comprobación</h4><p>Pasa Fibonacci de lento a instantáneo y explica por qué.</p>
+</article>
+<h2>Sigue aprendiendo</h2>
+<nav class="row"><a class="pill" href="aprender-html.html">HTML</a><a class="pill" href="aprender-css.html">CSS</a><a class="pill" href="aprender-javascript.html">JavaScript</a><a class="pill" href="aprender-json.html">JSON · .json</a><a class="pill" href="aprender-jsx.html">JSX</a><a class="pill" href="aprender-react.html">React</a><a class="pill" href="aprender-xml.html">XML</a><a class="pill" href="aprender-mjs.html">.mjs</a><a class="pill" href="aprender-supabase.html">Supabase</a><a class="pill" href="aprender-git-github.html">Git · GitHub</a><a class="pill" href="aprender-brevo.html">Brevo</a><a class="pill" href="aprender-typescript.html">TypeScript</a><a class="pill" href="aprender-herramientas-produccion.html">Herramientas · Producción</a><a class="pill" href="aprender-http-apis-seguridad.html">HTTP · APIs · Seguridad</a><a class="pill" href="aprender-sql.html">SQL profundo</a><a class="pill" href="aprender-pruebas.html">Pruebas</a><a class="pill" href="aprender-apps-web-reales.html">Apps web reales</a></nav>
+</section></main>
+<footer><div class="wrap"><p>CódigoVivo — gratis, sin cuenta, en español e inglés.</p></div></footer>
+</body></html>

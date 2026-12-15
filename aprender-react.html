@@ -34,6 +34,7 @@
 <h4>Para qué se usa en la vida real</h4><p>Botones, chats, dashboards y tiendas.</p>
 <h4>Error común</h4><div class="err">Un componente Dios de 900 líneas.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Si tiene nombre propio, es componente.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Props</h2><div class="codebox"><pre>function Precio({valor}){return &lt;b&gt;{valor} €&lt;/b&gt;}
@@ -43,6 +44,7 @@
 <h4>Para qué se usa en la vida real</h4><p>Reutilizar tarjetas con datos distintos.</p>
 <h4>Error común</h4><div class="err">Intentar cambiar una prop.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Props bajan; nunca se editan abajo.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>useState</h2><div class="codebox"><pre>const [n,setN]=useState(0);
@@ -52,6 +54,7 @@
 <h4>Para qué se usa en la vida real</h4><p>Contadores, formularios, chats y carritos.</p>
 <h4>Error común</h4><div class="err">Cambiar n++ sin setN.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Valor + su control remoto: [n, setN].</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Eventos y actualizaciones</h2><div class="codebox"><pre>setN(n=&gt;n+1); // seguro si hay varias seguidas</pre></div>
@@ -60,6 +63,7 @@
 <h4>Para qué se usa en la vida real</h4><p>Clics rápidos, temporizadores y juegos.</p>
 <h4>Error común</h4><div class="err">Tres setN(n+1) que suman uno.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Si depende de antes, usa función.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Subir el estado</h2><div class="codebox"><pre>// el buscador y la lista comparten &#39;texto&#39;:
@@ -69,6 +73,7 @@
 <h4>Para qué se usa en la vida real</h4><p>Buscador con lista, pestañas y formularios por pasos.</p>
 <h4>Error común</h4><div class="err">Sincronizar hermanos con efectos que se persiguen.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>¿Quiénes lo leen? Su padre común lo guarda.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Estado con arrays y objetos</h2><div class="codebox"><pre>setItems(xs=&gt;[...xs,nuevo]);
@@ -78,6 +83,7 @@ setUser(u=&gt;({...u,nombre:&#39;Ana&#39;}));</pre></div>
 <h4>Para qué se usa en la vida real</h4><p>Listas de tareas, chats y perfiles.</p>
 <h4>Error común</h4><div class="err">items.push(x) y esperar repintado.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Spread = fotocopia con tu cambio.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Formularios controlados</h2><div class="codebox"><pre>&lt;input value={texto} onChange={e=&gt;setTexto(e.target.value)} /&gt;</pre></div>
@@ -86,6 +92,7 @@ setUser(u=&gt;({...u,nombre:&#39;Ana&#39;}));</pre></div>
 <h4>Para qué se usa en la vida real</h4><p>Login, buscadores y editores.</p>
 <h4>Error común</h4><div class="err">value sin onChange: campo congelado.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>value y onChange siempre en pareja.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>useEffect</h2><div class="codebox"><pre>useEffect(()=&gt;{ cargar(id); },[id]);</pre></div>
@@ -94,6 +101,7 @@ setUser(u=&gt;({...u,nombre:&#39;Ana&#39;}));</pre></div>
 <h4>Para qué se usa en la vida real</h4><p>Cargar datos y escuchar Realtime.</p>
 <h4>Error común</h4><div class="err">Efectos para calcular lo que ya sabes.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>¿Exterior? Efecto. ¿Cálculo? Directo.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Datos, carga y error</h2><div class="codebox"><pre>if(cargando) return &lt;p&gt;Cargando…&lt;/p&gt;;
@@ -103,6 +111,7 @@ if(error) return &lt;p&gt;{error}&lt;/p&gt;;</pre></div>
 <h4>Para qué se usa en la vida real</h4><p>Toda app con API o Supabase.</p>
 <h4>Error común</h4><div class="err">Pantalla blanca mientras carga.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Cargando, error, datos: el trío de la red.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Estado derivado, no duplicado</h2><div class="codebox"><pre>const visibles=cursos.filter(c=&gt;c.titulo.includes(texto));
@@ -112,6 +121,7 @@ if(error) return &lt;p&gt;{error}&lt;/p&gt;;</pre></div>
 <h4>Para qué se usa en la vida real</h4><p>Filtros, totales, nombres completos y validaciones.</p>
 <h4>Error común</h4><div class="err">Un useEffect que copia props a estado en cada cambio.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Si se puede calcular, no se guarda.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>useRef y el DOM</h2><div class="codebox"><pre>const entrada=useRef(null);
@@ -121,6 +131,7 @@ if(error) return &lt;p&gt;{error}&lt;/p&gt;;</pre></div>
 <h4>Para qué se usa en la vida real</h4><p>Enfocar, medir, desplazar y guardar ids de intervalo.</p>
 <h4>Error común</h4><div class="err">Guardar en un ref lo que la pantalla debe mostrar.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Se pinta, estado; solo se recuerda, ref.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>key para reiniciar estado</h2><div class="codebox"><pre>&lt;Formulario key={usuarioId} usuario={usuario}/&gt;</pre></div>
@@ -129,6 +140,7 @@ if(error) return &lt;p&gt;{error}&lt;/p&gt;;</pre></div>
 <h4>Para qué se usa en la vida real</h4><p>Cambiar de usuario, de documento o reiniciar un juego.</p>
 <h4>Error común</h4><div class="err">Limpiar diez estados a mano en un efecto.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Otra identidad, otra key.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Context</h2><div class="codebox"><pre>const Tema=createContext(&#39;oscuro&#39;);
@@ -138,6 +150,7 @@ const tema=useContext(Tema);</pre></div>
 <h4>Para qué se usa en la vida real</h4><p>Tema, idioma y sesión.</p>
 <h4>Error común</h4><div class="err">Context para cada variable pequeña.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Global de verdad: tema, idioma, usuario.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>useReducer</h2><div class="codebox"><pre>dispatch({type:&#39;sumar&#39;,id});
@@ -147,6 +160,7 @@ function reducer(estado,accion){ switch(accion.type){…} }</pre></div>
 <h4>Para qué se usa en la vida real</h4><p>Carritos, juegos y formularios grandes.</p>
 <h4>Error común</h4><div class="err">Reducer que muta el estado.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Muchas acciones relacionadas = reducer.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Rendimiento y memo</h2><div class="codebox"><pre>const total=useMemo(()=&gt;sumar(items),[items]);</pre></div>
@@ -155,6 +169,7 @@ function reducer(estado,accion){ switch(accion.type){…} }</pre></div>
 <h4>Para qué se usa en la vida real</h4><p>Listas enormes y gráficos.</p>
 <h4>Error común</h4><div class="err">Memoizar todo sin medir.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Mide primero; optimiza el cuello real.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Arquitectura y rutas</h2><div class="codebox"><pre>src/pages  src/components  src/lib
@@ -164,6 +179,7 @@ function reducer(estado,accion){ switch(accion.type){…} }</pre></div>
 <h4>Para qué se usa en la vida real</h4><p>Apps que pasan de juguete a producto.</p>
 <h4>Error común</h4><div class="err">Toda la lógica dentro de App.jsx.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Página orquesta, componente pinta, lib calcula.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Hooks propios</h2><div class="codebox"><pre>function useLocal(clave,inicial){const [v,setV]=useState(()=&gt;leer(clave,inicial));
@@ -173,6 +189,7 @@ function reducer(estado,accion){ switch(accion.type){…} }</pre></div>
 <h4>Para qué se usa en la vida real</h4><p>Datos locales, media queries, formularios y peticiones.</p>
 <h4>Error común</h4><div class="err">Llamar hooks en condiciones o dentro de bucles.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Misma lógica dos veces, hook propio.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>lazy y Suspense</h2><div class="codebox"><pre>const Panel=lazy(()=&gt;import(&#39;./Panel.jsx&#39;));
@@ -182,6 +199,7 @@ function reducer(estado,accion){ switch(accion.type){…} }</pre></div>
 <h4>Para qué se usa en la vida real</h4><p>Rutas, editores, gráficas y paneles de administración.</p>
 <h4>Error común</h4><div class="err">Partir en pedazos tan pequeños que mandan las peticiones.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Pesado y tardío, lazy con fallback honesto.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Límites de error</h2><div class="codebox"><pre>&lt;LimiteDeError fallback={&lt;p&gt;Algo falló aquí&lt;/p&gt;}&gt;
@@ -192,6 +210,7 @@ function reducer(estado,accion){ switch(accion.type){…} }</pre></div>
 <h4>Para qué se usa en la vida real</h4><p>Gráficas, widgets externos y secciones independientes.</p>
 <h4>Error común</h4><div class="err">Esperar que atrape errores de eventos o de fetch solo.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Falla la pieza, no la página.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Probar componentes</h2><div class="codebox"><pre>// pintar, buscar por rol, teclear, afirmar lo visible:
@@ -201,9 +220,10 @@ function reducer(estado,accion){ switch(accion.type){…} }</pre></div>
 <h4>Para qué se usa en la vida real</h4><p>Formularios, estados de error y flujos que no deben romperse.</p>
 <h4>Error común</h4><div class="err">Afirmar clases internas que cambian con cada rediseño.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Busca por rol; afirma lo que se ve.</b></div>
+
 </article>
 <h2>Sigue aprendiendo</h2>
-<nav class="row"><a class="pill" href="aprender-html.html">HTML</a><a class="pill" href="aprender-css.html">CSS</a><a class="pill" href="aprender-javascript.html">JavaScript</a><a class="pill" href="aprender-json.html">JSON · .json</a><a class="pill" href="aprender-jsx.html">JSX</a><a class="pill" href="aprender-xml.html">XML</a><a class="pill" href="aprender-mjs.html">.mjs</a><a class="pill" href="aprender-supabase.html">Supabase</a><a class="pill" href="aprender-git-github.html">Git · GitHub</a><a class="pill" href="aprender-brevo.html">Brevo</a></nav>
+<nav class="row"><a class="pill" href="aprender-html.html">HTML</a><a class="pill" href="aprender-css.html">CSS</a><a class="pill" href="aprender-javascript.html">JavaScript</a><a class="pill" href="aprender-json.html">JSON · .json</a><a class="pill" href="aprender-jsx.html">JSX</a><a class="pill" href="aprender-xml.html">XML</a><a class="pill" href="aprender-mjs.html">.mjs</a><a class="pill" href="aprender-supabase.html">Supabase</a><a class="pill" href="aprender-git-github.html">Git · GitHub</a><a class="pill" href="aprender-brevo.html">Brevo</a><a class="pill" href="aprender-typescript.html">TypeScript</a><a class="pill" href="aprender-herramientas-produccion.html">Herramientas · Producción</a><a class="pill" href="aprender-http-apis-seguridad.html">HTTP · APIs · Seguridad</a><a class="pill" href="aprender-sql.html">SQL profundo</a><a class="pill" href="aprender-pruebas.html">Pruebas</a><a class="pill" href="aprender-algoritmos.html">Algoritmos</a><a class="pill" href="aprender-apps-web-reales.html">Apps web reales</a></nav>
 </section></main>
 <footer><div class="wrap"><p>CódigoVivo — gratis, sin cuenta, en español e inglés.</p></div></footer>
 </body></html>

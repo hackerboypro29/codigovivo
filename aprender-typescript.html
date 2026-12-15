@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aprende TypeScript desde cero — lecciones, prácticas y editor en vivo | CódigoVivo</title>
+<meta name="description" content="Tipos, interfaces, uniones, genéricos y React tipado para cazar errores antes de correr. 12 lecciones con el porqué de cada patrón y 144 prácticas con explicación al instante. Gratis y sin cuenta.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/aprender-typescript.html">
+<link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-typescript.html">
+<link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-typescript.html">
+<link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-typescript.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Aprende TypeScript desde cero — lecciones, prácticas y editor en vivo | CódigoVivo">
+<meta property="og:description" content="Tipos, interfaces, uniones, genéricos y React tipado para cazar errores antes de correr. 12 lecciones con el porqué de cada patrón y 144 prácticas con explicación al instante. Gratis y sin cuenta."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/aprender-typescript.html">
+<meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Aprende TypeScript desde cero — lecciones, prácticas y editor en vivo | CódigoVivo","description":"Tipos, interfaces, uniones, genéricos y React tipado para cazar errores antes de correr. 12 lecciones con el porqué de cada patrón y 144 prácticas con explicación al instante. Gratis y sin cuenta.","url":"https://hackerboypro29.github.io/codigovivo/aprender-typescript.html","inLanguage":"es","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+</head>
+<body><header class="top"><div class="wrap topin"><a class="logo" href="./"><img src="./assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
+<nav class="main" style="display:flex"><a href="./#aprender/ts">Aprender</a><a href="./#practicas/ts">Prácticas</a><a href="./#editor">Editor en vivo</a><a href="https://hackerboypro29.github.io/codigovivo/en/learn-typescript.html">EN</a></nav></div></header>
+<main class="wrap"><section class="block">
+<span class="eyebrow"><span class="dot"></span>12 lecciones · 144 prácticas</span>
+<h1>Aprende <span class="grad">TypeScript</span> entendiendo el porqué</h1>
+<p class="lead">Tipos, interfaces, uniones, genéricos y React tipado para cazar errores antes de correr.</p>
+<div class="cta"><a class="btn" href="./#aprender/ts">Empezar las lecciones</a>
+<a class="btn ghost" href="./#practicas/ts">Practicar ahora</a>
+<a class="btn ghost" href="./#editor">Editor con vista previa en vivo</a></div>
+<h2 style="margin-top:2.5rem">La ruta</h2><p>1) Tipos e inferencia. 2) Objetos, uniones y estrechamiento. 3) Genéricos y utilidades. 4) React, APIs y strict.</p>
+<h2>Patrones que se repiten</h2><ul><li>Tipa las fronteras: entradas, salidas y datos externos.</li><li>Deja que infiera lo obvio; escribe lo que importa.</li><li>unknown obliga a comprobar; any apaga la ayuda.</li></ul>
+<article class="card detail" style="margin:1rem 0">
+<h2>Tipos básicos e inferencia</h2><div class="codebox"><pre>const precio = 19.99; // number
+let nombre: string = &#39;Ana&#39;;
+const activo: boolean = true;</pre></div>
+<h4>Qué es</h4><p>Anotas string, number y boolean; lo demás se infiere.</p>
+<h4>Por qué funciona así</h4><p>El compilador sigue cada valor y avisa si cambia de clase.</p>
+<h4>Para qué se usa en la vida real</h4><p>Precios, nombres y banderas sin sorpresas.</p>
+<h4>Error común</h4><div class="err">Anotar todo hasta que el código no se lee.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Infiere lo obvio, anota la frontera.</b></div>
+<h4>Paso a paso</h4><ol><li>Declara sin tipo y mira qué infirió el editor</li><li>Anota solo parámetros y retornos públicos</li><li>Rompe un tipo a propósito y lee el error entero</li></ol><h4>Reto de comprobación</h4><p>Tipa tres constantes y predice qué asignación fallará antes de guardar.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Funciones tipadas</h2><div class="codebox"><pre>function total(precio: number, n: number): number {
+  return precio * n;
+}</pre></div>
+<h4>Qué es</h4><p>Parámetros y retorno con contrato.</p>
+<h4>Por qué funciona así</h4><p>Quien llama y quien responde firman lo mismo.</p>
+<h4>Para qué se usa en la vida real</h4><p>Librerías y utilidades que no mienten.</p>
+<h4>Error común</h4><div class="err">Olvidar el retorno y devolver undefined en una rama.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Entra esto, sale aquello.</b></div>
+<h4>Paso a paso</h4><ol><li>Escribe la firma antes que el cuerpo</li><li>Implementa hasta que el compilador calle</li><li>Llama con un dato malo y confirma el aviso</li></ol><h4>Reto de comprobación</h4><p>Convierte una función JS tuya y anota solo su firma.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Objetos, interfaces y alias</h2><div class="codebox"><pre>interface Usuario { id: string; nombre: string; foto?: string }
+type Id = string;</pre></div>
+<h4>Qué es</h4><p>La forma de un objeto, con opcionales marcados.</p>
+<h4>Por qué funciona así</h4><p>Si falta un campo o sobra uno, avisa al escribir.</p>
+<h4>Para qué se usa en la vida real</h4><p>Usuarios, productos y respuestas de API.</p>
+<h4>Error común</h4><div class="err">Hacer todo opcional para que nada falle.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>? significa puede no venir: trátalo.</b></div>
+<h4>Paso a paso</h4><ol><li>Lista los campos reales de tu dato</li><li>Marca opcionales solo los que de verdad faltan</li><li>Usa el tipo en dos sitios y renombra un campo</li></ol><h4>Reto de comprobación</h4><p>Modela un producto y deja que el renombre te enseñe cada uso.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Arrays, tuplas y readonly</h2><div class="codebox"><pre>const notas: number[] = [9, 8];
+const punto: [number, number] = [4, 2];
+const ids: readonly string[] = [&#39;a&#39;];</pre></div>
+<h4>Qué es</h4><p>Listas de una clase, pares fijos y listas que no mutan.</p>
+<h4>Por qué funciona así</h4><p>La tupla sabe qué hay en cada posición.</p>
+<h4>Para qué se usa en la vida real</h4><p>Coordenadas, notas y configuración intocable.</p>
+<h4>Error común</h4><div class="err">Usar any[] y perder todo lo de dentro.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>[] muchos iguales; [a,b] posiciones con nombre.</b></div>
+<h4>Paso a paso</h4><ol><li>Tipa la lista por su elemento</li><li>Usa tupla cuando la posición significa algo</li><li>Pon readonly en lo que nadie debe mutar</li></ol><h4>Reto de comprobación</h4><p>Tipa una lista de cursos y un par [latitud, longitud].</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Uniones y literales</h2><div class="codebox"><pre>type Estado = &#39;carga&#39; | &#39;listo&#39; | &#39;error&#39;;
+let e: Estado = &#39;carga&#39;;</pre></div>
+<h4>Qué es</h4><p>Un valor que es una de pocas opciones exactas.</p>
+<h4>Por qué funciona así</h4><p>Un typo en un estado deja de compilar.</p>
+<h4>Para qué se usa en la vida real</h4><p>Estados de pantalla, roles y temas.</p>
+<h4>Error común</h4><div class="err">Usar string libre para estados conocidos.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Si las opciones se cuentan, es unión.</b></div>
+<h4>Paso a paso</h4><ol><li>Enumera los estados reales</li><li>Úsalos en un switch completo</li><li>Añade un estado y sigue los errores</li></ol><h4>Reto de comprobación</h4><p>Modela carga/error/listo y añade &#39;vacío&#39; viendo qué se rompe.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Estrechar tipos</h2><div class="codebox"><pre>if (typeof x === &#39;string&#39;) x.toUpperCase();
+if (&#39;precio&#39; in item) item.precio;</pre></div>
+<h4>Qué es</h4><p>Comprobar en runtime para que el tipo se achique.</p>
+<h4>Por qué funciona así</h4><p>El compilador entiende typeof, in e igualdad.</p>
+<h4>Para qué se usa en la vida real</h4><p>Datos mixtos y uniones con etiqueta.</p>
+<h4>Error común</h4><div class="err">Forzar con as en vez de comprobar.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Comprueba, y el tipo obedece.</b></div>
+<h4>Paso a paso</h4><ol><li>Recibe la unión tal cual</li><li>Estrecha con una comprobación real</li><li>Usa cada rama con su tipo ya seguro</li></ol><h4>Reto de comprobación</h4><p>Estrecha string | number sin un solo as.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>unknown, any y never</h2><div class="codebox"><pre>function leer(x: unknown) {
+  if (typeof x === &#39;string&#39;) return x.trim();
+  throw new Error(&#39;texto esperado&#39;);
+}</pre></div>
+<h4>Qué es</h4><p>unknown exige comprobar; any apaga; never es imposible.</p>
+<h4>Por qué funciona así</h4><p>Lo externo llega sin garantías y hay que ganárselas.</p>
+<h4>Para qué se usa en la vida real</h4><p>JSON, localStorage y errores capturados.</p>
+<h4>Error común</h4><div class="err">any en la frontera de la API.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>unknown pregunta; any finge.</b></div>
+<h4>Paso a paso</h4><ol><li>Tipa lo externo como unknown</li><li>Valida forma y tipos</li><li>Devuelve ya tu tipo limpio</li></ol><h4>Reto de comprobación</h4><p>Lee un JSON como unknown y valídalo a mano.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Genéricos</h2><div class="codebox"><pre>function primero&lt;T&gt;(xs: T[]): T | undefined {
+  return xs[0];
+}</pre></div>
+<h4>Qué es</h4><p>Un tipo que se decide al usar, sin perderlo.</p>
+<h4>Por qué funciona así</h4><p>T conecta entrada y salida.</p>
+<h4>Para qué se usa en la vida real</h4><p>Listas, respuestas y hooks reutilizables.</p>
+<h4>Error común</h4><div class="err">Genéricos decorativos que nada conectan.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>T es una promesa entre dos sitios.</b></div>
+<h4>Paso a paso</h4><ol><li>Escribe la versión de un solo tipo</li><li>Sustituye ese tipo por T donde se conecta</li><li>Pruébala con dos tipos distintos</li></ol><h4>Reto de comprobación</h4><p>Haz ultimo&lt;T&gt; y comprueba que conserva el tipo.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Partial, Pick, Omit y Record</h2><div class="codebox"><pre>type Parche = Partial&lt;Usuario&gt;;
+type Publico = Omit&lt;Usuario, &#39;correo&#39;&gt;;
+type Precios = Record&lt;string, number&gt;;</pre></div>
+<h4>Qué es</h4><p>Tipos nuevos derivados de uno que ya existe.</p>
+<h4>Por qué funciona así</h4><p>Una sola fuente: si cambia, cambian los derivados.</p>
+<h4>Para qué se usa en la vida real</h4><p>Actualizaciones, vistas públicas y diccionarios.</p>
+<h4>Error común</h4><div class="err">Copiar la interfaz a mano en tres sitios.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Deriva, no dupliques.</b></div>
+<h4>Paso a paso</h4><ol><li>Parte del tipo completo</li><li>Quita o afloja con utilidades</li><li>Nombra el resultado por su uso</li></ol><h4>Reto de comprobación</h4><p>Crea el tipo público de un usuario sin su correo.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>React con TypeScript</h2><div class="codebox"><pre>function Tarjeta({ titulo }: { titulo: string }) {
+  const [n, setN] = useState&lt;number&gt;(0);
+  return &lt;button onClick={() =&gt; setN(n + 1)}&gt;{titulo} {n}&lt;/button&gt;;
+}</pre></div>
+<h4>Qué es</h4><p>Props, estado y eventos con contrato.</p>
+<h4>Por qué funciona así</h4><p>Usar mal un componente falla al escribir.</p>
+<h4>Para qué se usa en la vida real</h4><p>Componentes que otros pueden usar sin adivinar.</p>
+<h4>Error común</h4><div class="err">Props como any y eventos sin tipo.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Props son la API del componente.</b></div>
+<h4>Paso a paso</h4><ol><li>Tipa las props primero</li><li>Deja que useState infiera o dale el tipo</li><li>Usa el componente mal y lee el aviso</li></ol><h4>Reto de comprobación</h4><p>Tipa un componente con children y un onClick.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>APIs: tipo no es validación</h2><div class="codebox"><pre>const crudo: unknown = await res.json();
+const usuario = validarUsuario(crudo); // lanza si no cumple</pre></div>
+<h4>Qué es</h4><p>El tipo promete; la validación comprueba lo que llegó.</p>
+<h4>Por qué funciona así</h4><p>Los tipos se borran al compilar; el servidor puede cambiar.</p>
+<h4>Para qué se usa en la vida real</h4><p>Toda API, archivo y almacenamiento.</p>
+<h4>Error común</h4><div class="err">as Usuario sobre JSON sin mirar.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Frontera: unknown, valida, tipo limpio.</b></div>
+<h4>Paso a paso</h4><ol><li>Recibe unknown</li><li>Valida campos y tipos en runtime</li><li>Trabaja ya con el tipo seguro</li></ol><h4>Reto de comprobación</h4><p>Valida una respuesta y prueba con un campo roto.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>strict y tsconfig</h2><div class="codebox"><pre>{ &quot;compilerOptions&quot;: { &quot;strict&quot;: true, &quot;noUncheckedIndexedAccess&quot;: true } }</pre></div>
+<h4>Qué es</h4><p>Las reglas duras que hacen útil a TypeScript.</p>
+<h4>Por qué funciona así</h4><p>null, undefined e índices dejan de esconderse.</p>
+<h4>Para qué se usa en la vida real</h4><p>Proyectos reales desde el día uno.</p>
+<h4>Error común</h4><div class="err">Apagar strict al primer error.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Strict temprano duele menos.</b></div>
+<h4>Paso a paso</h4><ol><li>Activa strict en un proyecto nuevo</li><li>Arregla errores por archivo, sin any</li><li>Deja tsc --noEmit en CI</li></ol><h4>Reto de comprobación</h4><p>Activa strict y cuenta qué errores reales encontró.</p>
+</article>
+<h2>Sigue aprendiendo</h2>
+<nav class="row"><a class="pill" href="aprender-html.html">HTML</a><a class="pill" href="aprender-css.html">CSS</a><a class="pill" href="aprender-javascript.html">JavaScript</a><a class="pill" href="aprender-json.html">JSON · .json</a><a class="pill" href="aprender-jsx.html">JSX</a><a class="pill" href="aprender-react.html">React</a><a class="pill" href="aprender-xml.html">XML</a><a class="pill" href="aprender-mjs.html">.mjs</a><a class="pill" href="aprender-supabase.html">Supabase</a><a class="pill" href="aprender-git-github.html">Git · GitHub</a><a class="pill" href="aprender-brevo.html">Brevo</a><a class="pill" href="aprender-herramientas-produccion.html">Herramientas · Producción</a><a class="pill" href="aprender-http-apis-seguridad.html">HTTP · APIs · Seguridad</a><a class="pill" href="aprender-sql.html">SQL profundo</a><a class="pill" href="aprender-pruebas.html">Pruebas</a><a class="pill" href="aprender-algoritmos.html">Algoritmos</a><a class="pill" href="aprender-apps-web-reales.html">Apps web reales</a></nav>
+</section></main>
+<footer><div class="wrap"><p>CódigoVivo — gratis, sin cuenta, en español e inglés.</p></div></footer>
+</body></html>

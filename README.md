@@ -2,15 +2,18 @@
 
 **En vivo / Live:** https://hackerboypro29.github.io/codigovivo/ · [English](https://hackerboypro29.github.io/codigovivo/en/)
 
-Aprende **HTML, CSS, JavaScript, JSON, JSX, React, XML, .mjs, Supabase, Git/GitHub y Brevo** en español e inglés,
+Aprende **HTML, CSS, JavaScript, JSON, JSX, React, XML, .mjs, Supabase, Git/GitHub, Brevo, TypeScript, herramientas y producción, HTTP/APIs y seguridad, SQL profundo, pruebas, algoritmos y apps web reales** en español e inglés,
 entendiendo por qué funciona cada patrón. Gratis, sin cuenta y sin claves.
 
 ## Qué trae
 
-- **220 lecciones** (20 por ruta en 11 rutas, de principiante a avanzado). Cada concepto explica
+- **300 lecciones en 18 rutas** (las 11 originales con 20 cada una, más 80 nuevas: TypeScript 12,
+  herramientas/producción 12, HTTP/APIs/seguridad 12, SQL profundo 12, pruebas 10, algoritmos 10
+  y apps web reales 12). Las 80 nuevas añaden **paso a paso y reto de comprobación** en los dos
+  idiomas; las anteriores conservan su formato corto y no fueron reescritas. Cada concepto explica
   qué es, **por qué funciona así**, para qué se usa en aplicaciones reales, el error
   común y una **forma rápida de aprenderlo** propia de ese concepto.
-- **11.952 prácticas y preguntas de examen** contadas por el propio motor
+- **12.912 prácticas y preguntas de examen** contadas por el propio motor
   (`assets/data.js`, verificado en `tests/run.mjs`): opción múltiple, completar código,
   detectar el error, predecir el resultado, ordenar pasos, escribir código con
   comprobación, verdadero/falso, relacionar concepto-uso, depurar casos, elegir el
@@ -33,10 +36,14 @@ entendiendo por qué funciona cada patrón. Gratis, sin cuenta y sin claves.
   (sin ejecutar Node), simulador Git en memoria y constructor de payloads Brevo
   sin enviar correo ni pedir llaves. Los secretos de Brevo van solo en servidor,
   variables de entorno o GitHub Secrets; SMTP con puerto 587 y sender verificado.
-- **Ruta rápida**: plan original de 10 etapas, patrones, «si ves X, piensa Y»,
-  **38 proyectos pequeños** y chuletas para las 11 rutas.
+- **Ruta rápida**: plan original de 14 etapas, patrones, «si ves X, piensa Y»,
+  **63 proyectos** (59 pequeños y **4 proyectos guiados completos** de preparación a despliegue:
+  React+TypeScript+Supabase, API segura, chat en tiempo real y producto probado) y chuletas
+  para las 18 rutas.
 - Conteo por ruta: HTML 1.114 · CSS 1.592 · JavaScript 2.224 · JSON 660 · JSX 1.118 ·
-  React 1.080 · XML 680 · .mjs 710 · Supabase 1.356 · Git/GitHub 746 · Brevo 672.
+  React 1.080 · XML 680 · .mjs 710 · Supabase 1.356 · Git/GitHub 746 · Brevo 672 ·
+  TypeScript 144 · herramientas 144 · seguridad 144 · SQL 144 · pruebas 120 ·
+  algoritmos 120 · apps reales 144. **38 páginas SEO** ES/EN en el sitemap.
 - **Bilingüe completo ES/EN** sin servicio externo de traducción, tema oscuro por
   defecto con modo claro, responsive y accesible.
 

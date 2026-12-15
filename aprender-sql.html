@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aprende SQL profundo desde cero — lecciones, prácticas y editor en vivo | CódigoVivo</title>
+<meta name="description" content="Diseño y normalización, joins, CTE, ventanas, transacciones, índices con EXPLAIN y migraciones. 12 lecciones con el porqué de cada patrón y 144 prácticas con explicación al instante. Gratis y sin cuenta.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/aprender-sql.html">
+<link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-sql.html">
+<link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-sql.html">
+<link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-sql.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Aprende SQL profundo desde cero — lecciones, prácticas y editor en vivo | CódigoVivo">
+<meta property="og:description" content="Diseño y normalización, joins, CTE, ventanas, transacciones, índices con EXPLAIN y migraciones. 12 lecciones con el porqué de cada patrón y 144 prácticas con explicación al instante. Gratis y sin cuenta."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/aprender-sql.html">
+<meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Aprende SQL profundo desde cero — lecciones, prácticas y editor en vivo | CódigoVivo","description":"Diseño y normalización, joins, CTE, ventanas, transacciones, índices con EXPLAIN y migraciones. 12 lecciones con el porqué de cada patrón y 144 prácticas con explicación al instante. Gratis y sin cuenta.","url":"https://hackerboypro29.github.io/codigovivo/aprender-sql.html","inLanguage":"es","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+</head>
+<body><header class="top"><div class="wrap topin"><a class="logo" href="./"><img src="./assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
+<nav class="main" style="display:flex"><a href="./#aprender/sql">Aprender</a><a href="./#practicas/sql">Prácticas</a><a href="./#editor">Editor en vivo</a><a href="https://hackerboypro29.github.io/codigovivo/en/learn-sql.html">EN</a></nav></div></header>
+<main class="wrap"><section class="block">
+<span class="eyebrow"><span class="dot"></span>12 lecciones · 144 prácticas</span>
+<h1>Aprende <span class="grad">SQL profundo</span> entendiendo el porqué</h1>
+<p class="lead">Diseño y normalización, joins, CTE, ventanas, transacciones, índices con EXPLAIN y migraciones.</p>
+<div class="cta"><a class="btn" href="./#aprender/sql">Empezar las lecciones</a>
+<a class="btn ghost" href="./#practicas/sql">Practicar ahora</a>
+<a class="btn ghost" href="./#editor">Editor con vista previa en vivo</a></div>
+<h2 style="margin-top:2.5rem">La ruta</h2><p>1) Diseño. 2) Consultas que combinan. 3) CTE y ventanas. 4) Transacciones, índices y migraciones.</p>
+<h2>Patrones que se repiten</h2><ul><li>Un hecho, un sitio: lo demás son claves.</li><li>La base defiende con restricciones, no con esperanza.</li><li>Mide con EXPLAIN antes de añadir índices.</li></ul>
+<article class="card detail" style="margin:1rem 0">
+<h2>Diseñar tablas</h2><div class="codebox"><pre>create table tareas (id uuid primary key,
+  user_id uuid references usuarios(id), titulo text not null);</pre></div>
+<h4>Qué es</h4><p>Entidades, identidad y relaciones antes que pantallas.</p>
+<h4>Por qué funciona así</h4><p>La pantalla cambia; los datos mal puestos se quedan.</p>
+<h4>Para qué se usa en la vida real</h4><p>Toda app con usuarios.</p>
+<h4>Error común</h4><div class="err">Una tabla gigante para todo.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Sustantivos son tablas; verbos, relaciones.</b></div>
+<h4>Paso a paso</h4><ol><li>Lista entidades</li><li>Da identidad a cada una</li><li>Conecta con claves</li></ol><h4>Reto de comprobación</h4><p>Diseña tu app en papel antes de crear una tabla.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Normalización práctica</h2><div class="codebox"><pre>-- el nombre del usuario vive en usuarios;
+-- tareas guarda user_id, no una copia</pre></div>
+<h4>Qué es</h4><p>Un hecho, un sitio.</p>
+<h4>Por qué funciona así</h4><p>Copias que se desincronizan son bugs con fecha.</p>
+<h4>Para qué se usa en la vida real</h4><p>Perfiles, pedidos y catálogos.</p>
+<h4>Error común</h4><div class="err">Copiar por miedo a un join.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Si cambia en dos sitios, sobra uno.</b></div>
+<h4>Paso a paso</h4><ol><li>Encuentra el dato repetido</li><li>Dale su tabla o su dueño</li><li>Deja la clave</li></ol><h4>Reto de comprobación</h4><p>Caza un dato copiado en tu esquema y normalízalo.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Restricciones que defienden</h2><div class="codebox"><pre>precio numeric check (precio &gt;= 0),
+correo text unique not null</pre></div>
+<h4>Qué es</h4><p>Reglas que la base cumple aunque la app falle.</p>
+<h4>Por qué funciona así</h4><p>Hay muchos clientes; una sola base.</p>
+<h4>Para qué se usa en la vida real</h4><p>Precios, correos únicos y estados válidos.</p>
+<h4>Error común</h4><div class="err">Validar solo en el formulario.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>La base es el último juez.</b></div>
+<h4>Paso a paso</h4><ol><li>Escribe la regla en palabras</li><li>Conviértela en restricción</li><li>Prueba a romperla</li></ol><h4>Reto de comprobación</h4><p>Añade tres restricciones y prueba a violarlas.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Joins con intención</h2><div class="codebox"><pre>select t.titulo, u.nombre from tareas t
+join usuarios u on u.id = t.user_id;</pre></div>
+<h4>Qué es</h4><p>Combinar por clave; left join conserva huérfanos.</p>
+<h4>Por qué funciona así</h4><p>El join dice qué filas sobreviven.</p>
+<h4>Para qué se usa en la vida real</h4><p>Listas con dueño, pedidos con cliente.</p>
+<h4>Error común</h4><div class="err">Join sin on: explosión de filas.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Pregunta quién puede faltar.</b></div>
+<h4>Paso a paso</h4><ol><li>Elige la tabla que manda</li><li>Une por la clave</li><li>Cuenta filas antes y después</li></ol><h4>Reto de comprobación</h4><p>Explica una fila que tu join perdió o duplicó.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>GROUP BY y HAVING</h2><div class="codebox"><pre>select user_id, count(*) n from tareas
+group by user_id having count(*) &gt; 5;</pre></div>
+<h4>Qué es</h4><p>Resumir por grupo y filtrar el resumen.</p>
+<h4>Por qué funciona así</h4><p>where filtra filas; having, grupos.</p>
+<h4>Para qué se usa en la vida real</h4><p>Paneles, rankings y totales.</p>
+<h4>Error común</h4><div class="err">having donde iba where.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Filas primero, grupos después.</b></div>
+<h4>Paso a paso</h4><ol><li>Filtra filas con where</li><li>Agrupa y resume</li><li>Filtra grupos con having</li></ol><h4>Reto de comprobación</h4><p>Haz un ranking de usuarios por tareas hechas.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Subconsultas y EXISTS</h2><div class="codebox"><pre>select * from usuarios u where exists
+  (select 1 from tareas t where t.user_id = u.id);</pre></div>
+<h4>Qué es</h4><p>Una pregunta dentro de otra.</p>
+<h4>Por qué funciona así</h4><p>exists para de buscar al primer acierto.</p>
+<h4>Para qué se usa en la vida real</h4><p>Usuarios con algo, productos sin ventas.</p>
+<h4>Error común</h4><div class="err">in con nulos que envenenan.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>¿Existe al menos uno? exists.</b></div>
+<h4>Paso a paso</h4><ol><li>Escribe la pregunta interior sola</li><li>Conéctala con la exterior</li><li>Compara con el join</li></ol><h4>Reto de comprobación</h4><p>Encuentra usuarios sin ninguna tarea.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>CTE: consultas que se leen</h2><div class="codebox"><pre>with recientes as (select * from tareas where creado &gt; now() - interval &#39;7 days&#39;)
+select count(*) from recientes;</pre></div>
+<h4>Qué es</h4><p>Pasos con nombre dentro de una consulta.</p>
+<h4>Por qué funciona así</h4><p>Se lee de arriba abajo como una historia.</p>
+<h4>Para qué se usa en la vida real</h4><p>Informes y consultas largas.</p>
+<h4>Error común</h4><div class="err">Tres subconsultas anidadas sin nombre.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Nombra cada paso.</b></div>
+<h4>Paso a paso</h4><ol><li>Parte la consulta en pasos</li><li>Nombra cada CTE por su papel</li><li>Junta al final</li></ol><h4>Reto de comprobación</h4><p>Reescribe tu consulta más fea con CTE.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Funciones de ventana</h2><div class="codebox"><pre>select titulo, row_number() over
+  (partition by user_id order by creado desc) n from tareas;</pre></div>
+<h4>Qué es</h4><p>Calcular mirando a los vecinos sin agrupar.</p>
+<h4>Por qué funciona así</h4><p>Cada fila se queda y gana su rango o acumulado.</p>
+<h4>Para qué se usa en la vida real</h4><p>Último por usuario, rankings, acumulados.</p>
+<h4>Error común</h4><div class="err">group by cuando querías las filas.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Ventana: filas intactas, cálculo extra.</b></div>
+<h4>Paso a paso</h4><ol><li>Define la partición</li><li>Ordena dentro</li><li>Elige row_number, rank o sum</li></ol><h4>Reto de comprobación</h4><p>Trae la tarea más reciente de cada usuario.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Transacciones</h2><div class="codebox"><pre>begin;
+update cuentas set saldo = saldo - 10 where id = $1;
+update cuentas set saldo = saldo + 10 where id = $2;
+commit;</pre></div>
+<h4>Qué es</h4><p>Todo o nada, aunque se caiga a mitad.</p>
+<h4>Por qué funciona así</h4><p>La base promete atomicidad; tu código no puede.</p>
+<h4>Para qué se usa en la vida real</h4><p>Dinero, inventario y reservas.</p>
+<h4>Error común</h4><div class="err">Dos escrituras sueltas con un try/catch de fe.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Juntas en la vida, juntas en transacción.</b></div>
+<h4>Paso a paso</h4><ol><li>Agrupa las escrituras</li><li>Valida dentro de la transacción</li><li>Commit o rollback, nunca mitad</li></ol><h4>Reto de comprobación</h4><p>Rompe una transferencia a mitad y mira los saldos.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Concurrencia y bloqueos</h2><div class="codebox"><pre>select * from asientos where id = $1 for update;</pre></div>
+<h4>Qué es</h4><p>Dos usuarios a la vez sin pisarse.</p>
+<h4>Por qué funciona así</h4><p>for update reserva la fila hasta el commit.</p>
+<h4>Para qué se usa en la vida real</h4><p>Asientos, stock y turnos.</p>
+<h4>Error común</h4><div class="err">Leer, pensar y escribir sin bloquear.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Si es escaso, bloquéalo.</b></div>
+<h4>Paso a paso</h4><ol><li>Encuentra el recurso escaso</li><li>Bloquéalo en la transacción</li><li>Mantenla corta</li></ol><h4>Reto de comprobación</h4><p>Simula dos compras del último asiento.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Índices y EXPLAIN</h2><div class="codebox"><pre>explain analyze select * from tareas where user_id = $1;
+create index on tareas (user_id, creado desc);</pre></div>
+<h4>Qué es</h4><p>El plan real antes que la corazonada.</p>
+<h4>Por qué funciona así</h4><p>Un índice acelera lecturas y cobra en escrituras.</p>
+<h4>Para qué se usa en la vida real</h4><p>Consultas lentas con datos reales.</p>
+<h4>Error común</h4><div class="err">Índices por si acaso en todo.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Mide, indexa, vuelve a medir.</b></div>
+<h4>Paso a paso</h4><ol><li>EXPLAIN ANALYZE con datos reales</li><li>Indexa lo que filtras y ordenas</li><li>Compara el plan</li></ol><h4>Reto de comprobación</h4><p>Arregla una consulta lenta y guarda ambos planes.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Migraciones y copias</h2><div class="codebox"><pre>-- 20261215_anade_estado.sql, en Git, probada en copia
+-- copia restaurada de prueba cada mes</pre></div>
+<h4>Qué es</h4><p>El esquema con historia y una vuelta atrás real.</p>
+<h4>Por qué funciona así</h4><p>Una copia sin restaurar es una esperanza.</p>
+<h4>Para qué se usa en la vida real</h4><p>Producción con usuarios.</p>
+<h4>Error común</h4><div class="err">Cambios a mano en el panel sin registro.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Migración en Git; copia restaurada.</b></div>
+<h4>Paso a paso</h4><ol><li>Escribe la migración</li><li>Pruébala en una copia</li><li>Restaura un respaldo de prueba</li></ol><h4>Reto de comprobación</h4><p>Restaura tu copia en otro proyecto y cuenta filas.</p>
+</article>
+<h2>Sigue aprendiendo</h2>
+<nav class="row"><a class="pill" href="aprender-html.html">HTML</a><a class="pill" href="aprender-css.html">CSS</a><a class="pill" href="aprender-javascript.html">JavaScript</a><a class="pill" href="aprender-json.html">JSON · .json</a><a class="pill" href="aprender-jsx.html">JSX</a><a class="pill" href="aprender-react.html">React</a><a class="pill" href="aprender-xml.html">XML</a><a class="pill" href="aprender-mjs.html">.mjs</a><a class="pill" href="aprender-supabase.html">Supabase</a><a class="pill" href="aprender-git-github.html">Git · GitHub</a><a class="pill" href="aprender-brevo.html">Brevo</a><a class="pill" href="aprender-typescript.html">TypeScript</a><a class="pill" href="aprender-herramientas-produccion.html">Herramientas · Producción</a><a class="pill" href="aprender-http-apis-seguridad.html">HTTP · APIs · Seguridad</a><a class="pill" href="aprender-pruebas.html">Pruebas</a><a class="pill" href="aprender-algoritmos.html">Algoritmos</a><a class="pill" href="aprender-apps-web-reales.html">Apps web reales</a></nav>
+</section></main>
+<footer><div class="wrap"><p>CódigoVivo — gratis, sin cuenta, en español e inglés.</p></div></footer>
+</body></html>

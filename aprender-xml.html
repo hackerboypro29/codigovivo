@@ -35,6 +35,7 @@
 <h4>Para qué se usa en la vida real</h4><p>Archivos de datos que otra máquina debe leer sin adivinar.</p>
 <h4>Error común</h4><div class="err">Espacios o texto antes de &lt;?xml, o dos elementos raíz.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Bien formado = una raíz, todo cerrado, todo entre comillas.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Elementos y anidamiento</h2><div class="codebox"><pre>&lt;curso&gt;
@@ -46,6 +47,7 @@
 <h4>Para qué se usa en la vida real</h4><p>Catálogos, configuración y respuestas de servicios viejos.</p>
 <h4>Error común</h4><div class="err">Cruzar etiquetas: &lt;a&gt;&lt;b&gt;&lt;/a&gt;&lt;/b&gt; nunca es válido.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Lo que abre último, cierra primero.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Atributos</h2><div class="codebox"><pre>&lt;curso id=&quot;css&quot; nivel=&quot;1&quot;&gt;CSS&lt;/curso&gt;
@@ -55,6 +57,7 @@
 <h4>Para qué se usa en la vida real</h4><p>Identificadores, idiomas, fechas y estados.</p>
 <h4>Error común</h4><div class="err">Meter listas enteras dentro de un atributo.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>¿Se repite o crece? Elemento. ¿Etiqueta corta? Atributo.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Entidades y escape</h2><div class="codebox"><pre>&lt;nota&gt;Pan &amp;amp; café: 5 &amp;lt; 10&lt;/nota&gt;
@@ -64,6 +67,7 @@
 <h4>Para qué se usa en la vida real</h4><p>Títulos con símbolos y código dentro de datos.</p>
 <h4>Error común</h4><div class="err">Pegar texto del usuario sin escapar.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>&amp;amp; primero; CDATA cuando hay mucho código.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Cuándo XML y cuándo no</h2><div class="codebox"><pre>&lt;!-- documento con orden y texto mezclado: XML --&gt;
@@ -73,6 +77,7 @@
 <h4>Para qué se usa en la vida real</h4><p>Sitemaps, feeds, SVG, libros y datos regulados.</p>
 <h4>Error común</h4><div class="err">Inventar XML nuevo para una API que todos esperan en JSON.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Documento, XML; registro, JSON.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>CDATA y comentarios</h2><div class="codebox"><pre>&lt;codigo&gt;&lt;![CDATA[if(a&lt;b &amp;&amp; c&gt;d){}]]&gt;&lt;/codigo&gt;
@@ -82,6 +87,7 @@
 <h4>Para qué se usa en la vida real</h4><p>Código incrustado, descripciones de feeds y plantillas.</p>
 <h4>Error común</h4><div class="err">Esconder datos reales en comentarios que otros ignoran.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Texto con símbolos, CDATA; nota humana, comentario.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Espacios de nombres</h2><div class="codebox"><pre>&lt;catalogo xmlns=&quot;urn:ejemplo:catalogo&quot;
@@ -92,6 +98,7 @@
 <h4>Para qué se usa en la vida real</h4><p>Sitemaps con imágenes, feeds y documentos mezclados.</p>
 <h4>Error común</h4><div class="err">Cambiar el prefijo y creer que cambió el significado.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>El URI es la identidad; el prefijo, solo el apodo.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Sitemap para buscadores</h2><div class="codebox"><pre>&lt;urlset xmlns=&quot;http://www.sitemaps.org/schemas/sitemap/0.9&quot;&gt;
@@ -103,6 +110,7 @@
 <h4>Para qué se usa en la vida real</h4><p>Sitios nuevos, muchas páginas y contenido que cambia.</p>
 <h4>Error común</h4><div class="err">URLs relativas, páginas borradas o fechas inventadas.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Solo páginas vivas, absolutas y que quieres indexar.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>RSS y Atom</h2><div class="codebox"><pre>&lt;rss version=&quot;2.0&quot;&gt;&lt;channel&gt;
@@ -114,6 +122,7 @@
 <h4>Para qué se usa en la vida real</h4><p>Blogs, podcasts y novedades de tu app.</p>
 <h4>Error común</h4><div class="err">Cambiar el guid y republicar todo como nuevo.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Canal = la publicación; item = cada entrega.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>SVG: dibujo en XML</h2><div class="codebox"><pre>&lt;svg viewBox=&quot;0 0 100 100&quot; role=&quot;img&quot; aria-label=&quot;Círculo&quot;&gt;
@@ -123,6 +132,7 @@
 <h4>Para qué se usa en la vida real</h4><p>Iconos, logos, gráficos y diagramas que CSS puede pintar.</p>
 <h4>Error común</h4><div class="err">Olvidar viewBox y pelear con la escala.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>viewBox es el lienzo; width, cuánto se ve.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>xml:lang, xml:id y xml:base</h2><div class="codebox"><pre>&lt;curso xml:lang=&quot;es&quot; xml:id=&quot;json&quot;&gt;JSON&lt;/curso&gt;</pre></div>
@@ -131,6 +141,7 @@
 <h4>Para qué se usa en la vida real</h4><p>Documentos multilingües y referencias internas estables.</p>
 <h4>Error común</h4><div class="err">Inventar idioma= cuando xml:lang ya significa eso.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Lo reservado ya viene acordado.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>GPX y KML: mapas en XML</h2><div class="codebox"><pre>&lt;trkpt lat=&quot;18.46&quot; lon=&quot;-66.10&quot;&gt;&lt;ele&gt;12&lt;/ele&gt;&lt;/trkpt&gt;</pre></div>
@@ -139,6 +150,7 @@
 <h4>Para qué se usa en la vida real</h4><p>Carreras, senderos, entregas y mapas propios.</p>
 <h4>Error común</h4><div class="err">Cambiar lat y lon de orden y aparecer en otro océano.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Latitud primero en GPX; revisa siempre el orden.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Documentos Office por dentro</h2><div class="codebox"><pre>documento.docx = ZIP con word/document.xml y sus partes</pre></div>
@@ -147,6 +159,7 @@
 <h4>Para qué se usa en la vida real</h4><p>Informes automáticos, libros y extracción de texto.</p>
 <h4>Error común</h4><div class="err">Editar el XML a mano rompiendo las relaciones del paquete.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Un docx es una maleta ZIP de XML.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Leer XML con DOMParser</h2><div class="codebox"><pre>const doc=new DOMParser().parseFromString(texto,&#39;application/xml&#39;);
@@ -157,6 +170,7 @@ const titulos=[...doc.querySelectorAll(&#39;titulo&#39;)].map(n=&gt;n.textConten
 <h4>Para qué se usa en la vida real</h4><p>Importar feeds, catálogos y archivos que sube el usuario.</p>
 <h4>Error común</h4><div class="err">No revisar parsererror: el fallo no lanza excepción.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Parsear, revisar error, consultar: en ese orden.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>XPath y consultas</h2><div class="codebox"><pre>//curso[nivel=&#39;1&#39;]/titulo
@@ -166,6 +180,7 @@ const titulos=[...doc.querySelectorAll(&#39;titulo&#39;)].map(n=&gt;n.textConten
 <h4>Para qué se usa en la vida real</h4><p>Documentos grandes, pruebas y transformaciones.</p>
 <h4>Error común</h4><div class="err">Olvidar que XPath cuenta desde 1 y que los namespaces cuentan.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>/ = hijo directo; // = donde sea; [ ] = condición.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>XSD y validación</h2><div class="codebox"><pre>&lt;xs:element name=&quot;nivel&quot;&gt;
@@ -177,6 +192,7 @@ const titulos=[...doc.querySelectorAll(&#39;titulo&#39;)].map(n=&gt;n.textConten
 <h4>Para qué se usa en la vida real</h4><p>Intercambio con bancos, gobiernos y sistemas estrictos.</p>
 <h4>Error común</h4><div class="err">Confiar en que el otro sistema siempre manda bien los datos.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Sintaxis = se puede leer; esquema = se puede creer.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Seguridad: XXE y documentos enormes</h2><div class="codebox"><pre>// En el servidor: parser sin DTD ni entidades externas
@@ -186,6 +202,7 @@ const titulos=[...doc.querySelectorAll(&#39;titulo&#39;)].map(n=&gt;n.textConten
 <h4>Para qué se usa en la vida real</h4><p>Subidas de usuario, feeds de terceros e integraciones.</p>
 <h4>Error común</h4><div class="err">Parsear XML no confiable con la configuración por defecto.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>XML ajeno = entrada hostil hasta demostrar lo contrario.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>XSLT: transformar documentos</h2><div class="codebox"><pre>&lt;xsl:template match=&quot;curso&quot;&gt;&lt;li&gt;&lt;xsl:value-of select=&quot;titulo&quot;/&gt;&lt;/li&gt;&lt;/xsl:template&gt;</pre></div>
@@ -194,6 +211,7 @@ const titulos=[...doc.querySelectorAll(&#39;titulo&#39;)].map(n=&gt;n.textConten
 <h4>Para qué se usa en la vida real</h4><p>Catálogos, informes y publicación desde una sola fuente.</p>
 <h4>Error común</h4><div class="err">Escribir un programa imperativo para una transformación declarada.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Patrón que entra, dibujo que sale.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Flujo contra árbol: SAX y DOM</h2><div class="codebox"><pre>// DOM: todo el árbol en memoria · SAX: eventos al pasar</pre></div>
@@ -202,6 +220,7 @@ const titulos=[...doc.querySelectorAll(&#39;titulo&#39;)].map(n=&gt;n.textConten
 <h4>Para qué se usa en la vida real</h4><p>Exportaciones gigantes, feeds enormes y registros.</p>
 <h4>Error común</h4><div class="err">Cargar 500 MB en DOM para contar tres etiquetas.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Pequeño, árbol; enorme, flujo.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>XQuery y colecciones</h2><div class="codebox"><pre>for $c in doc(&#39;cursos.xml&#39;)//curso
@@ -211,9 +230,10 @@ where $c/nivel = 1 return $c/titulo</pre></div>
 <h4>Para qué se usa en la vida real</h4><p>Archivos editoriales y bases de datos documentales.</p>
 <h4>Error común</h4><div class="err">Usar XPath solo para lo que pide agrupar y construir.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>XPath señala; XQuery cocina.</b></div>
+
 </article>
 <h2>Sigue aprendiendo</h2>
-<nav class="row"><a class="pill" href="aprender-html.html">HTML</a><a class="pill" href="aprender-css.html">CSS</a><a class="pill" href="aprender-javascript.html">JavaScript</a><a class="pill" href="aprender-json.html">JSON · .json</a><a class="pill" href="aprender-jsx.html">JSX</a><a class="pill" href="aprender-react.html">React</a><a class="pill" href="aprender-mjs.html">.mjs</a><a class="pill" href="aprender-supabase.html">Supabase</a><a class="pill" href="aprender-git-github.html">Git · GitHub</a><a class="pill" href="aprender-brevo.html">Brevo</a></nav>
+<nav class="row"><a class="pill" href="aprender-html.html">HTML</a><a class="pill" href="aprender-css.html">CSS</a><a class="pill" href="aprender-javascript.html">JavaScript</a><a class="pill" href="aprender-json.html">JSON · .json</a><a class="pill" href="aprender-jsx.html">JSX</a><a class="pill" href="aprender-react.html">React</a><a class="pill" href="aprender-mjs.html">.mjs</a><a class="pill" href="aprender-supabase.html">Supabase</a><a class="pill" href="aprender-git-github.html">Git · GitHub</a><a class="pill" href="aprender-brevo.html">Brevo</a><a class="pill" href="aprender-typescript.html">TypeScript</a><a class="pill" href="aprender-herramientas-produccion.html">Herramientas · Producción</a><a class="pill" href="aprender-http-apis-seguridad.html">HTTP · APIs · Seguridad</a><a class="pill" href="aprender-sql.html">SQL profundo</a><a class="pill" href="aprender-pruebas.html">Pruebas</a><a class="pill" href="aprender-algoritmos.html">Algoritmos</a><a class="pill" href="aprender-apps-web-reales.html">Apps web reales</a></nav>
 </section></main>
 <footer><div class="wrap"><p>CódigoVivo — gratis, sin cuenta, en español e inglés.</p></div></footer>
 </body></html>

@@ -35,6 +35,7 @@
 <h4>Para qué se usa en la vida real</h4><p>Confirmaciones y Auth por un lado; novedades por otro.</p>
 <h4>Error común</h4><div class="err">Meter publicidad en el correo de recuperar contraseña.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>¿Lo pidió su acción? Transaccional. ¿Lo decidiste tú? Permiso.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Remitente y dominio: SPF y DKIM</h2><div class="codebox"><pre>// En el DNS de tu dominio, los registros que Brevo te da:
@@ -46,6 +47,7 @@
 <h4>Para qué se usa en la vida real</h4><p>Salir de spam y que tu nombre se vea profesional.</p>
 <h4>Error común</h4><div class="err">Enviar desde un dominio sin verificar y culpar al contenido.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>SPF autoriza, DKIM firma, DMARC pone la regla.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>El payload de la API</h2><div class="codebox"><pre>const correo={
@@ -58,6 +60,7 @@
 <h4>Para qué se usa en la vida real</h4><p>Recibos, avisos y correos de bienvenida.</p>
 <h4>Error común</h4><div class="err">Direcciones sin validar y asunto vacío o engañoso.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Remitente verificado + dos versiones + asunto verdadero.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Fetch desde el servidor</h2><div class="codebox"><pre>// solo servidor o función backend, jamás el navegador
@@ -70,6 +73,7 @@ const r=await fetch(&#39;https://api.brevo.com/v3/smtp/email&#39;,{
 <h4>Para qué se usa en la vida real</h4><p>Funciones serverless, un servidor Node o Actions.</p>
 <h4>Error común</h4><div class="err">Pegar la llave en React porque «es un proyecto pequeño».</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Si el usuario puede ver el código, ahí no va la llave.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Asunto y preheader</h2><div class="codebox"><pre>// Asunto: Tu curso de JSON ya está listo
@@ -79,6 +83,7 @@ const r=await fetch(&#39;https://api.brevo.com/v3/smtp/email&#39;,{
 <h4>Para qué se usa en la vida real</h4><p>Bienvenidas, avisos y novedades que sí se leen.</p>
 <h4>Error común</h4><div class="err">Asuntos con gritos, emojis en fila y promesas falsas.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Asunto promete; preheader completa.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Texto plano junto al HTML</h2><div class="codebox"><pre>{subject:&#39;Hola&#39;, htmlContent:&#39;&lt;p&gt;Hola&lt;/p&gt;&#39;, textContent:&#39;Hola&#39;}</pre></div>
@@ -87,6 +92,7 @@ const r=await fetch(&#39;https://api.brevo.com/v3/smtp/email&#39;,{
 <h4>Para qué se usa en la vida real</h4><p>Accesibilidad, relojes, clientes estrictos y mejor entrega.</p>
 <h4>Error común</h4><div class="err">Mandar una imagen gigante sin una palabra de texto.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Dos versiones, mismo mensaje.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Secretos y entorno</h2><div class="codebox"><pre>if(!process.env.BREVO_API_KEY) throw new Error(&#39;Falta BREVO_API_KEY&#39;);
@@ -97,6 +103,7 @@ const r=await fetch(&#39;https://api.brevo.com/v3/smtp/email&#39;,{
 <h4>Para qué se usa en la vida real</h4><p>Desarrollo, pruebas y producción separados de verdad.</p>
 <h4>Error común</h4><div class="err">Misma llave en todo y .env subido al repo público.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Nombre en el código, valor en secretos, rotación si se ve.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Plantillas y variables</h2><div class="codebox"><pre>const correo={ to:[{ email:usuario.email }],
@@ -107,6 +114,7 @@ const r=await fetch(&#39;https://api.brevo.com/v3/smtp/email&#39;,{
 <h4>Para qué se usa en la vida real</h4><p>Bienvenidas, recibos y avisos con la misma cara.</p>
 <h4>Error común</h4><div class="err">Variables sin valor que saludan «Hola {{nombre}}».</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Plantilla para la forma; params solo para los datos.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>SMTP para Supabase Auth</h2><div class="codebox"><pre>// En Supabase Auth, SMTP propio:
@@ -118,6 +126,7 @@ const r=await fetch(&#39;https://api.brevo.com/v3/smtp/email&#39;,{
 <h4>Para qué se usa en la vida real</h4><p>Apps reales con registro, recuperación y enlaces mágicos.</p>
 <h4>Error común</h4><div class="err">Usar la llave de API donde va la credencial SMTP, o puerto equivocado.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>587 + STARTTLS + credencial SMTP solo en el panel.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Errores, reintentos e idempotencia</h2><div class="codebox"><pre>const clave=`recibo-${pedido.id}`; // la misma en cada reintento
@@ -128,6 +137,7 @@ const r=await fetch(&#39;https://api.brevo.com/v3/smtp/email&#39;,{
 <h4>Para qué se usa en la vida real</h4><p>Pagos, códigos y cualquier correo que no debe duplicarse.</p>
 <h4>Error común</h4><div class="err">Reintentar al instante y sin límite ante un 400.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Datos malos no se reintentan; red mala, con pausa y misma clave.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>HTML de correo sin lágrimas</h2><div class="codebox"><pre>&lt;table role=&quot;presentation&quot; width=&quot;100%&quot;&gt;&lt;tr&gt;&lt;td style=&quot;padding:24px;font-family:Arial&quot;&gt;Hola&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</pre></div>
@@ -136,6 +146,7 @@ const r=await fetch(&#39;https://api.brevo.com/v3/smtp/email&#39;,{
 <h4>Para qué se usa en la vida real</h4><p>Plantillas que se ven bien en Gmail, Outlook y móvil.</p>
 <h4>Error común</h4><div class="err">Pegar el CSS moderno de tu web y esperar Grid en Outlook.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Correo es 2005 con buen gusto.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Correos accesibles</h2><div class="codebox"><pre>&lt;html lang=&quot;es&quot;&gt;&lt;body&gt;&lt;h1&gt;Hola&lt;/h1&gt;&lt;img alt=&quot;Curso de JSON&quot; src=&quot;portada.png&quot;&gt;&lt;/body&gt;&lt;/html&gt;</pre></div>
@@ -144,6 +155,7 @@ const r=await fetch(&#39;https://api.brevo.com/v3/smtp/email&#39;,{
 <h4>Para qué se usa en la vida real</h4><p>Personas con lector, modo oscuro e imágenes bloqueadas.</p>
 <h4>Error común</h4><div class="err">Texto importante solo dentro de la imagen.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Si la imagen no carga, la carta se entiende igual.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Adjuntos con medida</h2><div class="codebox"><pre>{attachment:[{name:&#39;recibo.pdf&#39;, content: base64DelPdf}]}</pre></div>
@@ -152,6 +164,7 @@ const r=await fetch(&#39;https://api.brevo.com/v3/smtp/email&#39;,{
 <h4>Para qué se usa en la vida real</h4><p>Recibos, certificados e informes que la persona pidió.</p>
 <h4>Error común</h4><div class="err">Adjuntar el vídeo entero en vez de un enlace.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Pequeño y pedido, adjunto; grande, enlace.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Una llamada, muchas versiones</h2><div class="codebox"><pre>{templateId:12, messageVersions:[{to:[{email:a}],params:{nombre:&#39;Ana&#39;}},{to:[{email:b}],params:{nombre:&#39;Luis&#39;}}]}</pre></div>
@@ -160,6 +173,7 @@ const r=await fetch(&#39;https://api.brevo.com/v3/smtp/email&#39;,{
 <h4>Para qué se usa en la vida real</h4><p>Avisos a un grupo con nombre, curso o enlace propio.</p>
 <h4>Error común</h4><div class="err">Un bucle de mil llamadas sin pausa ni control de errores.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Grupo con datos propios: versiones, no bucle ciego.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Webhooks y eventos</h2><div class="codebox"><pre>// tu servidor recibe el evento, verifica su secreto y responde rápido
@@ -170,6 +184,7 @@ await guardarEvento(evento); // y el trabajo pesado, después</pre></div>
 <h4>Para qué se usa en la vida real</h4><p>Limpiar rebotes, medir y avisar si un código no llegó.</p>
 <h4>Error común</h4><div class="err">Confiar en cualquier POST sin verificar y procesar duplicados.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Verifica, guarda, responde rápido, espera duplicados.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Listas, contactos y permiso</h2><div class="codebox"><pre>// alta con doble confirmación: la persona pide y confirma
@@ -179,6 +194,7 @@ await guardarEvento(evento); // y el trabajo pesado, después</pre></div>
 <h4>Para qué se usa en la vida real</h4><p>Novedades, cursos y comunidades que quieren escucharte.</p>
 <h4>Error común</h4><div class="err">Comprar listas o suscribir a quien solo se registró.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Registro no es permiso de marketing.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Entregabilidad</h2><div class="codebox"><pre>// dominio verificado + lista limpia + volumen gradual
@@ -188,6 +204,7 @@ await guardarEvento(evento); // y el trabajo pesado, después</pre></div>
 <h4>Para qué se usa en la vida real</h4><p>Lanzamientos y apps que crecen sin quemar el dominio.</p>
 <h4>Error común</h4><div class="err">Mil correos el primer día desde un dominio recién nacido.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>La reputación se gana lento y se pierde en una campaña.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Checklist de producción</h2><div class="codebox"><pre>// □ dominio verificado (SPF/DKIM/DMARC)  □ llave solo en servidor
@@ -198,6 +215,7 @@ await guardarEvento(evento); // y el trabajo pesado, después</pre></div>
 <h4>Para qué se usa en la vida real</h4><p>Lanzar Auth, recibos o tu primera campaña con calma.</p>
 <h4>Error común</h4><div class="err">Probar solo el camino feliz con tu propio correo.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Si no lo probaste fallando, no lo probaste.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Leer las métricas</h2><div class="codebox"><pre>// entregados · abiertos · clics · rebotes · bajas · quejas</pre></div>
@@ -206,6 +224,7 @@ await guardarEvento(evento); // y el trabajo pesado, después</pre></div>
 <h4>Para qué se usa en la vida real</h4><p>Mejorar asuntos, limpiar listas y detectar un dominio en apuros.</p>
 <h4>Error común</h4><div class="err">Celebrar aperturas mientras suben las quejas.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Clics y quejas mandan; aperturas orientan.</b></div>
+
 </article>
 <article class="card detail" style="margin:1rem 0">
 <h2>Bajas y supresión</h2><div class="codebox"><pre>// rebote duro o queja → fuera de los próximos envíos, sin discutir</pre></div>
@@ -214,9 +233,10 @@ await guardarEvento(evento); // y el trabajo pesado, después</pre></div>
 <h4>Para qué se usa en la vida real</h4><p>Listas limpias, bajas honradas y envíos que llegan.</p>
 <h4>Error común</h4><div class="err">Reimportar contactos dados de baja como si fueran nuevos.</div>
 <h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Una baja es para siempre hasta que vuelvan solos.</b></div>
+
 </article>
 <h2>Sigue aprendiendo</h2>
-<nav class="row"><a class="pill" href="aprender-html.html">HTML</a><a class="pill" href="aprender-css.html">CSS</a><a class="pill" href="aprender-javascript.html">JavaScript</a><a class="pill" href="aprender-json.html">JSON · .json</a><a class="pill" href="aprender-jsx.html">JSX</a><a class="pill" href="aprender-react.html">React</a><a class="pill" href="aprender-xml.html">XML</a><a class="pill" href="aprender-mjs.html">.mjs</a><a class="pill" href="aprender-supabase.html">Supabase</a><a class="pill" href="aprender-git-github.html">Git · GitHub</a></nav>
+<nav class="row"><a class="pill" href="aprender-html.html">HTML</a><a class="pill" href="aprender-css.html">CSS</a><a class="pill" href="aprender-javascript.html">JavaScript</a><a class="pill" href="aprender-json.html">JSON · .json</a><a class="pill" href="aprender-jsx.html">JSX</a><a class="pill" href="aprender-react.html">React</a><a class="pill" href="aprender-xml.html">XML</a><a class="pill" href="aprender-mjs.html">.mjs</a><a class="pill" href="aprender-supabase.html">Supabase</a><a class="pill" href="aprender-git-github.html">Git · GitHub</a><a class="pill" href="aprender-typescript.html">TypeScript</a><a class="pill" href="aprender-herramientas-produccion.html">Herramientas · Producción</a><a class="pill" href="aprender-http-apis-seguridad.html">HTTP · APIs · Seguridad</a><a class="pill" href="aprender-sql.html">SQL profundo</a><a class="pill" href="aprender-pruebas.html">Pruebas</a><a class="pill" href="aprender-algoritmos.html">Algoritmos</a><a class="pill" href="aprender-apps-web-reales.html">Apps web reales</a></nav>
 </section></main>
 <footer><div class="wrap"><p>CódigoVivo — gratis, sin cuenta, en español e inglés.</p></div></footer>
 </body></html>

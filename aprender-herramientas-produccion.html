@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aprende Herramientas · Producción desde cero — lecciones, prácticas y editor en vivo | CódigoVivo</title>
+<meta name="description" content="Terminal y Linux, npm, Vite, entorno, lint, DevTools y builds de producción sin sorpresas. 12 lecciones con el porqué de cada patrón y 144 prácticas con explicación al instante. Gratis y sin cuenta.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/aprender-herramientas-produccion.html">
+<link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-herramientas-produccion.html">
+<link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-tools-production.html">
+<link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-herramientas-produccion.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Aprende Herramientas · Producción desde cero — lecciones, prácticas y editor en vivo | CódigoVivo">
+<meta property="og:description" content="Terminal y Linux, npm, Vite, entorno, lint, DevTools y builds de producción sin sorpresas. 12 lecciones con el porqué de cada patrón y 144 prácticas con explicación al instante. Gratis y sin cuenta."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/aprender-herramientas-produccion.html">
+<meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Aprende Herramientas · Producción desde cero — lecciones, prácticas y editor en vivo | CódigoVivo","description":"Terminal y Linux, npm, Vite, entorno, lint, DevTools y builds de producción sin sorpresas. 12 lecciones con el porqué de cada patrón y 144 prácticas con explicación al instante. Gratis y sin cuenta.","url":"https://hackerboypro29.github.io/codigovivo/aprender-herramientas-produccion.html","inLanguage":"es","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+</head>
+<body><header class="top"><div class="wrap topin"><a class="logo" href="./"><img src="./assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
+<nav class="main" style="display:flex"><a href="./#aprender/tools">Aprender</a><a href="./#practicas/tools">Prácticas</a><a href="./#editor">Editor en vivo</a><a href="https://hackerboypro29.github.io/codigovivo/en/learn-tools-production.html">EN</a></nav></div></header>
+<main class="wrap"><section class="block">
+<span class="eyebrow"><span class="dot"></span>12 lecciones · 144 prácticas</span>
+<h1>Aprende <span class="grad">Herramientas · Producción</span> entendiendo el porqué</h1>
+<p class="lead">Terminal y Linux, npm, Vite, entorno, lint, DevTools y builds de producción sin sorpresas.</p>
+<div class="cta"><a class="btn" href="./#aprender/tools">Empezar las lecciones</a>
+<a class="btn ghost" href="./#practicas/tools">Practicar ahora</a>
+<a class="btn ghost" href="./#editor">Editor con vista previa en vivo</a></div>
+<h2 style="margin-top:2.5rem">La ruta</h2><p>1) Terminal. 2) npm y Vite. 3) Entorno, lint y depurar. 4) Build, CI y despliegue.</p>
+<h2>Patrones que se repiten</h2><ul><li>Un comando, una cosa; las tuberías combinan.</li><li>El lockfile es parte del código.</li><li>Lo que empieza VITE_ llega al navegador: nunca un secreto.</li></ul>
+<article class="card detail" style="margin:1rem 0">
+<h2>Terminal y Linux básico</h2><div class="codebox"><pre>pwd
+ls -la
+cd proyecto &amp;&amp; mkdir datos</pre></div>
+<h4>Qué es</h4><p>Moverse, mirar y crear sin ratón.</p>
+<h4>Por qué funciona así</h4><p>Todo servidor y CI habla este idioma.</p>
+<h4>Para qué se usa en la vida real</h4><p>Proyectos, servidores y automatización.</p>
+<h4>Error común</h4><div class="err">Borrar sin mirar dónde estás.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>pwd antes de cualquier rm.</b></div>
+<h4>Paso a paso</h4><ol><li>Mira dónde estás con pwd</li><li>Lista con ls -la</li><li>Muévete y crea con cd y mkdir</li></ol><h4>Reto de comprobación</h4><p>Crea una carpeta de proyecto entera solo con terminal.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Archivos, tuberías y búsqueda</h2><div class="codebox"><pre>grep -rn &quot;TODO&quot; src | head -20
+cat datos.json | wc -l</pre></div>
+<h4>Qué es</h4><p>Buscar texto y encadenar comandos pequeños.</p>
+<h4>Por qué funciona así</h4><p>La salida de uno es la entrada del siguiente.</p>
+<h4>Para qué se usa en la vida real</h4><p>Logs, código grande y limpieza.</p>
+<h4>Error común</h4><div class="err">Abrir cien archivos a mano.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>grep encuentra; | combina.</b></div>
+<h4>Paso a paso</h4><ol><li>Busca con grep -rn</li><li>Recorta con head</li><li>Cuenta con wc</li></ol><h4>Reto de comprobación</h4><p>Encuentra todos los TODO de un proyecto en un comando.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Permisos y procesos</h2><div class="codebox"><pre>chmod +x script.mjs
+ps aux | grep node</pre></div>
+<h4>Qué es</h4><p>Quién puede leer, escribir y ejecutar; qué está corriendo.</p>
+<h4>Por qué funciona así</h4><p>Linux protege por dueño y permisos, no por confianza.</p>
+<h4>Para qué se usa en la vida real</h4><p>Scripts, servidores y puertos ocupados.</p>
+<h4>Error común</h4><div class="err">chmod 777 para que funcione.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>El permiso mínimo que basta.</b></div>
+<h4>Paso a paso</h4><ol><li>Mira permisos con ls -l</li><li>Da solo el permiso que falta</li><li>Revisa procesos antes de matar nada</li></ol><h4>Reto de comprobación</h4><p>Haz ejecutable un script sin abrirlo a todo el mundo.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>npm, paquetes y lockfile</h2><div class="codebox"><pre>npm install
+npm ci   # en CI: exacto del lockfile
+npm run dev</pre></div>
+<h4>Qué es</h4><p>Dependencias declaradas y versiones congeladas.</p>
+<h4>Por qué funciona así</h4><p>El lockfile hace que tu máquina y CI instalen lo mismo.</p>
+<h4>Para qué se usa en la vida real</h4><p>Todo proyecto JavaScript moderno.</p>
+<h4>Error común</h4><div class="err">Borrar el lockfile cuando algo falla.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>package.json desea; el lockfile decide.</b></div>
+<h4>Paso a paso</h4><ol><li>Instala y mira qué cambió</li><li>Guarda el lockfile en Git</li><li>Usa npm ci en CI</li></ol><h4>Reto de comprobación</h4><p>Clona tu proyecto en otra carpeta y compara instalaciones.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Vite: dev y build</h2><div class="codebox"><pre>npm create vite@latest mi-app
+npm run dev
+npm run build</pre></div>
+<h4>Qué es</h4><p>Servidor rápido al desarrollar y paquete optimizado al publicar.</p>
+<h4>Por qué funciona así</h4><p>En dev sirve módulos; en build agrupa y minifica.</p>
+<h4>Para qué se usa en la vida real</h4><p>Apps React y sitios modernos.</p>
+<h4>Error común</h4><div class="err">Probar solo en dev y publicar a ciegas.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Dev para ti; build para el mundo.</b></div>
+<h4>Paso a paso</h4><ol><li>Crea y corre en dev</li><li>Haz el build y mira dist</li><li>Sirve el build y compáralo</li></ol><h4>Reto de comprobación</h4><p>Publica localmente el build y caza una diferencia con dev.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Variables de entorno sin secretos</h2><div class="codebox"><pre>VITE_SUPABASE_URL=https://tu-proyecto.supabase.co
+# service_role y llaves privadas: solo servidor o secretos de CI</pre></div>
+<h4>Qué es</h4><p>Configuración por entorno, separada del código.</p>
+<h4>Por qué funciona así</h4><p>Lo VITE_ se incrusta en el navegador: público por diseño.</p>
+<h4>Para qué se usa en la vida real</h4><p>URLs y llaves publicables; secretos jamás ahí.</p>
+<h4>Error común</h4><div class="err">Poner una llave privada en VITE_ o en el repo.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Publicable al navegador; secreto al servidor.</b></div>
+<h4>Paso a paso</h4><ol><li>Clasifica cada valor: público o secreto</li><li>Lo público a VITE_, lo secreto al servidor</li><li>Añade .env al .gitignore</li></ol><h4>Reto de comprobación</h4><p>Audita tu .env y di qué pasaría si se publicara.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>ESLint y Prettier</h2><div class="codebox"><pre>npx eslint .
+npx prettier --check .</pre></div>
+<h4>Qué es</h4><p>Uno caza errores; el otro acaba las discusiones de formato.</p>
+<h4>Por qué funciona así</h4><p>Reglas iguales para ti, tu equipo y CI.</p>
+<h4>Para qué se usa en la vida real</h4><p>Código que se revisa sin ruido.</p>
+<h4>Error común</h4><div class="err">Desactivar reglas en vez de arreglar la causa.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Lint piensa; Prettier peina.</b></div>
+<h4>Paso a paso</h4><ol><li>Corre el lint y lee una regla</li><li>Arregla la causa, no la regla</li><li>Déjalo en CI</li></ol><h4>Reto de comprobación</h4><p>Deja lint y formato corriendo en cada cambio.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>DevTools: consola, red y elementos</h2><div class="codebox"><pre>console.table(filas);
+// Red: estado, tiempo y cuerpo de cada petición</pre></div>
+<h4>Qué es</h4><p>Ver lo que el navegador de verdad hizo.</p>
+<h4>Por qué funciona así</h4><p>El error, la petición y el CSS aplicado están ahí.</p>
+<h4>Para qué se usa en la vida real</h4><p>Páginas blancas, APIs caídas y CSS terco.</p>
+<h4>Error común</h4><div class="err">Adivinar sin abrir la consola.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Consola, red, elementos: en ese orden.</b></div>
+<h4>Paso a paso</h4><ol><li>Lee el primer error de consola</li><li>Mira la petición en Red</li><li>Comprueba el CSS aplicado</li></ol><h4>Reto de comprobación</h4><p>Rompe una petición y encuéntrala solo con DevTools.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Depurar con breakpoints</h2><div class="codebox"><pre>debugger; // o un breakpoint en la línea sospechosa</pre></div>
+<h4>Qué es</h4><p>Parar el tiempo y mirar cada valor real.</p>
+<h4>Por qué funciona así</h4><p>Ver el estado gana a imaginarlo con console.log.</p>
+<h4>Para qué se usa en la vida real</h4><p>Bugs de estado, async y bucles.</p>
+<h4>Error común</h4><div class="err">Veinte logs y ninguna hipótesis.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Hipótesis, breakpoint, evidencia.</b></div>
+<h4>Paso a paso</h4><ol><li>Escribe qué crees que pasa</li><li>Para justo antes</li><li>Compara valores con tu hipótesis</li></ol><h4>Reto de comprobación</h4><p>Resuelve un bug sin añadir ni un console.log.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Build de producción y caché</h2><div class="codebox"><pre>npm run build
+# dist/assets/app-a1b2c3.js  &lt;- hash: caché larga y segura</pre></div>
+<h4>Qué es</h4><p>Archivos con hash que el navegador puede guardar.</p>
+<h4>Por qué funciona así</h4><p>Si cambia el contenido cambia el nombre; nunca sirve viejo.</p>
+<h4>Para qué se usa en la vida real</h4><p>Despliegues rápidos y sin páginas blancas por caché.</p>
+<h4>Error común</h4><div class="err">Caché eterna sobre index.html.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>HTML fresco; assets con hash eternos.</b></div>
+<h4>Paso a paso</h4><ol><li>Haz el build y mira los hashes</li><li>Cambia algo y compara nombres</li><li>Revisa qué se cachea y cuánto</li></ol><h4>Reto de comprobación</h4><p>Explica por qué tu despliegue no puede servir JS viejo.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>CI que protege main</h2><div class="codebox"><pre>- run: npm ci
+- run: npm test
+- run: npm run build</pre></div>
+<h4>Qué es</h4><p>Cada cambio probado igual, sin tu máquina.</p>
+<h4>Por qué funciona así</h4><p>CI no tiene tu caché ni tus olvidos.</p>
+<h4>Para qué se usa en la vida real</h4><p>Equipos y proyectos que se publican solos.</p>
+<h4>Error común</h4><div class="err">Publicar aunque CI esté rojo.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Rojo no se publica.</b></div>
+<h4>Paso a paso</h4><ol><li>Instala exacto con npm ci</li><li>Corre pruebas y build</li><li>Publica solo en verde</li></ol><h4>Reto de comprobación</h4><p>Haz fallar CI a propósito y confirma que no publica.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Despliegue y vuelta atrás</h2><div class="codebox"><pre># publica el build probado; guarda el anterior
+# si algo rompe: vuelve al build bueno, luego depura</pre></div>
+<h4>Qué es</h4><p>Publicar con un camino de regreso conocido.</p>
+<h4>Por qué funciona así</h4><p>La vuelta atrás rápida gana a la reparación heroica.</p>
+<h4>Para qué se usa en la vida real</h4><p>Lanzamientos reales con usuarios.</p>
+<h4>Error común</h4><div class="err">Desplegar viernes sin forma de volver.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Primero restaura, después entiende.</b></div>
+<h4>Paso a paso</h4><ol><li>Guarda el build bueno anterior</li><li>Publica y vigila errores</li><li>Si rompe, vuelve y luego depura</li></ol><h4>Reto de comprobación</h4><p>Ensaya una vuelta atrás antes de necesitarla.</p>
+</article>
+<h2>Sigue aprendiendo</h2>
+<nav class="row"><a class="pill" href="aprender-html.html">HTML</a><a class="pill" href="aprender-css.html">CSS</a><a class="pill" href="aprender-javascript.html">JavaScript</a><a class="pill" href="aprender-json.html">JSON · .json</a><a class="pill" href="aprender-jsx.html">JSX</a><a class="pill" href="aprender-react.html">React</a><a class="pill" href="aprender-xml.html">XML</a><a class="pill" href="aprender-mjs.html">.mjs</a><a class="pill" href="aprender-supabase.html">Supabase</a><a class="pill" href="aprender-git-github.html">Git · GitHub</a><a class="pill" href="aprender-brevo.html">Brevo</a><a class="pill" href="aprender-typescript.html">TypeScript</a><a class="pill" href="aprender-http-apis-seguridad.html">HTTP · APIs · Seguridad</a><a class="pill" href="aprender-sql.html">SQL profundo</a><a class="pill" href="aprender-pruebas.html">Pruebas</a><a class="pill" href="aprender-algoritmos.html">Algoritmos</a><a class="pill" href="aprender-apps-web-reales.html">Apps web reales</a></nav>
+</section></main>
+<footer><div class="wrap"><p>CódigoVivo — gratis, sin cuenta, en español e inglés.</p></div></footer>
+</body></html>

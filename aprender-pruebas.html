@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aprende Pruebas desde cero — lecciones, prácticas y editor en vivo | CódigoVivo</title>
+<meta name="description" content="Unitarias, integración y E2E con Vitest, Testing Library, Playwright, CI y accesibilidad. 10 lecciones con el porqué de cada patrón y 120 prácticas con explicación al instante. Gratis y sin cuenta.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/aprender-pruebas.html">
+<link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-pruebas.html">
+<link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-testing.html">
+<link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-pruebas.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Aprende Pruebas desde cero — lecciones, prácticas y editor en vivo | CódigoVivo">
+<meta property="og:description" content="Unitarias, integración y E2E con Vitest, Testing Library, Playwright, CI y accesibilidad. 10 lecciones con el porqué de cada patrón y 120 prácticas con explicación al instante. Gratis y sin cuenta."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/aprender-pruebas.html">
+<meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Aprende Pruebas desde cero — lecciones, prácticas y editor en vivo | CódigoVivo","description":"Unitarias, integración y E2E con Vitest, Testing Library, Playwright, CI y accesibilidad. 10 lecciones con el porqué de cada patrón y 120 prácticas con explicación al instante. Gratis y sin cuenta.","url":"https://hackerboypro29.github.io/codigovivo/aprender-pruebas.html","inLanguage":"es","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+</head>
+<body><header class="top"><div class="wrap topin"><a class="logo" href="./"><img src="./assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
+<nav class="main" style="display:flex"><a href="./#aprender/testing">Aprender</a><a href="./#practicas/testing">Prácticas</a><a href="./#editor">Editor en vivo</a><a href="https://hackerboypro29.github.io/codigovivo/en/learn-testing.html">EN</a></nav></div></header>
+<main class="wrap"><section class="block">
+<span class="eyebrow"><span class="dot"></span>10 lecciones · 120 prácticas</span>
+<h1>Aprende <span class="grad">Pruebas</span> entendiendo el porqué</h1>
+<p class="lead">Unitarias, integración y E2E con Vitest, Testing Library, Playwright, CI y accesibilidad.</p>
+<div class="cta"><a class="btn" href="./#aprender/testing">Empezar las lecciones</a>
+<a class="btn ghost" href="./#practicas/testing">Practicar ahora</a>
+<a class="btn ghost" href="./#editor">Editor con vista previa en vivo</a></div>
+<h2 style="margin-top:2.5rem">La ruta</h2><p>1) Qué probar. 2) Unitarias y componentes. 3) E2E y dobles. 4) CI, accesibilidad y cobertura honesta.</p>
+<h2>Patrones que se repiten</h2><ul><li>Prueba comportamiento, no detalles internos.</li><li>Muchas rápidas, pocas lentas: la pirámide.</li><li>Una prueba que nunca falla no prueba nada.</li></ul>
+<article class="card detail" style="margin:1rem 0">
+<h2>Qué probar y la pirámide</h2><div class="codebox"><pre>// muchas unitarias rápidas
+// algunas de integración
+// pocas E2E del camino crítico</pre></div>
+<h4>Qué es</h4><p>Confianza donde duele, no cobertura por deporte.</p>
+<h4>Por qué funciona así</h4><p>Las rápidas se corren siempre; las lentas se saltan.</p>
+<h4>Para qué se usa en la vida real</h4><p>Decidir dónde gastar tus pruebas.</p>
+<h4>Error común</h4><div class="err">Solo E2E lentos y frágiles.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Lógica abajo, camino crítico arriba.</b></div>
+<h4>Paso a paso</h4><ol><li>Lista lo que si rompe, duele</li><li>Baja cada prueba al nivel más rápido</li><li>Deja E2E para el camino crítico</li></ol><h4>Reto de comprobación</h4><p>Dibuja la pirámide de tu app con pruebas reales.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Primera prueba unitaria</h2><div class="codebox"><pre>import { it, expect } from &#39;vitest&#39;;
+it(&#39;suma el total&#39;, () =&gt; { expect(total([2, 3])).toBe(5); });</pre></div>
+<h4>Qué es</h4><p>Una función, una promesa, un veredicto.</p>
+<h4>Por qué funciona así</h4><p>Sin red ni pantalla: milisegundos.</p>
+<h4>Para qué se usa en la vida real</h4><p>Precios, fechas y validación.</p>
+<h4>Error común</h4><div class="err">Probar que no explota y nada más.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Entrada, acción, expectativa.</b></div>
+<h4>Paso a paso</h4><ol><li>Elige una función pura</li><li>Escribe el caso feliz y el borde</li><li>Rómpela y mira el fallo</li></ol><h4>Reto de comprobación</h4><p>Prueba tu función de precios con lista vacía.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Casos borde</h2><div class="codebox"><pre>// vacío, cero, negativo, enorme, nulo, texto con espacios</pre></div>
+<h4>Qué es</h4><p>Donde viven los bugs de verdad.</p>
+<h4>Por qué funciona así</h4><p>El camino feliz ya lo probaste usando la app.</p>
+<h4>Para qué se usa en la vida real</h4><p>Formularios, dinero y fechas.</p>
+<h4>Error común</h4><div class="err">Un solo caso bonito.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Vacío, borde, abuso.</b></div>
+<h4>Paso a paso</h4><ol><li>Lista los extremos</li><li>Prueba cada uno</li><li>Añade el bug que ya te pasó</li></ol><h4>Reto de comprobación</h4><p>Escribe cinco casos borde de una función tuya.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Componentes como usuario</h2><div class="codebox"><pre>render(&lt;Login /&gt;);
+await user.type(screen.getByLabelText(&#39;Correo&#39;), &#39;a@b.co&#39;);</pre></div>
+<h4>Qué es</h4><p>Buscar por rol y etiqueta, no por clases.</p>
+<h4>Por qué funciona así</h4><p>Si el usuario no lo encuentra, la prueba tampoco.</p>
+<h4>Para qué se usa en la vida real</h4><p>Formularios y pantallas React.</p>
+<h4>Error común</h4><div class="err">Probar estado interno y clases CSS.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Rol y etiqueta, como una persona.</b></div>
+<h4>Paso a paso</h4><ol><li>Pinta el componente</li><li>Actúa como usuario</li><li>Afirma lo que se ve</li></ol><h4>Reto de comprobación</h4><p>Prueba un login sin tocar ni una clase CSS.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Mocks, fixtures y tiempo</h2><div class="codebox"><pre>const api = vi.fn().mockResolvedValue({ ok: true });
+vi.useFakeTimers();</pre></div>
+<h4>Qué es</h4><p>Controlar red y reloj para que la prueba sea determinista.</p>
+<h4>Por qué funciona así</h4><p>Lo que depende del mundo parpadea.</p>
+<h4>Para qué se usa en la vida real</h4><p>APIs, fechas y temporizadores.</p>
+<h4>Error común</h4><div class="err">Mockear lo que querías probar.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Dobla la frontera, no la lógica.</b></div>
+<h4>Paso a paso</h4><ol><li>Identifica la frontera</li><li>Dóblala con datos fijos</li><li>Congela el tiempo</li></ol><h4>Reto de comprobación</h4><p>Haz determinista una prueba que parpadeaba.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Integración con base real</h2><div class="codebox"><pre>// base de prueba desechable: esquema, RLS y consultas de verdad</pre></div>
+<h4>Qué es</h4><p>Tus piezas juntas contra SQL de verdad.</p>
+<h4>Por qué funciona así</h4><p>Un mock de la base no conoce tus restricciones.</p>
+<h4>Para qué se usa en la vida real</h4><p>RLS, migraciones y consultas.</p>
+<h4>Error común</h4><div class="err">Confiar en que el mock se parece.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>SQL real en base desechable.</b></div>
+<h4>Paso a paso</h4><ol><li>Levanta una base de prueba</li><li>Aplica migraciones</li><li>Prueba como dos usuarios</li></ol><h4>Reto de comprobación</h4><p>Prueba que otro usuario no lee tus filas.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>E2E con Playwright</h2><div class="codebox"><pre>await page.getByLabel(&#39;Correo&#39;).fill(&#39;a@b.co&#39;);
+await page.getByRole(&#39;button&#39;, { name: &#39;Entrar&#39; }).click();</pre></div>
+<h4>Qué es</h4><p>El navegador entero recorriendo el camino crítico.</p>
+<h4>Por qué funciona así</h4><p>Caza lo que ninguna pieza sola ve.</p>
+<h4>Para qué se usa en la vida real</h4><p>Registro, compra y publicación.</p>
+<h4>Error común</h4><div class="err">E2E para cada botón.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Pocos caminos, los que pagan.</b></div>
+<h4>Paso a paso</h4><ol><li>Elige el camino crítico</li><li>Busca por rol y etiqueta</li><li>Espera condiciones, no segundos</li></ol><h4>Reto de comprobación</h4><p>Automatiza registro y primera tarea.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Pruebas en CI</h2><div class="codebox"><pre>- run: npm ci
+- run: npm test
+- run: npx playwright test</pre></div>
+<h4>Qué es</h4><p>La puerta que nadie se salta.</p>
+<h4>Por qué funciona así</h4><p>En tu máquina se olvida; en CI no.</p>
+<h4>Para qué se usa en la vida real</h4><p>Cada cambio a main.</p>
+<h4>Error común</h4><div class="err">Reintentar hasta que pase el que parpadea.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Rojo se arregla o se quita con motivo.</b></div>
+<h4>Paso a paso</h4><ol><li>Corre unitarias siempre</li><li>E2E en el camino crítico</li><li>Guarda el informe del fallo</li></ol><h4>Reto de comprobación</h4><p>Haz que un fallo bloquee la publicación.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Accesibilidad probada</h2><div class="codebox"><pre>// teclado completo, foco visible, etiquetas, contraste, axe</pre></div>
+<h4>Qué es</h4><p>Que todos puedan, comprobado y no prometido.</p>
+<h4>Por qué funciona así</h4><p>Las pruebas por rol ya exigen buena semántica.</p>
+<h4>Para qué se usa en la vida real</h4><p>Formularios, menús y modales.</p>
+<h4>Error común</h4><div class="err">Solo el escáner automático y a correr.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Teclado primero, escáner después.</b></div>
+<h4>Paso a paso</h4><ol><li>Recorre solo con teclado</li><li>Corre el escáner</li><li>Arregla foco y etiquetas</li></ol><h4>Reto de comprobación</h4><p>Completa tu flujo principal sin ratón.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Cobertura honesta</h2><div class="codebox"><pre>// 90% de líneas sin expectativas = 0% de confianza</pre></div>
+<h4>Qué es</h4><p>Qué se ejecutó, no qué se comprobó.</p>
+<h4>Por qué funciona así</h4><p>Una expectativa débil cubre y no protege.</p>
+<h4>Para qué se usa en la vida real</h4><p>Encontrar zonas sin ninguna prueba.</p>
+<h4>Error común</h4><div class="err">Perseguir el número.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Cobertura señala; expectativas protegen.</b></div>
+<h4>Paso a paso</h4><ol><li>Mira lo nunca ejecutado</li><li>Pregunta si duele</li><li>Prueba comportamiento, no líneas</li></ol><h4>Reto de comprobación</h4><p>Encuentra una zona crítica sin pruebas y cúbrela.</p>
+</article>
+<h2>Sigue aprendiendo</h2>
+<nav class="row"><a class="pill" href="aprender-html.html">HTML</a><a class="pill" href="aprender-css.html">CSS</a><a class="pill" href="aprender-javascript.html">JavaScript</a><a class="pill" href="aprender-json.html">JSON · .json</a><a class="pill" href="aprender-jsx.html">JSX</a><a class="pill" href="aprender-react.html">React</a><a class="pill" href="aprender-xml.html">XML</a><a class="pill" href="aprender-mjs.html">.mjs</a><a class="pill" href="aprender-supabase.html">Supabase</a><a class="pill" href="aprender-git-github.html">Git · GitHub</a><a class="pill" href="aprender-brevo.html">Brevo</a><a class="pill" href="aprender-typescript.html">TypeScript</a><a class="pill" href="aprender-herramientas-produccion.html">Herramientas · Producción</a><a class="pill" href="aprender-http-apis-seguridad.html">HTTP · APIs · Seguridad</a><a class="pill" href="aprender-sql.html">SQL profundo</a><a class="pill" href="aprender-algoritmos.html">Algoritmos</a><a class="pill" href="aprender-apps-web-reales.html">Apps web reales</a></nav>
+</section></main>
+<footer><div class="wrap"><p>CódigoVivo — gratis, sin cuenta, en español e inglés.</p></div></footer>
+</body></html>

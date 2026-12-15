@@ -1,6 +1,7 @@
 import {createRequire} from "node:module";
 import {readFileSync,existsSync,readdirSync} from "node:fs";
 import assert from "node:assert";
+import vm from "node:vm";
 const require=createRequire(import.meta.url);
 const CV=require("../assets/data.js");
 const ED=require("../assets/editor.js");
@@ -50,6 +51,12 @@ ok(edsrc.includes("sbrun"),"Supabase solo con botón Ejecutar");
 ok(!/localStorage\.setItem\([^)]*(key|sb)/i.test(edsrc),"la llave Supabase no se persiste");
 await new Promise(res=>{let calls=0;const f=ED.debounce(()=>calls++,20);f();f();f();
  setTimeout(()=>{ok(calls===1,"debounce agrupa teclas");res()},60)});
+/* Scripts clásicos del navegador: comparten ámbito global y no deben chocar */
+const browserScope=vm.createContext({window:{},console,setTimeout,clearTimeout});
+vm.runInContext(read("assets/data.js"),browserScope,{filename:"data.js"});
+vm.runInContext(read("assets/editor.js"),browserScope,{filename:"editor.js"});
+vm.runInContext("const {TRACKS,CONCEPTS,ITEMS,COUNTS}=window.CV;",browserScope,{filename:"app-declarations.js"});
+ok(browserScope.window.CV.ITEMS.length===CV.ITEMS.length,"data.js + editor.js + declaraciones de app.js sin colisión global");
 /* Páginas, SEO, enlaces, secretos */
 const pages=["index.html","en/index.html",...readdirSync(root).filter(f=>f.startsWith("aprender-")),
  ...readdirSync(new URL("en/",root)).filter(f=>f.startsWith("learn-")).map(f=>"en/"+f)];

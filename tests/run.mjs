@@ -57,6 +57,11 @@ vm.runInContext(read("assets/data.js"),browserScope,{filename:"data.js"});
 vm.runInContext(read("assets/editor.js"),browserScope,{filename:"editor.js"});
 vm.runInContext("const {TRACKS,CONCEPTS,ITEMS,COUNTS}=window.CV;",browserScope,{filename:"app-declarations.js"});
 ok(browserScope.window.CV.ITEMS.length===CV.ITEMS.length,"data.js + editor.js + declaraciones de app.js sin colisión global");
+/* Reinicio de progreso: visible, bilingüe y con confirmación */
+const appsrc=read("assets/app.js");
+ok(appsrc.includes('id="resetprogress"')&&appsrc.includes("Reiniciar progreso")&&appsrc.includes("Reset progress"),"botón de reiniciar progreso ES/EN");
+ok(appsrc.includes("window.confirm(T.resetProgressConfirm)"),"reinicio pide confirmación");
+ok(appsrc.includes("progress={lessons:{},answers:{},days:[]};save();viewHome(el)"),"reinicio borra lecciones, respuestas y racha y repinta");
 /* Páginas, SEO, enlaces, secretos */
 const pages=["index.html","en/index.html",...readdirSync(root).filter(f=>f.startsWith("aprender-")),
  ...readdirSync(new URL("en/",root)).filter(f=>f.startsWith("learn-")).map(f=>"en/"+f)];

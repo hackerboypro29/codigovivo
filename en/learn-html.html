@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn HTML from scratch — lessons, practice and live editor | CódigoVivo</title>
+<meta name="description" content="The skeleton of every page: text, links, forms, accessibility and SEO. 12 lessons with the why behind every pattern and 550 practices with instant explanations. Free, no account.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/en/learn-html.html">
+<link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-html.html">
+<link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-html.html">
+<link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-html.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Learn HTML from scratch — lessons, practice and live editor | CódigoVivo">
+<meta property="og:description" content="The skeleton of every page: text, links, forms, accessibility and SEO. 12 lessons with the why behind every pattern and 550 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-html.html">
+<meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn HTML from scratch — lessons, practice and live editor | CódigoVivo","description":"The skeleton of every page: text, links, forms, accessibility and SEO. 12 lessons with the why behind every pattern and 550 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-html.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+</head>
+<body><header class="top"><div class="wrap topin"><a class="logo" href="../?lang=en"><img src="../assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
+<nav class="main" style="display:flex"><a href="../#aprender/html">Learn</a><a href="../#practicas/html">Practice</a><a href="../#editor">Live editor</a><a href="https://hackerboypro29.github.io/codigovivo/aprender-html.html">ES</a></nav></div></header>
+<main class="wrap"><section class="block">
+<span class="eyebrow"><span class="dot"></span>12 lessons · 550 practices</span>
+<h1>Learn <span class="grad">HTML</span> by understanding the why</h1>
+<p class="lead">The skeleton of every page: text, links, forms, accessibility and SEO.</p>
+<div class="cta"><a class="btn" href="../?lang=en#aprender/html">Start the lessons</a>
+<a class="btn ghost" href="../?lang=en#practicas/html">Practice now</a>
+<a class="btn ghost" href="../?lang=en#editor">Editor with live preview</a></div>
+<h2 style="margin-top:2.5rem">The route</h2><p>1) Document and text. 2) Links, images and lists. 3) Semantics and forms. 4) Accessibility and SEO.</p>
+<h2>Patterns that repeat</h2><ul><li>Almost everything is &lt;tag attribute=&quot;value&quot;&gt;content&lt;/tag&gt;.</li><li>If it describes meaning, it is HTML; if it describes appearance, it is CSS.</li><li>A form always combines label + control + button.</li></ul>
+<article class="card detail" style="margin:1rem 0">
+<h2>Document structure</h2><div class="codebox"><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Hola&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;&lt;h1&gt;Hola&lt;/h1&gt;&lt;/body&gt;
+&lt;/html&gt;</pre></div>
+<h4>What it is</h4><p>The minimum frame every browser expects.</p>
+<h4>Why it works this way</h4><p>DOCTYPE enables standards mode; head holds invisible data and body the visible part.</p>
+<h4>What it is used for in real life</h4><p>It starts every page, app and HTML email.</p>
+<h4>Common mistake</h4><div class="err">Forgetting lang or charset hurts screen readers and accents.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Remember: paper (DOCTYPE), language, head, body.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Headings and text</h2><div class="codebox"><pre>&lt;h1&gt;Título&lt;/h1&gt;
+&lt;p&gt;Un &lt;strong&gt;dato&lt;/strong&gt; importante.&lt;/p&gt;</pre></div>
+<h4>What it is</h4><p>h1–h6 rank ideas; p groups paragraphs; strong marks importance.</p>
+<h4>Why it works this way</h4><p>Browsers and Google read hierarchy, not visual size.</p>
+<h4>What it is used for in real life</h4><p>Articles, landing pages and navigable docs.</p>
+<h4>Common mistake</h4><div class="err">Using h1 only because it looks big.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Read only headings: if they tell the story, it works.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Links</h2><div class="codebox"><pre>&lt;a href=&quot;/cursos&quot;&gt;Cursos&lt;/a&gt;
+&lt;a href=&quot;https://ejemplo.com&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Fuera&lt;/a&gt;</pre></div>
+<h4>What it is</h4><p>a with href connects pages, sections, email and files.</p>
+<h4>Why it works this way</h4><p>The web works because every resource has a linkable address.</p>
+<h4>What it is used for in real life</h4><p>Menus, navigation buttons and references.</p>
+<h4>Common mistake</h4><div class="err">Using a clickable div instead of a real link.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>href = “where to”; link text = “what I will find”.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Images</h2><div class="codebox"><pre>&lt;img src=&quot;equipo.webp&quot; alt=&quot;Equipo trabajando&quot; width=&quot;800&quot; height=&quot;450&quot;&gt;</pre></div>
+<h4>What it is</h4><p>img inserts an image; alt describes it when unseen.</p>
+<h4>Why it works this way</h4><p>src says what to load and dimensions reserve space before loading.</p>
+<h4>What it is used for in real life</h4><p>Product photos, avatars and jump-free covers.</p>
+<h4>Common mistake</h4><div class="err">alt=&quot;image&quot; helps nobody.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Ask: what would someone miss? That is the alt.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Lists</h2><div class="codebox"><pre>&lt;ul&gt;&lt;li&gt;HTML&lt;/li&gt;&lt;li&gt;CSS&lt;/li&gt;&lt;/ul&gt;
+&lt;ol&gt;&lt;li&gt;Primero&lt;/li&gt;&lt;li&gt;Después&lt;/li&gt;&lt;/ol&gt;</pre></div>
+<h4>What it is</h4><p>ul for sets, ol for steps, dl for terms.</p>
+<h4>Why it works this way</h4><p>Screen readers announce item count and order.</p>
+<h4>What it is used for in real life</h4><p>Menus, steps, ingredients and results.</p>
+<h4>Common mistake</h4><div class="err">Paragraphs with dashes pretending to be a list.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Order matters? ol. Not? ul.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Semantic HTML</h2><div class="codebox"><pre>&lt;header&gt;…&lt;/header&gt;&lt;nav&gt;…&lt;/nav&gt;
+&lt;main&gt;&lt;article&gt;…&lt;/article&gt;&lt;/main&gt;&lt;footer&gt;…&lt;/footer&gt;</pre></div>
+<h4>What it is</h4><p>Tags that name each region&#39;s role.</p>
+<h4>Why it works this way</h4><p>Machines do not see design: they read names and structure.</p>
+<h4>What it is used for in real life</h4><p>SEO, accessibility and code others understand.</p>
+<h4>Common mistake</h4><div class="err">Everything in divs named .box2.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Name the thing, not its appearance.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Forms</h2><div class="codebox"><pre>&lt;form&gt;
+ &lt;label for=&quot;correo&quot;&gt;Correo&lt;/label&gt;
+ &lt;input id=&quot;correo&quot; type=&quot;email&quot; required&gt;
+ &lt;button&gt;Entrar&lt;/button&gt;
+&lt;/form&gt;</pre></div>
+<h4>What it is</h4><p>The native way to ask users for data.</p>
+<h4>Why it works this way</h4><p>The browser validates, focuses and submits without extra JavaScript.</p>
+<h4>What it is used for in real life</h4><p>Login, signup, payments and search.</p>
+<h4>Common mistake</h4><div class="err">Placeholder instead of label.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>label + input + button: the inseparable trio.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Input types</h2><div class="codebox"><pre>&lt;input type=&quot;date&quot;&gt;
+&lt;input type=&quot;number&quot; min=&quot;1&quot; max=&quot;10&quot;&gt;
+&lt;input type=&quot;checkbox&quot;&gt;</pre></div>
+<h4>What it is</h4><p>Each type brings the right keyboard, validation and control.</p>
+<h4>Why it works this way</h4><p>The browser knows the expected data and helps enter it.</p>
+<h4>What it is used for in real life</h4><p>Booking dates, quantities and options.</p>
+<h4>Common mistake</h4><div class="err">type=&quot;text&quot; for everything.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Name the real data: email=email, day=date.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Data tables</h2><div class="codebox"><pre>&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Curso&lt;/th&gt;&lt;th&gt;Nivel&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;HTML&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;</pre></div>
+<h4>What it is</h4><p>Rows and columns with headers explaining each cell.</p>
+<h4>Why it works this way</h4><p>th connects each value to its meaning for screen readers.</p>
+<h4>What it is used for in real life</h4><p>Prices, grades, schedules and reports.</p>
+<h4>Common mistake</h4><div class="err">Using tables for page layout.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>If it fits a spreadsheet, it is a table.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Video, audio and iframe</h2><div class="codebox"><pre>&lt;video controls src=&quot;clase.mp4&quot;&gt;&lt;/video&gt;
+&lt;iframe title=&quot;Mapa&quot; src=&quot;…&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</pre></div>
+<h4>What it is</h4><p>Native media and titled embedded pages.</p>
+<h4>Why it works this way</h4><p>controls gives an accessible player; lazy delays heavy loads.</p>
+<h4>What it is used for in real life</h4><p>Lessons, maps, payments and previews.</p>
+<h4>Common mistake</h4><div class="err">Autoplay with sound and untitled iframes.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Heavy media = controls + lazy + title.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Accessibility and ARIA</h2><div class="codebox"><pre>&lt;button aria-expanded=&quot;false&quot;&gt;Menú&lt;/button&gt;
+&lt;p role=&quot;status&quot;&gt;Guardado&lt;/p&gt;</pre></div>
+<h4>What it is</h4><p>Making interfaces understandable to keyboard and screen reader.</p>
+<h4>Why it works this way</h4><p>Native HTML already has roles; ARIA only fills gaps.</p>
+<h4>What it is used for in real life</h4><p>Menus, dialogs, notices and apps for everyone.</p>
+<h4>Common mistake</h4><div class="err">Wrong ARIA is worse than none.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Right tag first; ARIA later.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Metadata and SEO</h2><div class="codebox"><pre>&lt;title&gt;Aprende HTML&lt;/title&gt;
+&lt;meta name=&quot;description&quot; content=&quot;…&quot;&gt;
+&lt;link rel=&quot;canonical&quot; href=&quot;…&quot;&gt;</pre></div>
+<h4>What it is</h4><p>The summary search engines and social networks read.</p>
+<h4>Why it works this way</h4><p>Google needs a title, description and one official URL.</p>
+<h4>What it is used for in real life</h4><p>Ranking in search and sharing beautifully.</p>
+<h4>Common mistake</h4><div class="err">Same title on every page.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Each page answers a different question.</b></div>
+</article>
+<h2>Keep learning</h2>
+<nav class="row"><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-supabase.html">Supabase</a></nav>
+</section></main>
+<footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
+</body></html>

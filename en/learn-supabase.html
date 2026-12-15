@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn Supabase from scratch — lessons, practice and live editor | CódigoVivo</title>
+<meta name="description" content="Postgres, SQL, Auth, RLS, Storage and Realtime for apps with real users. 12 lessons with the why behind every pattern and 772 practices with instant explanations. Free, no account.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/en/learn-supabase.html">
+<link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-supabase.html">
+<link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-supabase.html">
+<link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-supabase.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Learn Supabase from scratch — lessons, practice and live editor | CódigoVivo">
+<meta property="og:description" content="Postgres, SQL, Auth, RLS, Storage and Realtime for apps with real users. 12 lessons with the why behind every pattern and 772 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-supabase.html">
+<meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn Supabase from scratch — lessons, practice and live editor | CódigoVivo","description":"Postgres, SQL, Auth, RLS, Storage and Realtime for apps with real users. 12 lessons with the why behind every pattern and 772 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-supabase.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+</head>
+<body><header class="top"><div class="wrap topin"><a class="logo" href="../?lang=en"><img src="../assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
+<nav class="main" style="display:flex"><a href="../#aprender/supabase">Learn</a><a href="../#practicas/supabase">Practice</a><a href="../#editor">Live editor</a><a href="https://hackerboypro29.github.io/codigovivo/aprender-supabase.html">ES</a></nav></div></header>
+<main class="wrap"><section class="block">
+<span class="eyebrow"><span class="dot"></span>12 lessons · 772 practices</span>
+<h1>Learn <span class="grad">Supabase</span> by understanding the why</h1>
+<p class="lead">Postgres, SQL, Auth, RLS, Storage and Realtime for apps with real users.</p>
+<div class="cta"><a class="btn" href="../?lang=en#aprender/supabase">Start the lessons</a>
+<a class="btn ghost" href="../?lang=en#practicas/supabase">Practice now</a>
+<a class="btn ghost" href="../?lang=en#editor">Editor with live preview</a></div>
+<h2 style="margin-top:2.5rem">The route</h2><p>1) Tables and SQL. 2) Queries from JS. 3) Auth and RLS. 4) Storage, Realtime and production.</p>
+<h2>Patterns that repeat</h2><ul><li>from(table).select(columns).filter().order() reads like a sentence.</li><li>The publishable key identifies; RLS is what protects.</li><li>Every table: id, owner, timestamps and policies.</li></ul>
+<article class="card detail" style="margin:1rem 0">
+<h2>Project, tables and columns</h2><div class="codebox"><pre>create table public.tareas(
+ id uuid primary key default gen_random_uuid(),
+ titulo text not null, hecha boolean default false);</pre></div>
+<h4>What it is</h4><p>Postgres stores rows with strict types.</p>
+<h4>Why it works this way</h4><p>Schema protects data even if the app fails.</p>
+<h4>What it is used for in real life</h4><p>Users, messages, orders and courses.</p>
+<h4>Common mistake</h4><div class="err">Everything text, no not null.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Table = thing; row = one; column = fact.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>SQL: reading with SELECT</h2><div class="codebox"><pre>select id,titulo from public.tareas
+where hecha=false order by created_at desc limit 20;</pre></div>
+<h4>What it is</h4><p>Ask columns, filter, sort and limit.</p>
+<h4>Why it works this way</h4><p>Database works near data and returns just enough.</p>
+<h4>What it is used for in real life</h4><p>Lists, reports and dashboards.</p>
+<h4>Common mistake</h4><div class="err">Unbounded select * on large tables.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>What, from where, which, what order, how many.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Insert, update, delete</h2><div class="codebox"><pre>insert into tareas(titulo) values(&#39;Estudiar&#39;);
+update tareas set hecha=true where id=$1;</pre></div>
+<h4>What it is</h4><p>SQL&#39;s three basic writes.</p>
+<h4>Why it works this way</h4><p>where decides rows touched; without it, all.</p>
+<h4>What it is used for in real life</h4><p>Creating posts, finishing tasks, cleaning data.</p>
+<h4>Common mistake</h4><div class="err">update or delete without where.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Before deleting, run the twin select.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Keys and relationships</h2><div class="codebox"><pre>autor_id uuid references public.perfiles(id)</pre></div>
+<h4>What it is</h4><p>Foreign keys connecting tables without duplication.</p>
+<h4>Why it works this way</h4><p>Database prevents pointing at nothing.</p>
+<h4>What it is used for in real life</h4><p>Posts with author, orders with customer.</p>
+<h4>Common mistake</h4><div class="err">Copying author name into every post.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Store the id; name lives in its table.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>JavaScript client</h2><div class="codebox"><pre>const supabase=createClient(url, llavePublicable);</pre></div>
+<h4>What it is</h4><p>Bridge between app and Supabase API.</p>
+<h4>Why it works this way</h4><p>Publishable key identifies project, grants no powers.</p>
+<h4>What it is used for in real life</h4><p>Web, mobile and internal panels.</p>
+<h4>Common mistake</h4><div class="err">Putting service_role in the browser.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Publishable in client; secret only on server.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>JS queries and filters</h2><div class="codebox"><pre>const {data,error}=await supabase.from(&#39;tareas&#39;)
+ .select(&#39;id,titulo&#39;).eq(&#39;hecha&#39;,false).limit(20);</pre></div>
+<h4>What it is</h4><p>A chained sentence becoming a request.</p>
+<h4>Why it works this way</h4><p>Each method adds a condition before sending.</p>
+<h4>What it is used for in real life</h4><p>Chats, catalogs and live profiles.</p>
+<h4>Common mistake</h4><div class="err">Ignoring error and rendering null data.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>from → select → filter → order → limit.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Auth and sessions</h2><div class="codebox"><pre>await supabase.auth.signInWithPassword({email,password});
+const {data:{user}}=await supabase.auth.getUser();</pre></div>
+<h4>What it is</h4><p>Managed users, passwords and sessions.</p>
+<h4>Why it works this way</h4><p>Signed tokens prove who asks in each query.</p>
+<h4>What it is used for in real life</h4><p>Login, signup and recovery.</p>
+<h4>Common mistake</h4><div class="err">Storing passwords in your own table.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Auth knows who; RLS decides what.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Row Level Security</h2><div class="codebox"><pre>alter table public.tareas enable row level security;</pre></div>
+<h4>What it is</h4><p>Row-by-row security inside Postgres.</p>
+<h4>Why it works this way</h4><p>Even with the public key, database filters by user.</p>
+<h4>What it is used for in real life</h4><p>Private data in public apps.</p>
+<h4>Common mistake</h4><div class="err">Enabling RLS with no policies, seeing empty.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>RLS on + policies = locked door.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>RLS policies</h2><div class="codebox"><pre>create policy &quot;dueño lee&quot; on public.tareas
+for select using (auth.uid()=user_id);</pre></div>
+<h4>What it is</h4><p>Rules per operation: read, create, change, delete.</p>
+<h4>Why it works this way</h4><p>using filters existing rows; with check validates new.</p>
+<h4>What it is used for in real life</h4><p>Private chats and customer panels.</p>
+<h4>Common mistake</h4><div class="err">Open true policy for everything.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>auth.uid() = user_id: only mine.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Storage</h2><div class="codebox"><pre>await supabase.storage.from(&#39;fotos&#39;)
+ .upload(ruta, archivo);</pre></div>
+<h4>What it is</h4><p>Files and photos with table-like policies.</p>
+<h4>Why it works this way</h4><p>Database stores path; file lives in a bucket.</p>
+<h4>What it is used for in real life</h4><p>Avatars, attachments and videos.</p>
+<h4>Common mistake</h4><div class="err">Base64 images inside tables.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>File to bucket, path to table.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Realtime</h2><div class="codebox"><pre>supabase.channel(&#39;chat&#39;)
+ .on(&#39;postgres_changes&#39;,{event:&#39;INSERT&#39;,table:&#39;mensajes&#39;},fn)
+ .subscribe();</pre></div>
+<h4>What it is</h4><p>Instant notices when data changes.</p>
+<h4>Why it works this way</h4><p>A socket pushes changes without polling.</p>
+<h4>What it is used for in real life</h4><p>Chats, games and live dashboards.</p>
+<h4>Common mistake</h4><div class="err">Not unsubscribing on exit.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Subscribe on enter, clean on exit.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Security and production</h2><div class="codebox"><pre>-- índices, copias, RLS probado,
+-- secretos solo en servidor</pre></div>
+<h4>What it is</h4><p>What separates a demo from a product.</p>
+<h4>Why it works this way</h4><p>Indexes speed up; RLS tests prevent leaks.</p>
+<h4>What it is used for in real life</h4><p>Launching to real users safely.</p>
+<h4>Common mistake</h4><div class="err">Testing only as admin.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Test as owner, as other, as nobody.</b></div>
+</article>
+<h2>Keep learning</h2>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-jsx.html">JSX</a><a class="pill" href="learn-react.html">React</a></nav>
+</section></main>
+<footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
+</body></html>

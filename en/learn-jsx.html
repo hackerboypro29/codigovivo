@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn JSX from scratch — lessons, practice and live editor | CódigoVivo</title>
+<meta name="description" content="React syntax: expressions, props, lists, conditions and styles without fear. 12 lessons with the why behind every pattern and 538 practices with instant explanations. Free, no account.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/en/learn-jsx.html">
+<link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-jsx.html">
+<link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-jsx.html">
+<link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-jsx.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Learn JSX from scratch — lessons, practice and live editor | CódigoVivo">
+<meta property="og:description" content="React syntax: expressions, props, lists, conditions and styles without fear. 12 lessons with the why behind every pattern and 538 practices with instant explanations. Free, no account."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/en/learn-jsx.html">
+<meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn JSX from scratch — lessons, practice and live editor | CódigoVivo","description":"React syntax: expressions, props, lists, conditions and styles without fear. 12 lessons with the why behind every pattern and 538 practices with instant explanations. Free, no account.","url":"https://hackerboypro29.github.io/codigovivo/en/learn-jsx.html","inLanguage":"en","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+</head>
+<body><header class="top"><div class="wrap topin"><a class="logo" href="../?lang=en"><img src="../assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
+<nav class="main" style="display:flex"><a href="../#aprender/jsx">Learn</a><a href="../#practicas/jsx">Practice</a><a href="../#editor">Live editor</a><a href="https://hackerboypro29.github.io/codigovivo/aprender-jsx.html">ES</a></nav></div></header>
+<main class="wrap"><section class="block">
+<span class="eyebrow"><span class="dot"></span>12 lessons · 538 practices</span>
+<h1>Learn <span class="grad">JSX</span> by understanding the why</h1>
+<p class="lead">React syntax: expressions, props, lists, conditions and styles without fear.</p>
+<div class="cta"><a class="btn" href="../?lang=en#aprender/jsx">Start the lessons</a>
+<a class="btn ghost" href="../?lang=en#practicas/jsx">Practice now</a>
+<a class="btn ghost" href="../?lang=en#editor">Editor with live preview</a></div>
+<h2 style="margin-top:2.5rem">The route</h2><p>1) Tags and braces { }. 2) Attributes and styles. 3) Conditions and lists. 4) Props and composition.</p>
+<h2>Patterns that repeat</h2><ul><li>Plain text outside; JavaScript always inside { }.</li><li>A list in JSX is almost always data.map(…).</li><li>class→className, for→htmlFor, and close every tag.</li></ul>
+<article class="card detail" style="margin:1rem 0">
+<h2>What JSX is</h2><div class="codebox"><pre>const titulo=&lt;h1&gt;Hola&lt;/h1&gt;;
+// se compila a llamadas de JavaScript</pre></div>
+<h4>What it is</h4><p>HTML-like syntax living inside JavaScript.</p>
+<h4>Why it works this way</h4><p>A compiler turns it into objects React understands.</p>
+<h4>What it is used for in real life</h4><p>Every modern React interface.</p>
+<h4>Common mistake</h4><div class="err">Thinking it is HTML and pasting class or HTML comments.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Looks like HTML, obeys JavaScript.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Expressions with { }</h2><div class="codebox"><pre>&lt;p&gt;{nombre} tiene {puntos*2} puntos&lt;/p&gt;</pre></div>
+<h4>What it is</h4><p>Braces insert any JS expression.</p>
+<h4>Why it works this way</h4><p>React evaluates the expression and renders its value.</p>
+<h4>What it is used for in real life</h4><p>Names, totals, dates and states.</p>
+<h4>Common mistake</h4><div class="err">Putting a full if inside { }.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>If it returns a value, it fits in { }.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>JSX attributes</h2><div class="codebox"><pre>&lt;label htmlFor=&quot;c&quot;&gt;Correo&lt;/label&gt;
+&lt;input id=&quot;c&quot; className=&quot;campo&quot; /&gt;</pre></div>
+<h4>What it is</h4><p>camelCase attributes and always-closed tags.</p>
+<h4>Why it works this way</h4><p>class and for are JavaScript words.</p>
+<h4>What it is used for in real life</h4><p>Forms and images in React.</p>
+<h4>Common mistake</h4><div class="err">Leaving &lt;br&gt; or &lt;img&gt; unclosed.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>className, htmlFor, and /&gt; at the end.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Style objects</h2><div class="codebox"><pre>&lt;div style={{backgroundColor:&#39;#123&#39;,padding:16}} /&gt;</pre></div>
+<h4>What it is</h4><p>Inline style as a camelCase object.</p>
+<h4>Why it works this way</h4><p>First brace opens JS; second, the object.</p>
+<h4>What it is used for in real life</h4><p>Dynamic values like progress bars.</p>
+<h4>Common mistake</h4><div class="err">style=&quot;color:red&quot; like HTML.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Double braces = JS + object.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Conditional rendering</h2><div class="codebox"><pre>{usuario ? &lt;Perfil/&gt; : &lt;Entrar/&gt;}
+{error &amp;&amp; &lt;p&gt;{error}&lt;/p&gt;}</pre></div>
+<h4>What it is</h4><p>Showing pieces based on state.</p>
+<h4>Why it works this way</h4><p>Ternary chooses; &amp;&amp; shows or hides.</p>
+<h4>What it is used for in real life</h4><p>Sessions, errors, loading and permissions.</p>
+<h4>Common mistake</h4><div class="err">{count &amp;&amp; …} renders a stray 0.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Two paths? Ternary. One? &amp;&amp;.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Lists and keys</h2><div class="codebox"><pre>{cursos.map(c=&gt;&lt;li key={c.id}&gt;{c.nombre}&lt;/li&gt;)}</pre></div>
+<h4>What it is</h4><p>Turning data into elements with identity.</p>
+<h4>Why it works this way</h4><p>key lets React track each row as it changes.</p>
+<h4>What it is used for in real life</h4><p>Chats, catalogs, grades and menus.</p>
+<h4>Common mistake</h4><div class="err">Using index in reordering lists.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>key = the data&#39;s real id, not its position.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Fragments and single root</h2><div class="codebox"><pre>return &lt;&gt;&lt;h2&gt;Título&lt;/h2&gt;&lt;p&gt;Texto&lt;/p&gt;&lt;/&gt;;</pre></div>
+<h4>What it is</h4><p>Grouping without adding a div to the DOM.</p>
+<h4>Why it works this way</h4><p>A function returns one value; fragment wraps it.</p>
+<h4>What it is used for in real life</h4><p>Tables, lists and clean layout.</p>
+<h4>Common mistake</h4><div class="err">Wrapper divs breaking Grid.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>&lt;&gt; when the wrapper means nothing.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Passing props</h2><div class="codebox"><pre>&lt;Tarjeta titulo=&quot;HTML&quot; nivel={1} activa /&gt;</pre></div>
+<h4>What it is</h4><p>Data entering a component as attributes.</p>
+<h4>Why it works this way</h4><p>Text in quotes; everything else in braces.</p>
+<h4>What it is used for in real life</h4><p>Reusable cards, buttons and profiles.</p>
+<h4>Common mistake</h4><div class="err">nivel=&quot;1&quot; when you expect a number.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Quotes = text; braces = JavaScript.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Children and composition</h2><div class="codebox"><pre>function Panel({children}){return &lt;section&gt;{children}&lt;/section&gt;}
+&lt;Panel&gt;&lt;p&gt;Hola&lt;/p&gt;&lt;/Panel&gt;</pre></div>
+<h4>What it is</h4><p>What you write inside arrives as children.</p>
+<h4>Why it works this way</h4><p>The component provides frame; you, content.</p>
+<h4>What it is used for in real life</h4><p>Modals, panels, layouts and cards.</p>
+<h4>Common mistake</h4><div class="err">Endless props instead of composing.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Reusable frame + free content.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Events in JSX</h2><div class="codebox"><pre>&lt;button onClick={()=&gt;guardar(id)}&gt;Guardar&lt;/button&gt;</pre></div>
+<h4>What it is</h4><p>camelCase handlers receiving functions.</p>
+<h4>Why it works this way</h4><p>React calls your function when the event happens.</p>
+<h4>What it is used for in real life</h4><p>Buttons, forms and keyboards.</p>
+<h4>Common mistake</h4><div class="err">onClick={guardar()} runs while rendering.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>No parentheses, or arrow if arguments.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Comments and safe text</h2><div class="codebox"><pre>{/* nota interna */}
+&lt;p&gt;{textoDelUsuario}&lt;/p&gt;</pre></div>
+<h4>What it is</h4><p>JS comments and React-escaped text.</p>
+<h4>Why it works this way</h4><p>React treats {text} as text, not HTML.</p>
+<h4>What it is used for in real life</h4><p>Chats and comments XSS-safe by default.</p>
+<h4>Common mistake</h4><div class="err">dangerouslySetInnerHTML without sanitizing.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>The name dangerously is the warning.</b></div>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Capitalized components</h2><div class="codebox"><pre>function Tarjeta(){…}
+&lt;Tarjeta/&gt;  {/* &lt;tarjeta/&gt; sería etiqueta HTML */}</pre></div>
+<h4>What it is</h4><p>Capital letters distinguish components from HTML.</p>
+<h4>Why it works this way</h4><p>The compiler decides by the first letter.</p>
+<h4>What it is used for in real life</h4><p>Large component systems.</p>
+<h4>Common mistake</h4><div class="err">Lowercase component that never renders.</div>
+<h4>Fast way to learn it</h4><div class="fast"><b>Capital = mine; lowercase = browser&#39;s.</b></div>
+</article>
+<h2>Keep learning</h2>
+<nav class="row"><a class="pill" href="learn-html.html">HTML</a><a class="pill" href="learn-css.html">CSS</a><a class="pill" href="learn-javascript.html">JavaScript</a><a class="pill" href="learn-react.html">React</a><a class="pill" href="learn-supabase.html">Supabase</a></nav>
+</section></main>
+<footer><div class="wrap"><p>CódigoVivo — free, no account, in Spanish and English.</p></div></footer>
+</body></html>

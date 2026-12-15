@@ -4,7 +4,7 @@ const I18N={
 es:{home:"Inicio",learn:"Aprender",practice:"Prácticas",exams:"Exámenes",editor:"Editor",fast:"Ruta rápida",tagline:"HTML, CSS, JavaScript, JSX, React y Supabase — entendiendo el porqué.",
 heroA:"Aprende a crear la web,",heroB:"código a código.",heroP:"Lecciones que explican por qué funciona cada patrón, para qué se usa en apps reales y cómo recordarlo rápido. Miles de prácticas con explicación al instante y un editor con vista previa en vivo.",
 start:"Empezar a aprender",openEditor:"Abrir el editor",lessons:"lecciones",practices:"prácticas y preguntas",tracks:"rutas",free:"gratis, sin cuenta",
-yourProgress:"Tu progreso",xp:"XP",streak:"días de racha",mastery:"dominio",done:"completadas",correct:"aciertos",review:"para repasar",
+yourProgress:"Tu progreso",xp:"XP",streak:"días de racha",mastery:"dominio",done:"completadas",correct:"aciertos",review:"para repasar",resetProgress:"Reiniciar progreso",resetProgressConfirm:"¿Borrar tu progreso de CódigoVivo en este navegador? Se van XP, lecciones, respuestas, errores y racha. No se puede deshacer.",
 chooseTrack:"Escoge tu ruta",chooseP:"De la primera etiqueta a una app con usuarios, datos y seguridad. Cada ruta se puede estudiar sola o en orden.",
 how:"Cómo se aprende rápido aquí",how1:"Entiende el porqué",how1p:"Cada concepto dice qué es, por qué funciona así, dónde se usa de verdad y el error que todos cometen.",
 how2:"Practica de 8 maneras",how2p:"Elegir, completar, cazar errores, predecir, ordenar, escribir código, verdadero/falso y relacionar.",
@@ -34,7 +34,7 @@ footerP:"CódigoVivo es un proyecto abierto y gratuito. Tu progreso vive solo en
 en:{home:"Home",learn:"Learn",practice:"Practice",exams:"Exams",editor:"Editor",fast:"Fast track",tagline:"HTML, CSS, JavaScript, JSX, React and Supabase — understanding the why.",
 heroA:"Learn to build the web,",heroB:"code by code.",heroP:"Lessons that explain why each pattern works, what it is used for in real apps and how to remember it fast. Thousands of practices with instant explanations and an editor with live preview.",
 start:"Start learning",openEditor:"Open the editor",lessons:"lessons",practices:"practices and questions",tracks:"tracks",free:"free, no account",
-yourProgress:"Your progress",xp:"XP",streak:"day streak",mastery:"mastery",done:"completed",correct:"correct",review:"to review",
+yourProgress:"Your progress",xp:"XP",streak:"day streak",mastery:"mastery",done:"completed",correct:"correct",review:"to review",resetProgress:"Reset progress",resetProgressConfirm:"Erase your CódigoVivo progress in this browser? XP, lessons, answers, mistakes and streak will be gone. This cannot be undone.",
 chooseTrack:"Choose your track",chooseP:"From your first tag to an app with users, data and security. Study each track alone or in order.",
 how:"How you learn fast here",how1:"Understand the why",how1p:"Every concept says what it is, why it works that way, where it is really used and the mistake everyone makes.",
 how2:"Practice 8 ways",how2p:"Choose, complete, hunt errors, predict, order, write code, true/false and match.",
@@ -122,7 +122,7 @@ function viewHome(el){
 <span class="tok-c">supabase</span>.from(<span class="tok-s">'tareas'</span>)
   .select(<span class="tok-s">'id,titulo'</span>).limit(10)</pre></div>
  </section>
- <section class="block"><h2>${T.yourProgress}</h2><div class="kpi">
+ <section class="block"><div class="row spread"><h2>${T.yourProgress}</h2><button class="btn small ghost" id="resetprogress" type="button">${T.resetProgress}</button></div><div class="kpi">
   ${[[s.xp,T.xp],[streak(),T.streak],[s.les+"/"+COUNTS.lessons,T.lessons+" "+T.done],[s.ok,T.correct],[s.mistakes,T.review],[s.mastery+"%",T.mastery]]
    .map(([v,n])=>`<div class="card"><b>${v}</b><span class="muted small">${esc(n)}</span></div>`).join("")}
  </div></section>
@@ -131,6 +131,7 @@ function viewHome(el){
  <section class="block"><h2>${T.how}</h2><div class="grid c3">
   ${[[T.how1,T.how1p],[T.how2,T.how2p],[T.how3,T.how3p]].map(([a,b],i)=>`<div class="card"><span class="mark" style="--c:${["#3ecf8e","#53d8fb","#8b6cff"][i]}">${i+1}</span><h3 style="margin-top:.7rem">${esc(a)}</h3><p>${esc(b)}</p></div>`).join("")}
  </div></section>`;
+ $("#resetprogress",el).onclick=()=>{if(!window.confirm(T.resetProgressConfirm))return;progress={lessons:{},answers:{},days:[]};save();viewHome(el)};
 }
 function viewLearn(el,trackId,lessonId){
  const T=t();

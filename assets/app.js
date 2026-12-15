@@ -1,8 +1,8 @@
 "use strict";
-const {TRACKS,CONCEPTS,ITEMS,COUNTS,PLAN=[]}=window.CV;
+const {TRACKS,CONCEPTS,ITEMS,COUNTS,PLAN=[],CAPSTONES=[]}=window.CV;
 const I18N={
-es:{home:"Inicio",learn:"Aprender",practice:"Prácticas",exams:"Exámenes",editor:"Editor",fast:"Ruta rápida",tagline:"HTML, CSS, JavaScript, JSX, React, JSON, XML, módulos .mjs, Supabase, Git y Brevo — entendiendo el porqué.",
-heroA:"Aprende a crear la web,",heroB:"código a código.",heroP:"Lecciones de HTML, CSS, JavaScript, JSX, React, JSON, XML, módulos .mjs, Supabase, Git y Brevo que explican por qué funciona cada patrón, para qué se usa en apps reales y cómo recordarlo rápido. Miles de prácticas con explicación al instante y un editor con vista previa y laboratorios seguros.",
+es:{home:"Inicio",learn:"Aprender",practice:"Prácticas",exams:"Exámenes",editor:"Editor",fast:"Ruta rápida",tagline:"HTML, CSS, JavaScript, JSON, JSX, React, XML, .mjs, Supabase, Git, Brevo, TypeScript, herramientas, seguridad, SQL, pruebas, algoritmos y apps reales — entendiendo el porqué.",
+heroA:"Aprende a crear la web,",heroB:"código a código.",heroP:"Lecciones de HTML, CSS, JavaScript, JSON, JSX, React, XML, .mjs, Supabase, Git, Brevo, TypeScript, herramientas y producción, HTTP y seguridad, SQL profundo, pruebas, algoritmos y apps web reales que explican por qué funciona cada patrón, para qué se usa en apps reales y cómo recordarlo rápido. Miles de prácticas con explicación al instante y un editor con vista previa y laboratorios seguros.",
 start:"Empezar a aprender",openEditor:"Abrir el editor",lessons:"lecciones",practices:"prácticas y preguntas",tracks:"rutas",free:"gratis, sin cuenta",
 yourProgress:"Tu progreso",xp:"XP",streak:"días de racha",mastery:"dominio",done:"completadas",correct:"aciertos",review:"para repasar",resetProgress:"Reiniciar progreso",resetProgressConfirm:"¿Borrar tu progreso de CódigoVivo en este navegador? Se van XP, lecciones, respuestas, errores y racha. No se puede deshacer.",
 chooseTrack:"Escoge tu ruta",chooseP:"De la primera etiqueta a una app con usuarios, datos, control de versiones y correo seguro. Cada ruta se puede estudiar sola o en orden.",
@@ -10,7 +10,7 @@ how:"Cómo se aprende rápido aquí",how1:"Entiende el porqué",how1p:"Cada conc
 how2:"Practica de 14 maneras",how2p:"Elegir, completar, cazar errores, predecir, ordenar, escribir código, verdadero/falso, relacionar, depurar, buenas prácticas, comandos, seguridad, refactorizar y escenarios reales.",
 how3:"Crea con preview en vivo",how3p:"Escribe HTML, CSS, JS o React y mira la página cambiar mientras escribes, y prueba laboratorios seguros de JSON, XML, .mjs, Git y Brevo sin tocar nada real.",
 all:"Todo",level:"Nivel",beginner:"Principiante",intermediate:"Intermedio",advanced:"Avanzado",search:"Buscar…",
-what:"Qué es",why:"Por qué funciona así",use:"Para qué se usa en la vida real",commonError:"Error común",fastWay:"Forma rápida de aprenderlo",
+what:"Qué es",why:"Por qué funciona así",use:"Para qué se usa en la vida real",commonError:"Error común",fastWay:"Forma rápida de aprenderlo",stepByStep:"Paso a paso",checkpoint:"Reto de comprobación",capstones:"Proyectos guiados completos",capstonesP:"Cuatro productos de principio a despliegue, con pasos en orden.",
 markDone:"Marcar aprendida",learned:"Aprendida ✓",practiceThis:"Practicar esta ruta",back:"← Volver",copy:"Copiar",
 type:"Tipo",mode:"Modo",allItems:"Todas",mistakes:"Mis errores",spaced:"Repaso espaciado",newOnly:"Nuevas",available:"disponibles",
 check:"Comprobar",next:"Siguiente →",correctMsg:"Correcto. ",wrongMsg:"Casi. ",realUse:"Uso real: ",answerWas:"Respuesta: ",
@@ -33,8 +33,8 @@ types:{choice:"Opción múltiple",fill:"Completar código",error:"Detectar el er
 practiceTypes:"tipos de práctica",planTitle:"Plan de aprendizaje",planP:"Un camino original por etapas: entiende una base, construye algo pequeño con ella y solo entonces sube de nivel.",stage:"Etapa",focus:"Enfoque",build:"Construye",
 studyTitle:"Cómo estudiar sin quemarte",studyTips:["Sesiones cortas y seguidas ganan: 25 minutos hoy valen más que 5 horas un domingo al mes.","Primero la lección, luego prácticas de esa ruta el mismo día: leer sin practicar se evapora.","Escribe el código a mano en el editor y rómpelo a propósito; el error que viste no se olvida.","Repite tus errores con el repaso espaciado hasta que salgan sin pensar.","Termina cada etapa construyendo su proyecto pequeño, aunque quede feo: terminado enseña más que perfecto.","Git desde temprano: un commit por avance pequeño es tu botón de deshacer."],
 footerP:"CódigoVivo es un proyecto abierto y gratuito. Tu progreso vive solo en tu navegador.",theme:"Tema",menu:"Menú"},
-en:{home:"Home",learn:"Learn",practice:"Practice",exams:"Exams",editor:"Editor",fast:"Fast track",tagline:"HTML, CSS, JavaScript, JSX, React, JSON, XML, .mjs modules, Supabase, Git and Brevo — understanding the why.",
-heroA:"Learn to build the web,",heroB:"code by code.",heroP:"Lessons on HTML, CSS, JavaScript, JSX, React, JSON, XML, .mjs modules, Supabase, Git and Brevo that explain why each pattern works, what it is used for in real apps and how to remember it fast. Thousands of practices with instant explanations and an editor with live preview and safe labs.",
+en:{home:"Home",learn:"Learn",practice:"Practice",exams:"Exams",editor:"Editor",fast:"Fast track",tagline:"HTML, CSS, JavaScript, JSON, JSX, React, XML, .mjs, Supabase, Git, Brevo, TypeScript, tools, security, SQL, testing, algorithms and real apps — understanding the why.",
+heroA:"Learn to build the web,",heroB:"code by code.",heroP:"Lessons on HTML, CSS, JavaScript, JSON, JSX, React, XML, .mjs, Supabase, Git, Brevo, TypeScript, tools and production, HTTP and security, deep SQL, testing, algorithms and real web apps that explain why each pattern works, what it is used for in real apps and how to remember it fast. Thousands of practices with instant explanations and an editor with live preview and safe labs.",
 start:"Start learning",openEditor:"Open the editor",lessons:"lessons",practices:"practices and questions",tracks:"tracks",free:"free, no account",
 yourProgress:"Your progress",xp:"XP",streak:"day streak",mastery:"mastery",done:"completed",correct:"correct",review:"to review",resetProgress:"Reset progress",resetProgressConfirm:"Erase your CódigoVivo progress in this browser? XP, lessons, answers, mistakes and streak will be gone. This cannot be undone.",
 chooseTrack:"Choose your track",chooseP:"From your first tag to an app with users, data, version control and safe email. Study each track alone or in order.",
@@ -42,7 +42,7 @@ how:"How you learn fast here",how1:"Understand the why",how1p:"Every concept say
 how2:"Practice 14 ways",how2p:"Choose, complete, hunt errors, predict, order, write code, true/false, match, debug, best practices, commands, security, refactor and real scenarios.",
 how3:"Build with live preview",how3p:"Write HTML, CSS, JS or React and watch the page change as you type, and try safe JSON, XML, .mjs, Git and Brevo labs that never touch anything real.",
 all:"All",level:"Level",beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced",search:"Search…",
-what:"What it is",why:"Why it works this way",use:"What it is used for in real life",commonError:"Common mistake",fastWay:"Fast way to learn it",
+what:"What it is",why:"Why it works this way",use:"What it is used for in real life",commonError:"Common mistake",fastWay:"Fast way to learn it",stepByStep:"Step by step",checkpoint:"Checkpoint challenge",capstones:"Complete guided projects",capstonesP:"Four products from start to deployment, with steps in order.",
 markDone:"Mark as learned",learned:"Learned ✓",practiceThis:"Practice this track",back:"← Back",copy:"Copy",
 type:"Type",mode:"Mode",allItems:"All",mistakes:"My mistakes",spaced:"Spaced review",newOnly:"New",available:"available",
 check:"Check",next:"Next →",correctMsg:"Correct. ",wrongMsg:"Close. ",realUse:"Real use: ",answerWas:"Answer: ",
@@ -135,6 +135,7 @@ function viewHome(el){
  </div></section>
  <section class="block"><h2>${T.chooseTrack}</h2><p class="lead">${esc(T.chooseP)}</p>
   <div class="grid c3" style="margin-top:1.2rem">${TRACKS.map(trackCard).join("")}</div></section>
+ <section class="block"><h2>${T.capstones}</h2><p class="lead">${esc(T.capstonesP)}</p><div class="grid c2" style="margin-top:1.2rem">${CAPSTONES.map(p=>`<article class="card"><h3>${esc(tx(p.title))}</h3><p>${esc(tx(p.goal))}</p><div class="cta"><a class="btn small" href="#ruta">${T.stepByStep}</a></div></article>`).join("")}</div></section>
  <section class="block"><h2>${T.how}</h2><div class="grid c3">
   ${[[T.how1,T.how1p],[lang==="en"?`Practice ${countTypes()} ways`:`Practica de ${countTypes()} maneras`,T.how2p],[T.how3,T.how3p]].map(([a,b],i)=>`<div class="card"><span class="mark" style="--c:${["#3ecf8e","#53d8fb","#8b6cff"][i]}">${i+1}</span><h3 style="margin-top:.7rem">${esc(a)}</h3><p>${esc(b)}</p></div>`).join("")}
  </div></section>`;
@@ -157,6 +158,8 @@ function viewLearn(el,trackId,lessonId){
    <h4>${T.use}</h4><p>${esc(tx(c.use))}</p>
    <h4>${T.commonError}</h4><div class="err">${esc(tx(c.error))}</div>
    <h4>${T.fastWay}</h4><div class="fast"><b>${esc(tx(c.fast))}</b></div>
+   ${c.steps?`<h4>${T.stepByStep}</h4><ol>${c.steps.map(x=>`<li>${esc(tx(x))}</li>`).join("")}</ol>
+   <h4>${T.checkpoint}</h4><div class="card"><p>${esc(tx(c.checkpoint))}</p></div>`:""}
    <div class="cta"><button class="btn" id="done">${progress.lessons[c.id]?T.learned:T.markDone}</button>
    <a class="btn ghost" href="#practicas/${c.track}">${T.practiceThis}</a>
    <a class="btn ghost" href="#editor">${T.openEditor}</a></div></section>`;
@@ -315,6 +318,8 @@ function viewFast(el){
     <h4>${T.build}</h4><p>${esc(tx(st.build))}</p>
     <p>${(st.tracks||[]).map(id=>{const tr=TRACKS.find(x=>x.id===id);return tr?`<a class="pill" href="#aprender/${tr.id}">${esc(tr.name)}</a>`:""}).join(" ")}</p>
    </article>`).join("")}</div>`:""}
+  ${CAPSTONES.length?`<h2 style="margin-top:2rem">${T.capstones}</h2><p class="lead">${esc(T.capstonesP)}</p>
+  <div class="grid c2" style="margin-top:1.2rem">${CAPSTONES.map(p=>`<article class="card"><h3>${esc(tx(p.title))}</h3><p>${esc(tx(p.goal))}</p><ol>${p.steps.map(x=>`<li>${esc(tx(x))}</li>`).join("")}</ol></article>`).join("")}</div>`:""}
   <h2 style="margin-top:2rem">${T.studyTitle}</h2>
   <div class="card" style="margin-top:1rem"><ul>${T.studyTips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
   <div class="grid c2" style="margin-top:1.2rem">${TRACKS.map(tr=>`

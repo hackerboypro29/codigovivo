@@ -1,16 +1,16 @@
 "use strict";
 const {TRACKS,CONCEPTS,ITEMS,COUNTS,PLAN=[],CAPSTONES=[]}=window.CV;
 const I18N={
-es:{home:"Inicio",learn:"Aprender",practice:"Prácticas",exams:"Exámenes",editor:"Editor",fast:"Ruta rápida",tagline:"HTML, CSS, JavaScript, JSON, JSX, React, XML, .mjs, Supabase, Git, Brevo, TypeScript, herramientas, seguridad, SQL, pruebas, algoritmos y apps reales — entendiendo el porqué.",
-heroA:"Aprende a crear la web,",heroB:"código a código.",heroP:"Lecciones de HTML, CSS, JavaScript, JSON, JSX, React, XML, .mjs, Supabase, Git, Brevo, TypeScript, herramientas y producción, HTTP y seguridad, SQL profundo, pruebas, algoritmos y apps web reales que explican por qué funciona cada patrón, para qué se usa en apps reales y cómo recordarlo rápido. Miles de prácticas con explicación al instante y un editor con vista previa y laboratorios seguros.",
+es:{home:"Inicio",learn:"Aprender",practice:"Prácticas",exams:"Exámenes",editor:"Editor",fast:"Ruta rápida",tagline:"HTML, CSS, JavaScript, JSON, Python de principiante a profesional, JSX, React, XML, .mjs, Supabase, Git, Brevo, TypeScript, herramientas, seguridad, SQL, pruebas, algoritmos y apps reales — entendiendo el porqué.",
+heroA:"Aprende a crear la web,",heroB:"código a código.",heroP:"Lecciones de HTML, CSS, JavaScript, JSON, Python completo de principiante a profesional (60 lecciones y miles de ejemplos y exámenes), JSX, React, XML, .mjs, Supabase, Git, Brevo, TypeScript, herramientas y producción, HTTP y seguridad, SQL profundo, pruebas, algoritmos y apps web reales que explican por qué funciona cada patrón, para qué se usa en apps reales y cómo recordarlo rápido. Miles de prácticas con explicación al instante y un editor con vista previa y laboratorios seguros.",
 start:"Empezar a aprender",openEditor:"Abrir el editor",lessons:"lecciones",practices:"prácticas y preguntas",tracks:"rutas",free:"gratis, sin cuenta",
 yourProgress:"Tu progreso",xp:"XP",streak:"días de racha",mastery:"dominio",done:"completadas",correct:"aciertos",review:"para repasar",resetProgress:"Reiniciar progreso",resetProgressConfirm:"¿Borrar tu progreso de CódigoVivo en este navegador? Se van XP, lecciones, respuestas, errores y racha. No se puede deshacer.",
-chooseTrack:"Escoge tu ruta",chooseP:"De la primera etiqueta a una app con usuarios, datos, control de versiones y correo seguro. Cada ruta se puede estudiar sola o en orden.",
+chooseTrack:"Escoge tu ruta",chooseP:"De la primera etiqueta y tu primer print en Python a una app con usuarios, datos, APIs, control de versiones y correo seguro. Cada ruta se puede estudiar sola o en orden.",
 how:"Cómo se aprende rápido aquí",how1:"Entiende el porqué",how1p:"Cada concepto dice qué es, por qué funciona así, dónde se usa de verdad y el error que todos cometen.",
 how2:"Practica de 14 maneras",how2p:"Elegir, completar, cazar errores, predecir, ordenar, escribir código, verdadero/falso, relacionar, depurar, buenas prácticas, comandos, seguridad, refactorizar y escenarios reales.",
-how3:"Crea con preview en vivo",how3p:"Escribe HTML, CSS, JS o React y mira la página cambiar mientras escribes, y prueba laboratorios seguros de JSON, XML, .mjs, Git y Brevo sin tocar nada real.",
+how3:"Crea con preview en vivo",how3p:"Escribe HTML, CSS, JS o React y mira la página cambiar mientras escribes, y prueba laboratorios seguros de Python, JSON, XML, .mjs, Git y Brevo sin tocar nada real.",
 all:"Todo",level:"Nivel",beginner:"Principiante",intermediate:"Intermedio",advanced:"Avanzado",search:"Buscar…",
-what:"Qué es",why:"Por qué funciona así",use:"Para qué se usa en la vida real",commonError:"Error común",fastWay:"Forma rápida de aprenderlo",stepByStep:"Paso a paso",checkpoint:"Reto de comprobación",capstones:"Proyectos guiados completos",capstonesP:"Cuatro productos de principio a despliegue, con pasos en orden.",
+what:"Qué es",why:"Por qué funciona así",use:"Para qué se usa en la vida real",commonError:"Error común",fastWay:"Forma rápida de aprenderlo",stepByStep:"Paso a paso",checkpoint:"Reto de comprobación",capstones:"Proyectos guiados completos",capstonesP:"Cinco productos de principio a despliegue, con pasos en orden, incluido uno completo en Python.",
 markDone:"Marcar aprendida",learned:"Aprendida ✓",practiceThis:"Practicar esta ruta",back:"← Volver",copy:"Copiar",
 type:"Tipo",mode:"Modo",allItems:"Todas",mistakes:"Mis errores",spaced:"Repaso espaciado",newOnly:"Nuevas",available:"disponibles",
 check:"Comprobar",next:"Siguiente →",correctMsg:"Correcto. ",wrongMsg:"Casi. ",realUse:"Uso real: ",answerWas:"Respuesta: ",
@@ -19,7 +19,7 @@ examTitle:"Exámenes con reloj",examP:"Mezclados o por ruta, con explicación en
 timeLeft:"Tiempo",question:"Pregunta",of:"de",score:"Nota",examDone:"Examen terminado",again:"Otro examen",reviewMistakes:"Repasar errores",timesUp:"Se acabó el tiempo.",
 fastTitle:"Ruta rápida y chuletas",fastP:"Un plan por etapas, patrones que se repiten, atajos, proyectos pequeños y «si ves X, piensa Y» para cada ruta.",
 route:"Ruta",patterns:"Patrones que se repiten",signals:"Si ves X, piensa Y",projects:"Proyectos pequeños",cheat:"Chuleta",
-editorTitle:"Editor con vista previa en vivo",editorP:"Escribe y mira tu página al mismo tiempo. La vista se actualiza sola mientras escribes; el código web corre aislado en un marco seguro y JSON, XML, .mjs, Git y Brevo son laboratorios locales que no ejecutan ni envían nada real.",
+editorTitle:"Editor con vista previa en vivo",editorP:"Escribe y mira tu página al mismo tiempo. La vista se actualiza sola mientras escribes; el código web corre aislado en un marco seguro y Python, JSON, XML, .mjs, Git y Brevo son laboratorios locales que no ejecutan ni envían nada real.",
 livePreview:"Vista previa en vivo",code:"Código",preview:"Vista previa",auto:"automática",consoleEmpty:"Consola: sin mensajes todavía.",
 desktop:"Escritorio",tablet:"Tableta",mobile:"Móvil",refresh:"Actualizar",fullscreen:"Pantalla completa",reset:"Reiniciar",download:"Descargar",
 editorHint:"Consejo: cambia un color, un texto o un número y mira la vista previa. Si algo falla, la consola lo explica sin romper el editor.",
@@ -33,16 +33,16 @@ types:{choice:"Opción múltiple",fill:"Completar código",error:"Detectar el er
 practiceTypes:"tipos de práctica",planTitle:"Plan de aprendizaje",planP:"Un camino original por etapas: entiende una base, construye algo pequeño con ella y solo entonces sube de nivel.",stage:"Etapa",focus:"Enfoque",build:"Construye",
 studyTitle:"Cómo estudiar sin quemarte",studyTips:["Sesiones cortas y seguidas ganan: 25 minutos hoy valen más que 5 horas un domingo al mes.","Primero la lección, luego prácticas de esa ruta el mismo día: leer sin practicar se evapora.","Escribe el código a mano en el editor y rómpelo a propósito; el error que viste no se olvida.","Repite tus errores con el repaso espaciado hasta que salgan sin pensar.","Termina cada etapa construyendo su proyecto pequeño, aunque quede feo: terminado enseña más que perfecto.","Git desde temprano: un commit por avance pequeño es tu botón de deshacer."],
 footerP:"CódigoVivo es un proyecto abierto y gratuito. Tu progreso vive solo en tu navegador.",theme:"Tema",menu:"Menú"},
-en:{home:"Home",learn:"Learn",practice:"Practice",exams:"Exams",editor:"Editor",fast:"Fast track",tagline:"HTML, CSS, JavaScript, JSON, JSX, React, XML, .mjs, Supabase, Git, Brevo, TypeScript, tools, security, SQL, testing, algorithms and real apps — understanding the why.",
-heroA:"Learn to build the web,",heroB:"code by code.",heroP:"Lessons on HTML, CSS, JavaScript, JSON, JSX, React, XML, .mjs, Supabase, Git, Brevo, TypeScript, tools and production, HTTP and security, deep SQL, testing, algorithms and real web apps that explain why each pattern works, what it is used for in real apps and how to remember it fast. Thousands of practices with instant explanations and an editor with live preview and safe labs.",
+en:{home:"Home",learn:"Learn",practice:"Practice",exams:"Exams",editor:"Editor",fast:"Fast track",tagline:"HTML, CSS, JavaScript, JSON, Python from beginner to professional, JSX, React, XML, .mjs, Supabase, Git, Brevo, TypeScript, tools, security, SQL, testing, algorithms and real apps — understanding the why.",
+heroA:"Learn to build the web,",heroB:"code by code.",heroP:"Lessons on HTML, CSS, JavaScript, JSON, complete Python from beginner to professional (60 lessons and thousands of examples and exams), JSX, React, XML, .mjs, Supabase, Git, Brevo, TypeScript, tools and production, HTTP and security, deep SQL, testing, algorithms and real web apps that explain why each pattern works, what it is used for in real apps and how to remember it fast. Thousands of practices with instant explanations and an editor with live preview and safe labs.",
 start:"Start learning",openEditor:"Open the editor",lessons:"lessons",practices:"practices and questions",tracks:"tracks",free:"free, no account",
 yourProgress:"Your progress",xp:"XP",streak:"day streak",mastery:"mastery",done:"completed",correct:"correct",review:"to review",resetProgress:"Reset progress",resetProgressConfirm:"Erase your CódigoVivo progress in this browser? XP, lessons, answers, mistakes and streak will be gone. This cannot be undone.",
-chooseTrack:"Choose your track",chooseP:"From your first tag to an app with users, data, version control and safe email. Study each track alone or in order.",
+chooseTrack:"Choose your track",chooseP:"From your first tag and your first Python print to an app with users, data, APIs, version control and safe email. Study each track alone or in order.",
 how:"How you learn fast here",how1:"Understand the why",how1p:"Every concept says what it is, why it works that way, where it is really used and the mistake everyone makes.",
 how2:"Practice 14 ways",how2p:"Choose, complete, hunt errors, predict, order, write code, true/false, match, debug, best practices, commands, security, refactor and real scenarios.",
-how3:"Build with live preview",how3p:"Write HTML, CSS, JS or React and watch the page change as you type, and try safe JSON, XML, .mjs, Git and Brevo labs that never touch anything real.",
+how3:"Build with live preview",how3p:"Write HTML, CSS, JS or React and watch the page change as you type, and try safe Python, JSON, XML, .mjs, Git and Brevo labs that never touch anything real.",
 all:"All",level:"Level",beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced",search:"Search…",
-what:"What it is",why:"Why it works this way",use:"What it is used for in real life",commonError:"Common mistake",fastWay:"Fast way to learn it",stepByStep:"Step by step",checkpoint:"Checkpoint challenge",capstones:"Complete guided projects",capstonesP:"Four products from start to deployment, with steps in order.",
+what:"What it is",why:"Why it works this way",use:"What it is used for in real life",commonError:"Common mistake",fastWay:"Fast way to learn it",stepByStep:"Step by step",checkpoint:"Checkpoint challenge",capstones:"Complete guided projects",capstonesP:"Five products from start to deployment, with steps in order, including a complete Python one.",
 markDone:"Mark as learned",learned:"Learned ✓",practiceThis:"Practice this track",back:"← Back",copy:"Copy",
 type:"Type",mode:"Mode",allItems:"All",mistakes:"My mistakes",spaced:"Spaced review",newOnly:"New",available:"available",
 check:"Check",next:"Next →",correctMsg:"Correct. ",wrongMsg:"Close. ",realUse:"Real use: ",answerWas:"Answer: ",
@@ -51,7 +51,7 @@ examTitle:"Timed exams",examP:"Mixed or by track, with an explanation on every a
 timeLeft:"Time",question:"Question",of:"of",score:"Score",examDone:"Exam finished",again:"Another exam",reviewMistakes:"Review mistakes",timesUp:"Time is up.",
 fastTitle:"Fast track and cheat sheets",fastP:"A staged plan, repeating patterns, shortcuts, small projects and “if you see X, think Y” for every track.",
 route:"Route",patterns:"Patterns that repeat",signals:"If you see X, think Y",projects:"Small projects",cheat:"Cheat sheet",
-editorTitle:"Editor with live preview",editorP:"Write and see your page at the same time. The preview updates by itself as you type; web code runs isolated in a safe frame, and JSON, XML, .mjs, Git and Brevo are local labs that never run or send anything real.",
+editorTitle:"Editor with live preview",editorP:"Write and see your page at the same time. The preview updates by itself as you type; web code runs isolated in a safe frame, and Python, JSON, XML, .mjs, Git and Brevo are local labs that never run or send anything real.",
 livePreview:"Live preview",code:"Code",preview:"Preview",auto:"automatic",consoleEmpty:"Console: no messages yet.",
 desktop:"Desktop",tablet:"Tablet",mobile:"Mobile",refresh:"Refresh",fullscreen:"Fullscreen",reset:"Reset",download:"Download",
 editorHint:"Tip: change a color, a text or a number and watch the preview. If something fails, the console explains it without breaking the editor.",
@@ -87,7 +87,7 @@ function stats(){
 }
 function applyChrome(){
  document.documentElement.lang=lang;document.documentElement.dataset.theme=theme;
- document.title=lang==="en"?"CódigoVivo — Learn HTML, CSS, JavaScript, JSX, React, JSON, XML, .mjs, Supabase, Git and Brevo":"CódigoVivo — Aprende HTML, CSS, JavaScript, JSX, React, JSON, XML, .mjs, Supabase, Git y Brevo";
+ document.title=lang==="en"?"CódigoVivo — Learn HTML, CSS, JavaScript, JSON, Python, JSX, React, XML, .mjs, Supabase, Git and Brevo":"CódigoVivo — Aprende HTML, CSS, JavaScript, JSON, Python, JSX, React, XML, .mjs, Supabase, Git y Brevo";
  const T=t();
  $("#nav").innerHTML=[["inicio",T.home],["aprender",T.learn],["practicas",T.practice],["examenes",T.exams],["editor",T.editor],["ruta",T.fast]]
   .map(([h,n])=>`<a href="#${h}" data-route="${h}">${esc(n)}</a>`).join("");
@@ -336,7 +336,7 @@ function viewFast(el){
 function viewEditor(el,mode){
  const T=t();
  el.innerHTML=`<section class="block"><h1>${T.editorTitle}</h1><p class="lead">${esc(T.editorP)}</p><div id="editor"></div></section>`;
- window.CVEditor.render($("#editor"),{lang,t:T,mode:["web","react","json","xml","mjs","supabase","git","brevo"].includes(mode)?mode:"web"});
+ window.CVEditor.render($("#editor"),{lang,t:T,mode:["web","react","python","json","xml","mjs","supabase","git","brevo"].includes(mode)?mode:"web"});
 }
 function route(){
  applyChrome();

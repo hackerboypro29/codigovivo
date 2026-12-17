@@ -147,7 +147,7 @@ create policy "owner reads" on public.tareas
 create policy "owner creates" on public.tareas
   for insert with check (auth.uid() = user_id);`}
 };
-/* Laboratorios locales y seguros: JSON, XML, .mjs, Git (simulador) y Brevo (sin enviar).
+/* Laboratorios locales y seguros: Python (revisión estática, sin ejecutar), JSON, XML, .mjs, Git (simulador) y Brevo (sin enviar).
    Nada de esto ejecuta Node, toca Git real, hace red ni pide llaves.
    Límites honestos: JSON se valida con JSON.parse, así que la posición del
    error depende del navegador, una clave repetida no se detecta (gana la
@@ -168,6 +168,10 @@ es:{check:"Revisión local",xmlValid:"Bien formado ✓",xmlBad:"Todavía no es X
  mjsNote:"Revisión estática local: este código NO se ejecuta aquí. Guárdalo y córrelo tú con: node app.mjs",
  imports:"Imports",exports:"Exports",none:"ninguno",mjsOk:"Sin avisos: se ve como un módulo ESM limpio.",
  mjsWarnings:{require:"require() es CommonJS; en .mjs usa import.",moduleExports:"module.exports es CommonJS; en .mjs usa export.",missingExtension:"Un import relativo va sin extensión: en Node ESM escribe la ruta completa, ./archivo.mjs.",dirname:"__dirname y __filename no existen en ESM; usa import.meta.url.",noExports:"No exporta nada: bien si es el archivo principal, raro si es una librería."},
+ pyNote:"Revisión estática local: este Python NO se ejecuta aquí ni hace red. Guárdalo y córrelo tú con: python3 app.py. Es una revisión con reglas simples, no el intérprete: puede dar falsos avisos en código avanzado.",
+ pyOk:"Sin avisos: se ve como Python limpio. Córrelo tú con python3 app.py.",
+ pyLines:"líneas",pyFunctions:"funciones",pyClasses:"clases",
+ pyWarnings:{empty:"Está vacío: escribe al menos un print.",tabs:"Hay tabs indentando: usa 4 espacios siempre, sin mezclar.",indentSize:"Alguna indentación no es múltiplo de 4 espacios.",indentBlock:"Tras una línea con : el bloque debe ir indentado.",missingColon:"Falta el : al final de if/for/while/def/class/with.",printParens:"print sin paréntesis es Python 2: usa print(...).",assignCondition:"En la condición hay = (guardar) en vez de == (comparar).",mutableDefault:"Default mutable ([] o {}) compartido entre llamadas: usa None.",bareExcept:"except pelado traga todos los errores: nombra el tipo.",evalExec:"eval/exec ejecutan texto como código: peligroso con datos de fuera.",shellTrue:"shell=True u os.system con texto externo inyecta comandos: usa lista de argumentos.",pickle:"pickle con datos de fuera puede ejecutar código: usa JSON validado.",importStar:"import * esconde de dónde viene cada nombre.",eqNone:"Compara con is None / is not None, no con ==.",eqBool:"No compares == True/False: usa el valor directo o not.",longLine:"Hay líneas de más de 100 caracteres: parte para leer mejor.",inputConvert:"input devuelve texto: convierte con int()/float() antes de operar.",fstringBraces:"Llaves de f-string desbalanceadas o vacías.",secret:"Parece que hay un secreto pegado en el código: muévelo a una variable de entorno."},
  gitNote:"Simulador: no es Git real, no toca tus archivos ni GitHub y no hace red. Prueba el ciclo completo sin miedo; los comandos destructivos se bloquean y se explican.",
  gitRun:"Probar comando",gitTry:"Prueba:",gitState:"Estado simulado",branch:"Rama",staged:"en stage",modified:"modificados",untracked:"sin seguir",commits:"commits",gitReset:"Reiniciar simulador",gitEmpty:"Escribe un comando, por ejemplo: git status",
  brevoNote:"Constructor local: NO envía correo y no pide ninguna llave. La llave de Brevo vive solo en el servidor, en una variable de entorno (por ejemplo BREVO_API_KEY), jamás en el navegador ni en Git. Por SMTP se usa el puerto 587 con STARTTLS.",
@@ -192,6 +196,10 @@ en:{check:"Local check",xmlValid:"Well-formed ✓",xmlBad:"Not valid XML yet",ro
  mjsNote:"Local static check: this code is NOT run here. Save it and run it yourself with: node app.mjs",
  imports:"Imports",exports:"Exports",none:"none",mjsOk:"No warnings: it looks like a clean ESM module.",
  mjsWarnings:{require:"require() is CommonJS; in .mjs use import.",moduleExports:"module.exports is CommonJS; in .mjs use export.",missingExtension:"A relative import has no extension: in Node ESM write the full path, ./file.mjs.",dirname:"__dirname and __filename do not exist in ESM; use import.meta.url.",noExports:"It exports nothing: fine for a main file, odd for a library."},
+ pyNote:"Local static check: this Python is NOT run here and makes no network calls. Save it and run it yourself with: python3 app.py. It is a simple rule check, not the interpreter: advanced code may get false warnings.",
+ pyOk:"No warnings: it looks like clean Python. Run it yourself with python3 app.py.",
+ pyLines:"lines",pyFunctions:"functions",pyClasses:"classes",
+ pyWarnings:{empty:"It is empty: write at least one print.",tabs:"Tabs are indenting: always use 4 spaces, never mix.",indentSize:"Some indentation is not a multiple of 4 spaces.",indentBlock:"After a line with : the block must be indented.",missingColon:"Missing : at the end of if/for/while/def/class/with.",printParens:"print without parentheses is Python 2: use print(...).",assignCondition:"The condition has = (store) instead of == (compare).",mutableDefault:"Mutable default ([] or {}) shared across calls: use None.",bareExcept:"Bare except swallows every error: name the type.",evalExec:"eval/exec run text as code: dangerous with outside data.",shellTrue:"shell=True or os.system with outside text injects commands: use an argument list.",pickle:"pickle with outside data can run code: use validated JSON.",importStar:"import * hides where each name comes from.",eqNone:"Compare with is None / is not None, not ==.",eqBool:"Do not compare == True/False: use the value directly or not.",longLine:"Some lines exceed 100 characters: split for readability.",inputConvert:"input returns text: convert with int()/float() before operating.",fstringBraces:"Unbalanced or empty f-string braces.",secret:"A secret seems pasted in the code: move it to an environment variable."},
  gitNote:"Simulator: this is not real Git, it touches neither your files nor GitHub, and it makes no network calls. Try the whole cycle safely; destructive commands are blocked and explained.",
  gitRun:"Try command",gitTry:"Try:",gitState:"Simulated state",branch:"Branch",staged:"staged",modified:"modified",untracked:"untracked",commits:"commits",gitReset:"Reset simulator",gitEmpty:"Type a command, for example: git status",
  brevoNote:"Local builder: it does NOT send email and never asks for a key. The Brevo key lives only on the server, in an environment variable (for example BREVO_API_KEY), never in the browser or in Git. Over SMTP, use port 587 with STARTTLS.",
@@ -272,6 +280,58 @@ function checkMjs(code){
  if(/\b__dirname\b|\b__filename\b/.test(s))warnings.push("dirname");
  if(!exports.length)warnings.push("noExports");
  return {imports,dynamicImports,exports,warnings};
+}
+function checkPython(code){
+ const s=String(code==null?"":code);
+ const lines=s.split("\n");
+ const errors=[],warnings=[];
+ const add=(list,c)=>{if(!list.includes(c))list.push(c)};
+ if(!s.trim())add(errors,"empty");
+ const noComments=lines.map(l=>l.replace(/#.*$/,"")).join("\n");
+ let prevBlock=false;
+ const inputVars=new Set();
+ lines.forEach(raw=>{
+  const line=raw.replace(/\s+$/,"");
+  const trimmed=line.trim();
+  if(!trimmed||trimmed.startsWith("#"))return;
+  if(/^\t/.test(line)||/^ +\t/.test(line))add(warnings,"tabs");
+  const indent=(line.match(/^ */)||[""])[0].length;
+  if(indent%4!==0&&!/^[\])}]/.test(trimmed))add(warnings,"indentSize");
+  if(prevBlock&&indent===0)add(errors,"indentBlock");
+  prevBlock=/:\s*(#.*)?$/.test(line)&&/^\s*(if|elif|else|for|while|def|class|try|except|finally|with|async\s+def)\b/.test(line);
+  if(/^\s*(if|elif|for|while|def|class|with|except)\b/.test(line)&&!line.includes(":")&&!line.trimEnd().endsWith("\\"))add(errors,"missingColon");
+  if(/^\s*else\b/.test(line)&&!/^\s*else\s*:/.test(line))add(errors,"missingColon");
+  if(/^\s*print\s+[^(\s]/.test(line))add(errors,"printParens");
+  if(/^\s*(if|elif|while)\b[^#]*[^=!<>+\-*/%&|^~:]\s=(?!=)/.test(line))add(errors,"assignCondition");
+  if(/^\s*def\s+\w+\s*\([^)]*=\s*(\[\]|\{\}|set\(\))/.test(line))add(warnings,"mutableDefault");
+  if(/^\s*except\s*:/.test(line))add(warnings,"bareExcept");
+  if(/\b(eval|exec)\s*\(/.test(line))add(warnings,"evalExec");
+  if(/shell\s*=\s*True/.test(line)||/\bos\.system\s*\(/.test(line))add(warnings,"shellTrue");
+  if(/\bpickle\.loads?\s*\(/.test(line))add(warnings,"pickle");
+  if(/^\s*from\s+\S+\s+import\s+\*/.test(line))add(warnings,"importStar");
+  if(/==\s*None\b|!=\s*None\b/.test(line))add(warnings,"eqNone");
+  if(/==\s*(True|False)\b/.test(line))add(warnings,"eqBool");
+  if(line.length>100)add(warnings,"longLine");
+  const im=line.match(/^\s*([A-Za-z_]\w*)\s*=\s*input\s*\(/);
+  if(im)inputVars.add(im[1]);
+  for(const v of inputVars){
+   if(new RegExp("\\b"+v+"\\s*(\\+|\\*|-|/|>|<|>=|<=)\\s*\\d").test(line)&&!/^\s*[A-Za-z_]\w*\s*=\s*(int|float)\s*\(/.test(line))add(warnings,"inputConvert");
+  }
+  for(const m of line.matchAll(/\bf(['"])((?:(?!\1).)*)\1/g)){
+   const body=m[2],opens=(body.match(/\{/g)||[]).length,closes=(body.match(/\}/g)||[]).length;
+   if(opens!==closes||/\{\s*\}/.test(body))add(errors,"fstringBraces");
+  }
+ });
+ const secret=/(api[_-]?key|secret|token|password|passwd|clave)\s*=\s*["'][^"'\s]{6,}["']/i.test(s)||/\b(xkeysib-|sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{16,})/.test(s);
+ if(secret)add(warnings,"secret");
+ const stats={
+  lines:lines.filter(l=>l.trim()).length,
+  functions:(noComments.match(/^\s*(?:async\s+)?def\s+\w+/gm)||[]).length,
+  classes:(noComments.match(/^\s*class\s+\w+/gm)||[]).length,
+  imports:[...noComments.matchAll(/^\s*(?:import|from)\s+([A-Za-z_][\w.]*)/gm)].map(m=>m[1]),
+  prints:(noComments.match(/\bprint\s*\(/g)||[]).length,
+  hasMain:/__name__\s*==\s*['"]__main__['"]/.test(s)};
+ return {valid:!errors.length,errors,warnings,secret,stats};
 }
 function gitHash(s){let h=5381;for(let i=0;i<String(s).length;i++)h=((h*33)^String(s).charCodeAt(i))>>>0;return h.toString(16).padStart(7,"0").slice(0,7)}
 function createGitState(){
@@ -545,6 +605,51 @@ console.log(saludar(nombre), total([3, 4, 5]));
 // el await de nivel superior funciona en .mjs, no en CommonJS
 const texto = await readFile(new URL("./notas.txt", import.meta.url), "utf8");
 console.log(texto.length, "caracteres");`;
+TEMPLATES.python=lang=>lang==="en"?`# app.py — Python lab. This page does NOT run it:
+# save it and run it yourself with: python3 app.py
+import math
+
+
+def greet(name):
+    return f"Hello, {name}"
+
+
+class Counter:
+    def __init__(self):
+        self.total = 0
+
+    def add(self, amount):
+        self.total += amount
+        return self.total
+
+
+if __name__ == "__main__":
+    counter = Counter()
+    print(greet("Ana"))
+    print("Total:", counter.add(3), "root:", math.sqrt(81))
+`:`# app.py — laboratorio Python. Esta página NO lo ejecuta:
+# guárdalo y córrelo tú con: python3 app.py
+import math
+
+
+def saludar(nombre):
+    return f"Hola, {nombre}"
+
+
+class Contador:
+    def __init__(self):
+        self.total = 0
+
+    def sumar(self, cantidad):
+        self.total += cantidad
+        return self.total
+
+
+if __name__ == "__main__":
+    contador = Contador()
+    print(saludar("Ana"))
+    print("Total:", contador.sumar(3), "raíz:", math.sqrt(81))
+`;
 TEMPLATES.brevo=lang=>lang==="en"
  ?{senderName:"My App",senderEmail:"hello@example.com",toEmail:"ana@example.com",toName:"Ana",
    subject:"Welcome, Ana",html:"<h1>Hi, Ana</h1>\n<p>Your account is ready.</p>",templateId:"",params:'{"name":"Ana"}'}
@@ -569,10 +674,11 @@ function render(el,ctx){
  let logs=[];
  let xmlKind="sitemap",xml=TEMPLATES.xml(lang,xmlKind),mjs=TEMPLATES.mjs(lang),brevo=TEMPLATES.brevo(lang);
  let jsonKind="datos",jsonText=TEMPLATES.json(lang,jsonKind);
+ let python=TEMPLATES.python(lang);
  let gitState=createGitState(),gitHistory=[];
  el.innerHTML=`
  <div class="edtabs" role="tablist" aria-label="${esc(t.editor)}">
-  ${[["web","HTML · CSS · JS"],["react","JSX · React"],["json","JSON"],["xml","XML"],["mjs",".mjs"],["supabase","Supabase"],["git","Git"],["brevo","Brevo"]].map(([m,n])=>`<button class="edtab" role="tab" data-mode="${m}" aria-selected="${m===mode}">${n}</button>`).join("")}
+  ${[["web","HTML · CSS · JS"],["react","JSX · React"],["python","Python"],["json","JSON"],["xml","XML"],["mjs",".mjs"],["supabase","Supabase"],["git","Git"],["brevo","Brevo"]].map(([m,n])=>`<button class="edtab" role="tab" data-mode="${m}" aria-selected="${m===mode}">${n}</button>`).join("")}
   <span class="live" style="margin-left:auto"><i></i>${esc(t.livePreview)}</span>
  </div>
  <div class="mobiletabs"><button class="edtab" data-show="code">${esc(t.code)}</button><button class="edtab" data-show="preview">${esc(t.preview)}</button></div>
@@ -588,6 +694,7 @@ function render(el,ctx){
  function paint(){
   logs=[];
   if(mode==="supabase"){paintSupabase();return}
+  if(mode==="python"){paintPython();return}
   if(mode==="json"){paintJSON();return}
   if(mode==="xml"){paintXML();return}
   if(mode==="mjs"){paintMjs();return}
@@ -793,6 +900,37 @@ function render(el,ctx){
    download:()=>labDownload("app.mjs",mjs)});
   summary();
  }
+ function paintPython(){
+  const L=LAB[lang]||LAB.es;
+  body.innerHTML=`<div class="split" data-show="code">
+   <div class="pane codepane"><div class="panebar"><span class="filetab" aria-selected="true">app.py</span>${labActions()}</div>
+    <textarea class="code" id="edcode" spellcheck="false" aria-label="Python"></textarea></div>
+   <div class="pane previewpane"><div class="panebar"><span class="live"><i></i>${esc(L.check)} · ${esc(t.auto)}</span></div>
+    <div id="labout" style="padding:1.1rem"></div></div></div>
+   <p class="muted small">${esc(L.pyNote)}</p>`;
+  const ta=body.querySelector("#edcode");ta.value=python;labTab(ta);
+  const summary=()=>{
+   const r=checkPython(python); // revisión estática local; Python nunca se ejecuta aquí
+   body.querySelectorAll('[data-lab="copy"],[data-lab="download"]').forEach(b=>{b.disabled=r.secret});
+   const s=r.stats;
+   body.querySelector("#labout").innerHTML=`
+    ${r.secret?`<div class="warn">${esc(L.secretWarn)}</div>`:""}
+    <div class="feedback ${r.valid&&!r.warnings.length?"good":"bad"}">${r.valid&&!r.warnings.length?`<b>${esc(L.pyOk)}</b>`
+      :r.errors.concat(r.warnings).map(c=>`<p>${esc(L.pyWarnings[c]||c)}</p>`).join("")}</div>
+    <p><span class="pill">${s.lines} ${esc(L.pyLines)}</span>
+    <span class="pill">${s.functions} ${esc(L.pyFunctions)}</span>
+    <span class="pill">${s.classes} ${esc(L.pyClasses)}</span>
+    <span class="pill">${esc(L.imports)}: ${s.imports.length?s.imports.map(x=>`<code>${esc(x)}</code>`).join(" "):esc(L.none)}</span>
+    <span class="pill">${s.prints} print</span></p>
+    <div class="codebox"><pre>python3 app.py</pre></div>`;
+  };
+  const auto=debounce(summary,250);
+  ta.addEventListener("input",()=>{python=ta.value;auto()});
+  wireLab({reset:()=>{python=TEMPLATES.python(lang);paint()},
+   copy:()=>{if(!checkPython(python).secret&&navigator.clipboard)navigator.clipboard.writeText(python)},
+   download:()=>{if(!checkPython(python).secret)labDownload("app.py",python)}});
+  summary();
+ }
  function paintGit(){
   const L=LAB[lang]||LAB.es;
   const examples=["git status","git add .",`git commit -m "${lang==="en"?"my progress":"mi avance"}"`,
@@ -899,7 +1037,7 @@ function render(el,ctx){
  el.querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>{const s=body.querySelector(".split");if(s)s.dataset.show=b.dataset.show});
  paint();
 }
-return {render,webDoc,reactDoc,supabaseDoc,debounce,TEMPLATES,LAB,checkJSON,jsonCheck:checkJSON,formatJSON,minifyJSON,validateXMLText,checkMjs,mjsCheck:checkMjs,createGitState,runGitCommand,gitSim,brevoPayload,brevoCheck};
+return {render,webDoc,reactDoc,supabaseDoc,debounce,TEMPLATES,LAB,checkJSON,jsonCheck:checkJSON,formatJSON,minifyJSON,validateXMLText,checkMjs,mjsCheck:checkMjs,createGitState,runGitCommand,gitSim,brevoPayload,brevoCheck,checkPython,pythonCheck:checkPython};
 })();
 if(typeof module!=="undefined"&&module.exports)module.exports=CVEditor;
 if(typeof window!=="undefined")window.CVEditor=CVEditor;

@@ -4,7 +4,7 @@ const require=createRequire(import.meta.url);
 const {TRACKS,CONCEPTS,COUNTS}=require("../assets/data.js");
 const BASE="https://hackerboypro29.github.io/codigovivo";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const slug={html:"html",css:"css",js:"javascript",jsx:"jsx",react:"react",json:"json",xml:"xml",mjs:"mjs",supabase:"supabase",git:"git-github",brevo:"brevo",ts:"typescript",tools:"herramientas-produccion",security:"http-apis-seguridad",sql:"sql",testing:"pruebas",algo:"algoritmos",webapps:"apps-web-reales"};
+const slug={html:"html",css:"css",js:"javascript",python:"python",jsx:"jsx",react:"react",json:"json",xml:"xml",mjs:"mjs",supabase:"supabase",git:"git-github",brevo:"brevo",ts:"typescript",tools:"herramientas-produccion",security:"http-apis-seguridad",sql:"sql",testing:"pruebas",algo:"algoritmos",webapps:"apps-web-reales"};
 const slugEn={...slug,tools:"tools-production",security:"http-apis-security",testing:"testing",algo:"algorithms",webapps:"real-web-apps"};
 const slugOf=(lang,id)=>(lang==="es"?slug:slugEn)[id];
 function page(lang,tr){

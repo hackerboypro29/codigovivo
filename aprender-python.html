@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aprende Python desde cero — lecciones, prácticas y editor en vivo | CódigoVivo</title>
+<meta name="description" content="Python completo: fundamentos, datos, funciones, clases, archivos, APIs, bases de datos, Flask, FastAPI, Django, pruebas, automatización y despliegue, con miles de ejemplos y exámenes. 60 lecciones con el porqué de cada patrón y 3950 prácticas con explicación al instante. Gratis y sin cuenta.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hackerboypro29.github.io/codigovivo/aprender-python.html">
+<link rel="alternate" hreflang="es" href="https://hackerboypro29.github.io/codigovivo/aprender-python.html">
+<link rel="alternate" hreflang="en" href="https://hackerboypro29.github.io/codigovivo/en/learn-python.html">
+<link rel="alternate" hreflang="x-default" href="https://hackerboypro29.github.io/codigovivo/aprender-python.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Aprende Python desde cero — lecciones, prácticas y editor en vivo | CódigoVivo">
+<meta property="og:description" content="Python completo: fundamentos, datos, funciones, clases, archivos, APIs, bases de datos, Flask, FastAPI, Django, pruebas, automatización y despliegue, con miles de ejemplos y exámenes. 60 lecciones con el porqué de cada patrón y 3950 prácticas con explicación al instante. Gratis y sin cuenta."><meta property="og:url" content="https://hackerboypro29.github.io/codigovivo/aprender-python.html">
+<meta property="og:image" content="https://hackerboypro29.github.io/codigovivo/assets/og.svg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Aprende Python desde cero — lecciones, prácticas y editor en vivo | CódigoVivo","description":"Python completo: fundamentos, datos, funciones, clases, archivos, APIs, bases de datos, Flask, FastAPI, Django, pruebas, automatización y despliegue, con miles de ejemplos y exámenes. 60 lecciones con el porqué de cada patrón y 3950 prácticas con explicación al instante. Gratis y sin cuenta.","url":"https://hackerboypro29.github.io/codigovivo/aprender-python.html","inLanguage":"es","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CódigoVivo","url":"https://hackerboypro29.github.io/codigovivo/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}</script>
+</head>
+<body><header class="top"><div class="wrap topin"><a class="logo" href="./"><img src="./assets/logo.svg" width="36" height="36" alt="">Código<b>Vivo</b></a>
+<nav class="main" style="display:flex"><a href="./#aprender/python">Aprender</a><a href="./#practicas/python">Prácticas</a><a href="./#editor">Editor en vivo</a><a href="https://hackerboypro29.github.io/codigovivo/en/learn-python.html">EN</a></nav></div></header>
+<main class="wrap"><section class="block">
+<span class="eyebrow"><span class="dot"></span>60 lecciones · 3950 prácticas</span>
+<h1>Aprende <span class="grad">Python</span> entendiendo el porqué</h1>
+<p class="lead">Python completo: fundamentos, datos, funciones, clases, archivos, APIs, bases de datos, Flask, FastAPI, Django, pruebas, automatización y despliegue, con miles de ejemplos y exámenes.</p>
+<div class="cta"><a class="btn" href="./#aprender/python">Empezar las lecciones</a>
+<a class="btn ghost" href="./#practicas/python">Practicar ahora</a>
+<a class="btn ghost" href="./#editor">Editor con vista previa en vivo</a></div>
+<h2 style="margin-top:2.5rem">La ruta</h2><p>1) Principiante: correr, print, variables, números, texto, input, lógica, bucles, listas, tuplas, diccionarios, sets, funciones, errores, módulos y archivos. 2) Intermedio: comprehensions, slicing, regex, collections, fechas, JSON/CSV, decoradores, generadores, clases, dataclasses, tipos, venv/pip, paquetes, pruebas, APIs, SQLite y Flask/FastAPI/Django. 3) Avanzado: protocolos, async, concurrencia, rendimiento, memoria, seguridad, logging, packaging, calidad, SQLAlchemy, producción, datos, automatización, Docker/CI y arquitectura.</p>
+<h2>Patrones que se repiten</h2><ul><li>Lee Python como frases: nombre = valor, si pasa esto haz aquello, para cada cosa repite.</li><li>La indentación es la estructura: 4 espacios dicen qué vive dentro de qué.</li><li>Datos que entran, función que transforma, resultado que sale: casi todo programa es eso.</li><li>Primero que funcione simple y claro; después rápido, bonito y general.</li></ul>
+<article class="card detail" style="margin:1rem 0">
+<h2>Correr Python: script, REPL y módulos</h2><div class="codebox"><pre># Guarda esto como hola.py y córrelo: python3 hola.py
+print(&#39;Hola, Python&#39;)</pre></div>
+<h4>Qué es</h4><p>Un archivo .py se corre con python3; el REPL (python3 a secas) prueba líneas al momento; -m corre un módulo como programa.</p>
+<h4>Por qué funciona así</h4><p>El intérprete lee tu archivo de arriba abajo y ejecuta cada instrucción en orden.</p>
+<h4>Para qué se usa en la vida real</h4><p>Scripts, automatización, APIs y todo lo demás empieza corriendo un archivo.</p>
+<h4>Error común</h4><div class="err">Editar un archivo y correr otro distinto, o usar python de Python 2.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Archivo que guardas, comando que lo corre: python3 nombre.py.</b></div>
+<h4>Paso a paso</h4><ol><li>Crea hola.py con un print</li><li>Córrelo con python3 hola.py</li><li>Abre el REPL y prueba 2 + 3</li></ol><h4>Reto de comprobación</h4><p>Corre un script y luego prueba tres cuentas en el REPL sin guardar nada.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>print y comentarios</h2><div class="codebox"><pre>nombre = &#39;Ana&#39;  # esto es un comentario
+print(&#39;Hola&#39;, nombre)
+print(&#39;Total:&#39;, 3 + 4)</pre></div>
+<h4>Qué es</h4><p>print muestra valores en la consola; # comenta: Python ignora el resto de la línea.</p>
+<h4>Por qué funciona así</h4><p>print convierte cada valor a texto y los separa con un espacio.</p>
+<h4>Para qué se usa en la vida real</h4><p>Depurar viendo valores, mensajes al usuario y notas para quien lee.</p>
+<h4>Error común</h4><div class="err">print sin paréntesis, como en Python 2: print &#39;hola&#39; falla.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>print( ) muestra; # explica.</b></div>
+<h4>Paso a paso</h4><ol><li>Guarda un nombre en una variable</li><li>Muéstralo con print y una coma</li><li>Comenta por qué existe esa línea</li></ol><h4>Reto de comprobación</h4><p>Imprime tu nombre y tu edad en una sola línea con un comentario encima.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Variables y tipos: int, float, str, bool, None</h2><div class="codebox"><pre>edad = 30          # int
+precio = 9.99      # float
+nombre = &#39;Luis&#39;    # str
+activo = True      # bool
+apodo = None       # sin valor
+print(type(edad), type(nombre))</pre></div>
+<h4>Qué es</h4><p>Una variable es un nombre pegado a un valor; el tipo dice qué clase de valor es.</p>
+<h4>Por qué funciona así</h4><p>Python deduce el tipo del valor; type(x) te lo confirma cuando dudas.</p>
+<h4>Para qué se usa en la vida real</h4><p>Precios, nombres, banderas y huecos vacíos en cualquier programa.</p>
+<h4>Error común</h4><div class="err">Creer que &#39;30&#39; entre comillas es el número 30: es texto.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Nombre a la izquierda, valor a la derecha, tipo según el valor.</b></div>
+<h4>Paso a paso</h4><ol><li>Crea una variable de cada tipo</li><li>Pregunta type() de cada una</li><li>Cambia un valor y vuelve a preguntar</li></ol><h4>Reto de comprobación</h4><p>Crea cinco variables, una por tipo, e imprime cada tipo.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Números y operadores</h2><div class="codebox"><pre>a, b = 17, 5
+print(a + b, a - b, a * b)
+print(a / b)    # 3.4 siempre float
+print(a // b)   # 3 división entera
+print(a % b)    # 2 resto
+print(a ** 2)   # 289 potencia</pre></div>
+<h4>Qué es</h4><p>+ - * / de siempre, // descarta decimales, % da el resto y ** eleva a potencia.</p>
+<h4>Por qué funciona así</h4><p>/ siempre devuelve float; // y % reparten en partes enteras y resto.</p>
+<h4>Para qué se usa en la vida real</h4><p>Precios, turnos, pares/impares, paginación y repartos.</p>
+<h4>Error común</h4><div class="err">Usar / esperando entero, o ^ para potencia (eso es XOR).</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>// cuántas veces cabe, % cuánto sobra.</b></div>
+<h4>Paso a paso</h4><ol><li>Prueba las siete operaciones con 17 y 5</li><li>Predice cada resultado antes de correr</li><li>Usa % para saber si un número es par</li></ol><h4>Reto de comprobación</h4><p>Reparte 23 dulces entre 4 niños: imprime cuántos tocan y cuántos sobran.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Strings: texto entre comillas</h2><div class="codebox"><pre>saludo = &#39;Hola, mundo&#39;
+print(saludo[0])       # H
+print(len(saludo))     # 11
+print(saludo.upper())  # HOLA, MUNDO
+print(&#39;mundo&#39; in saludo)  # True</pre></div>
+<h4>Qué es</h4><p>Un str es texto inmutable: se lee por índice desde 0 y sus métodos devuelven texto nuevo.</p>
+<h4>Por qué funciona así</h4><p>Ningún método cambia el original; cada uno crea un string nuevo.</p>
+<h4>Para qué se usa en la vida real</h4><p>Nombres, mensajes, búsquedas y todo texto que ve el usuario.</p>
+<h4>Error común</h4><div class="err">Intentar saludo[0] = &#39;h&#39;: los strings no se editan por dentro.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Índice desde 0, len cuenta, método devuelve nuevo.</b></div>
+<h4>Paso a paso</h4><ol><li>Crea un saludo y mira su primera letra</li><li>Pásalo a mayúsculas sin tocar el original</li><li>Comprueba si una palabra vive dentro con in</li></ol><h4>Reto de comprobación</h4><p>Con tu nombre: imprime su largo, su primera letra y en mayúsculas.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>f-strings: texto con datos dentro</h2><div class="codebox"><pre>nombre = &#39;Ana&#39;
+precio = 9.5
+print(f&#39;Hola {nombre}, total: {precio:.2f} USD&#39;)
+print(f&#39;Doble: {precio * 2}&#39;)</pre></div>
+<h4>Qué es</h4><p>Una f delante de las comillas deja meter valores y cuentas entre { }.</p>
+<h4>Por qué funciona así</h4><p>Python evalúa lo de dentro de las llaves y lo convierte a texto.</p>
+<h4>Para qué se usa en la vida real</h4><p>Recibos, mensajes, registros y cualquier salida con datos.</p>
+<h4>Error común</h4><div class="err">Olvidar la f: las llaves salen literales.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>f delante, datos entre llaves, :.2f para dinero.</b></div>
+<h4>Paso a paso</h4><ol><li>Guarda nombre y precio en variables</li><li>Mételos en un f-string con llaves</li><li>Formatea el precio con :.2f</li></ol><h4>Reto de comprobación</h4><p>Imprime un recibo: producto, cantidad y total con dos decimales.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>input y conversión de tipos</h2><div class="codebox"><pre>texto = input(&#39;Tu edad: &#39;)  # siempre str
+edad = int(texto)
+print(f&#39;En 10 años: {edad + 10}&#39;)</pre></div>
+<h4>Qué es</h4><p>input pide texto y siempre devuelve str; int() y float() lo convierten a número.</p>
+<h4>Por qué funciona así</h4><p>La consola solo entrega caracteres; convertir es tu trabajo explícito.</p>
+<h4>Para qué se usa en la vida real</h4><p>Formularios de consola, calculadoras y menús interactivos.</p>
+<h4>Error común</h4><div class="err">Sumar input sin convertir: &#39;5&#39; + 1 explota con TypeError.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>input entra texto; int() lo vuelve número.</b></div>
+<h4>Paso a paso</h4><ol><li>Pide la edad con input</li><li>Conviértela con int()</li><li>Suma 10 e imprime con f-string</li></ol><h4>Reto de comprobación</h4><p>Pide dos números, conviértelos y muestra su suma y su producto.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Booleanos y lógica: and, or, not</h2><div class="codebox"><pre>edad = 20
+tiene_id = True
+print(edad &gt;= 18 and tiene_id)  # True
+print(not tiene_id)             # False
+print(edad &lt; 18 or tiene_id)    # True</pre></div>
+<h4>Qué es</h4><p>True y False salen de comparar; and exige todo, or basta uno, not invierte.</p>
+<h4>Por qué funciona así</h4><p>Las comparaciones devuelven bool y la lógica los combina sin ambigüedad.</p>
+<h4>Para qué se usa en la vida real</h4><p>Permisos, filtros, validaciones y decisiones de negocio.</p>
+<h4>Error común</h4><div class="err">Escribir = en vez de == al comparar, o True con minúscula.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>and todo, or uno, not al revés; == compara, = guarda.</b></div>
+<h4>Paso a paso</h4><ol><li>Compara una edad con &gt;= 18</li><li>Combina con and y una bandera</li><li>Invierte el resultado con not</li></ol><h4>Reto de comprobación</h4><p>Escribe la condición para entrar: mayor de edad y con entrada, o invitado VIP.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>if, elif y else</h2><div class="codebox"><pre>nota = 85
+if nota &gt;= 90:
+    print(&#39;Excelente&#39;)
+elif nota &gt;= 70:
+    print(&#39;Aprobado&#39;)
+else:
+    print(&#39;A repasar&#39;)</pre></div>
+<h4>Qué es</h4><p>if prueba una condición; elif prueba la siguiente; else recoge lo demás. La indentación marca cada bloque.</p>
+<h4>Por qué funciona así</h4><p>Python entra solo en la primera rama verdadera y salta las demás.</p>
+<h4>Para qué se usa en la vida real</h4><p>Notas, precios por tramo, permisos y menús.</p>
+<h4>Error común</h4><div class="err">Olvidar los dos puntos o mezclar tabs con espacios.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Pregunta, dos puntos, bloque indentado.</b></div>
+<h4>Paso a paso</h4><ol><li>Guarda una nota en una variable</li><li>Prueba de mayor a menor con if/elif</li><li>Deja else para el resto</li></ol><h4>Reto de comprobación</h4><p>Clasifica una temperatura: fría, agradable o caliente, con tres ramas.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>while: repetir mientras sea verdad</h2><div class="codebox"><pre>contador = 3
+while contador &gt; 0:
+    print(contador)
+    contador -= 1
+print(&#39;¡Ya!&#39;)</pre></div>
+<h4>Qué es</h4><p>while repite su bloque mientras la condición siga siendo True.</p>
+<h4>Por qué funciona así</h4><p>Cada vuelta vuelve a preguntar; algo dentro debe acercar el final.</p>
+<h4>Para qué se usa en la vida real</h4><p>Reintentos, menús que no cierran y esperas con condición.</p>
+<h4>Error común</h4><div class="err">No cambiar la variable del while: bucle infinito.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Condición que se acerca a False en cada vuelta.</b></div>
+<h4>Paso a paso</h4><ol><li>Empieza un contador en 3</li><li>Imprime y resta 1 dentro del while</li><li>Confirma que llega a 0 y sale</li></ol><h4>Reto de comprobación</h4><p>Cuenta de 1 a 10 con while sumando el total al final.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>for y range</h2><div class="codebox"><pre>for numero in range(1, 6):
+    print(numero)
+for letra in &#39;sol&#39;:
+    print(letra)</pre></div>
+<h4>Qué es</h4><p>for recorre cada elemento de una colección; range genera números sin incluir el final.</p>
+<h4>Por qué funciona así</h4><p>range(1, 6) produce 1,2,3,4,5: el límite es exclusivo, como los índices.</p>
+<h4>Para qué se usa en la vida real</h4><p>Listas, textos, tablas de multiplicar y repeticiones contadas.</p>
+<h4>Error común</h4><div class="err">Esperar que range(5) llegue al 5: llega al 4.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>for cada uno; range hasta antes del final.</b></div>
+<h4>Paso a paso</h4><ol><li>Recorre range(1, 6) imprimiendo</li><li>Recorre las letras de una palabra</li><li>Suma los números dentro del for</li></ol><h4>Reto de comprobación</h4><p>Imprime la tabla del 7 del 1 al 10 con f-strings.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Listas: colecciones que cambian</h2><div class="codebox"><pre>frutas = [&#39;pera&#39;, &#39;uva&#39;]
+frutas.append(&#39;mango&#39;)
+print(frutas[0], frutas[-1])
+print(len(frutas), &#39;uva&#39; in frutas)</pre></div>
+<h4>Qué es</h4><p>Una lista guarda varios valores en orden y sí se puede cambiar: append añade al final.</p>
+<h4>Por qué funciona así</h4><p>Índices desde 0, -1 es el último, y la lista crece y encoge en memoria.</p>
+<h4>Para qué se usa en la vida real</h4><p>Carritos, tareas, resultados y cualquier colección viva.</p>
+<h4>Error común</h4><div class="err">Pedir frutas[5] sin que exista: IndexError.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Corchetes guardan, append añade, -1 es el último.</b></div>
+<h4>Paso a paso</h4><ol><li>Crea una lista de tres frutas</li><li>Añade una con append</li><li>Imprime primera, última y largo</li></ol><h4>Reto de comprobación</h4><p>Haz una lista de compras: añade dos cosas, quita una e imprime el total.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Tuplas: pares que no cambian</h2><div class="codebox"><pre>punto = (4, 2)
+x, y = punto
+print(x, y)
+print(punto[0], len(punto))</pre></div>
+<h4>Qué es</h4><p>Una tupla es como una lista congelada: se lee igual pero no se modifica.</p>
+<h4>Por qué funciona así</h4><p>Al no cambiar, sirve de clave y comunica «esto va junto y fijo».</p>
+<h4>Para qué se usa en la vida real</h4><p>Coordenadas, fechas partidas y retornos de varios valores.</p>
+<h4>Error común</h4><div class="err">Intentar punto[0] = 9: TypeError, no se puede asignar.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Paréntesis fijo; desempaqueta con x, y = punto.</b></div>
+<h4>Paso a paso</h4><ol><li>Crea un punto (4, 2)</li><li>Desempaquétalo en x e y</li><li>Intenta cambiarlo y lee el error</li></ol><h4>Reto de comprobación</h4><p>Guarda una fecha como tupla (2026, 12, 17) y desempaquétala con nombres.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Diccionarios: clave y valor</h2><div class="codebox"><pre>persona = {&#39;nombre&#39;: &#39;Ana&#39;, &#39;edad&#39;: 30}
+print(persona[&#39;nombre&#39;])
+print(persona.get(&#39;ciudad&#39;, &#39;sin ciudad&#39;))
+persona[&#39;edad&#39;] = 31</pre></div>
+<h4>Qué es</h4><p>Un diccionario guarda valores con nombre: cada clave apunta a su valor.</p>
+<h4>Por qué funciona así</h4><p>Buscar por clave es directo, sin recorrer; get evita explotar si falta.</p>
+<h4>Para qué se usa en la vida real</h4><p>Perfiles, configuraciones, conteos y datos de APIs.</p>
+<h4>Error común</h4><div class="err">persona[&#39;ciudad&#39;] sin que exista: KeyError; usa get.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Clave entre llaves; get con respaldo.</b></div>
+<h4>Paso a paso</h4><ol><li>Crea un diccionario de una persona</li><li>Lee un valor por su clave</li><li>Lee una clave ausente con get</li></ol><h4>Reto de comprobación</h4><p>Diccionario de un producto: nombre, precio, stock; imprime el total si vendes 3.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Sets: sin duplicados</h2><div class="codebox"><pre>etiquetas = {&#39;python&#39;, &#39;web&#39;, &#39;python&#39;}
+print(etiquetas)
+print(&#39;web&#39; in etiquetas)
+print({&#39;a&#39;, &#39;b&#39;} | {&#39;b&#39;, &#39;c&#39;})</pre></div>
+<h4>Qué es</h4><p>Un set guarda valores únicos sin orden; | une, &amp; intersecta y - resta.</p>
+<h4>Por qué funciona así</h4><p>Python descarta duplicados al crear y responde in al instante.</p>
+<h4>Para qué se usa en la vida real</h4><p>Etiquetas, permisos, quitar repetidos y comparar grupos.</p>
+<h4>Error común</h4><div class="err">Esperar orden o pedir set[0]: no hay índices.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Únicos sin orden; in pregunta, | une.</b></div>
+<h4>Paso a paso</h4><ol><li>Crea un set con un duplicado</li><li>Comprueba un elemento con in</li><li>Une dos sets con |</li></ol><h4>Reto de comprobación</h4><p>De una lista con repetidos, saca los únicos y cuéntalos.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Funciones y return</h2><div class="codebox"><pre>def saludar(nombre):
+    return f&#39;Hola, {nombre}&#39;
+
+mensaje = saludar(&#39;Ana&#39;)
+print(mensaje)</pre></div>
+<h4>Qué es</h4><p>def crea una función; return devuelve el resultado a quien llamó.</p>
+<h4>Por qué funciona así</h4><p>La función es una máquina: entra un dato, sale otro, y se reutiliza.</p>
+<h4>Para qué se usa en la vida real</h4><p>Repetir lógica sin copiar: precios, saludos, validaciones.</p>
+<h4>Error común</h4><div class="err">print dentro en vez de return: fuera llega None.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>def define, return entrega, llamada ejecuta.</b></div>
+<h4>Paso a paso</h4><ol><li>Define saludar con un parámetro</li><li>Devuelve el saludo con return</li><li>Guarda la llamada en una variable</li></ol><h4>Reto de comprobación</h4><p>Función area_rectangulo(ancho, alto) que devuelva el área; úsala dos veces.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Parámetros, valores por defecto y scope</h2><div class="codebox"><pre>def precio_final(precio, impuesto=0.1):
+    total = precio * (1 + impuesto)
+    return total
+
+print(precio_final(100))
+print(precio_final(100, impuesto=0.2))</pre></div>
+<h4>Qué es</h4><p>Un parámetro con = trae valor por defecto; las variables de dentro viven solo dentro (scope local).</p>
+<h4>Por qué funciona así</h4><p>Quien llama puede omitir lo opcional y nombrar lo que cambia.</p>
+<h4>Para qué se usa en la vida real</h4><p>Opciones con buen defecto y funciones que no pisan variables ajenas.</p>
+<h4>Error común</h4><div class="err">Usar fuera una variable creada dentro: NameError.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Defecto tras =, nombre al llamar, local se queda dentro.</b></div>
+<h4>Paso a paso</h4><ol><li>Define una función con un defecto</li><li>Llámala sin ese argumento</li><li>Llámala nombrando el argumento</li></ol><h4>Reto de comprobación</h4><p>Función saludar(nombre, saludo=&#39;Hola&#39;) y pruébala de las dos formas.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Errores y try/except</h2><div class="codebox"><pre>try:
+    edad = int(input(&#39;Edad: &#39;))
+    print(f&#39;Tienes {edad}&#39;)
+except ValueError:
+    print(&#39;Eso no es un número&#39;)</pre></div>
+<h4>Qué es</h4><p>try intenta; except atrapa el error esperado sin tumbar el programa.</p>
+<h4>Por qué funciona así</h4><p>El error salta al except que coincide con su tipo; lo demás sigue.</p>
+<h4>Para qué se usa en la vida real</h4><p>Input humano, archivos ausentes y red que falla.</p>
+<h4>Error común</h4><div class="err">except pelado que traga todo, incluidos tus propios bugs.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Intenta lo riesgoso, atrapa el error con nombre.</b></div>
+<h4>Paso a paso</h4><ol><li>Pide un número dentro de try</li><li>Atrapa ValueError con mensaje claro</li><li>Prueba escribiendo letras</li></ol><h4>Reto de comprobación</h4><p>Pide un precio y repite con while hasta que sea un número válido.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Módulos e import</h2><div class="codebox"><pre>import math
+from random import randint
+
+print(math.sqrt(81))
+print(randint(1, 6))</pre></div>
+<h4>Qué es</h4><p>import trae código ya hecho: la librería estándar trae math, random, json y mucho más.</p>
+<h4>Por qué funciona así</h4><p>import modulo usa modulo.funcion; from trae el nombre directo a tu archivo.</p>
+<h4>Para qué se usa en la vida real</h4><p>No reinventar: fechas, azar, archivos, web y datos.</p>
+<h4>Error común</h4><div class="err">Nombrar tu archivo math.py y tapar el módulo real.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>import trae la caja; from saca una herramienta.</b></div>
+<h4>Paso a paso</h4><ol><li>Importa math entero</li><li>Trae randint con from</li><li>Usa ambos en dos prints</li></ol><h4>Reto de comprobación</h4><p>Simula un dado con randint y la raíz de 144 con math.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Archivos: leer y escribir con with</h2><div class="codebox"><pre>with open(&#39;notas.txt&#39;, &#39;w&#39;, encoding=&#39;utf-8&#39;) as f:
+    f.write(&#39;Primera nota\n&#39;)
+
+with open(&#39;notas.txt&#39;, encoding=&#39;utf-8&#39;) as f:
+    print(f.read())</pre></div>
+<h4>Qué es</h4><p>open abre; &#39;w&#39; escribe, &#39;r&#39; lee; with cierra el archivo solo al salir del bloque.</p>
+<h4>Por qué funciona así</h4><p>El with garantiza el cierre aunque haya un error dentro.</p>
+<h4>Para qué se usa en la vida real</h4><p>Notas, registros, datos guardados y reportes.</p>
+<h4>Error común</h4><div class="err">Olvidar encoding y que los acentos exploten en otra máquina.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>with abre, bloque usa, salida cierra.</b></div>
+<h4>Paso a paso</h4><ol><li>Escribe una nota con modo &#39;w&#39;</li><li>Léela de vuelta sin modo (lee)</li><li>Añade otra línea con modo &#39;a&#39;</li></ol><h4>Reto de comprobación</h4><p>Guarda tres tareas en un archivo y léelas numeradas con un for.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Comprehensions: listas en una línea</h2><div class="codebox"><pre>precios = [10, 25, 8, 40]
+caros = [p for p in precios if p &gt; 15]
+dobles = [p * 2 for p in precios]
+print(caros, dobles)</pre></div>
+<h4>Qué es</h4><p>Una comprehension construye una lista nueva: qué quiero, de dónde, con qué filtro.</p>
+<h4>Por qué funciona así</h4><p>Es el for + append de siempre, escrito en el orden en que se lee.</p>
+<h4>Para qué se usa en la vida real</h4><p>Filtrar productos, transformar datos y limpiar listas.</p>
+<h4>Error común</h4><div class="err">Comprehensions anidadas imposibles de leer: vuelve al for.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Salida, for, if: en ese orden se escribe.</b></div>
+<h4>Paso a paso</h4><ol><li>Parte de una lista de precios</li><li>Filtra con if dentro de la comprehension</li><li>Transforma multiplicando en la salida</li></ol><h4>Reto de comprobación</h4><p>De [3, 7, 12, 5, 20] saca los pares y sus cuadrados en dos comprehensions.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Slicing, unpacking, enumerate y zip</h2><div class="codebox"><pre>letras = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;]
+print(letras[1:3])      # [&#39;b&#39;, &#39;c&#39;]
+print(letras[::-1])     # al revés
+for i, letra in enumerate(letras, 1):
+    print(i, letra)</pre></div>
+<h4>Qué es</h4><p>El slice [inicio:fin] corta sin incluir el fin; enumerate numera; zip empareja dos listas.</p>
+<h4>Por qué funciona así</h4><p>Todo índice en Python es exclusivo al final: una sola regla para range y slices.</p>
+<h4>Para qué se usa en la vida real</h4><p>Paginación, rankings, emparejar nombres con precios.</p>
+<h4>Error común</h4><div class="err">Contar a mano con i += 1 cuando enumerate ya lo hace.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Corta [a:b], numera enumerate, empareja zip.</b></div>
+<h4>Paso a paso</h4><ol><li>Corta el centro de una lista</li><li>Invierte con [::-1]</li><li>Numera con enumerate desde 1</li></ol><h4>Reto de comprobación</h4><p>Empareja nombres y notas con zip e imprímelos numerados.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Métodos de string que más se usan</h2><div class="codebox"><pre>texto = &#39;  Hola, Python, hola  &#39;
+print(texto.strip().lower())
+print(texto.split(&#39;,&#39;))
+print(&#39;-&#39;.join([&#39;a&#39;, &#39;b&#39;, &#39;c&#39;]))
+print(&#39;hola mundo&#39;.replace(&#39;mundo&#39;, &#39;Python&#39;))</pre></div>
+<h4>Qué es</h4><p>strip limpia bordes, split parte en lista, join une, replace sustituye, lower normaliza.</p>
+<h4>Por qué funciona así</h4><p>Cada método devuelve texto nuevo; encadenarlos es leer de izquierda a derecha.</p>
+<h4>Para qué se usa en la vida real</h4><p>Limpiar input, CSV a mano, slugs y búsquedas sin mayúsculas.</p>
+<h4>Error común</h4><div class="err">split sin argumento parte por espacios; con &#39;,&#39; parte por comas.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>strip limpia, split parte, join pega.</b></div>
+<h4>Paso a paso</h4><ol><li>Limpia un texto con strip y lower</li><li>Pártelo con split</li><li>Únelo distinto con join</li></ol><h4>Reto de comprobación</h4><p>Convierte &#39;  Ana, Luis , María &#39; en lista de nombres limpios.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Regex: buscar patrones en texto</h2><div class="codebox"><pre>import re
+texto = &#39;Pedido 123 y pedido 45&#39;
+print(re.findall(r&#39;\d+&#39;, texto))  # [&#39;123&#39;, &#39;45&#39;]
+print(re.sub(r&#39;\d+&#39;, &#39;#&#39;, texto))</pre></div>
+<h4>Qué es</h4><p>re busca patrones: \d es dígito, + es uno o más, findall trae todos.</p>
+<h4>Por qué funciona así</h4><p>El patrón describe la forma del dato, no el dato exacto.</p>
+<h4>Para qué se usa en la vida real</h4><p>Extraer números, validar formatos y limpiar textos.</p>
+<h4>Error común</h4><div class="err">Olvidar la r delante: r&#39;\d+&#39; evita escapes raros.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Forma, no dato: \d+ caza números.</b></div>
+<h4>Paso a paso</h4><ol><li>Importa re</li><li>Busca dígitos con findall y r&#39;\d+&#39;</li><li>Sustituye con sub</li></ol><h4>Reto de comprobación</h4><p>Extrae los precios de &#39;cuesta 9 y luego 25&#39; como enteros.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>collections: Counter, defaultdict, deque</h2><div class="codebox"><pre>from collections import Counter, defaultdict
+votos = Counter([&#39;ana&#39;, &#39;luis&#39;, &#39;ana&#39;])
+print(votos.most_common(1))
+grupos = defaultdict(list)
+grupos[&#39;frutas&#39;].append(&#39;pera&#39;)</pre></div>
+<h4>Qué es</h4><p>Counter cuenta por ti; defaultdict crea el valor inicial solo; deque es cola rápida por ambos lados.</p>
+<h4>Por qué funciona así</h4><p>Son diccionarios y listas con el trabajo repetido ya hecho.</p>
+<h4>Para qué se usa en la vida real</h4><p>Conteos, agrupar por clave y colas de tareas.</p>
+<h4>Error común</h4><div class="err">Contar a mano con if clave in dict cuando Counter existe.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Contar Counter, agrupar defaultdict, cola deque.</b></div>
+<h4>Paso a paso</h4><ol><li>Cuenta votos con Counter</li><li>Pide el más común</li><li>Agrupa con defaultdict(list)</li></ol><h4>Reto de comprobación</h4><p>Cuenta las letras de tu nombre con Counter y muestra la más repetida.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Fechas y rutas con pathlib</h2><div class="codebox"><pre>from datetime import date, timedelta
+from pathlib import Path
+
+hoy = date.today()
+print(hoy + timedelta(days=7))
+carpeta = Path(&#39;datos&#39;)
+print(carpeta / &#39;notas.txt&#39;)</pre></div>
+<h4>Qué es</h4><p>date y timedelta hacen cuentas de calendario; Path une rutas con / sin importar el sistema.</p>
+<h4>Por qué funciona así</h4><p>Las fechas son valores que se suman y restan; las rutas son objetos, no texto pegado.</p>
+<h4>Para qué se usa en la vida real</h4><p>Vencimientos, edades, respaldos y archivos en cualquier sistema.</p>
+<h4>Error común</h4><div class="err">Pegar rutas con &#39;+&#39; y &#39;/&#39; a mano: Windows sufre.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Fecha más timedelta; ruta con / de Path.</b></div>
+<h4>Paso a paso</h4><ol><li>Toma la fecha de hoy</li><li>Suma una semana con timedelta</li><li>Une una carpeta y un archivo con Path</li></ol><h4>Reto de comprobación</h4><p>Calcula qué fecha será en 30 días y la ruta datos/reporte.csv.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>JSON y CSV: datos que viajan</h2><div class="codebox"><pre>import json, csv
+datos = {&#39;nombre&#39;: &#39;Ana&#39;, &#39;notas&#39;: [9, 8]}
+texto = json.dumps(datos)
+print(json.loads(texto)[&#39;notas&#39;])
+# csv: csv.DictReader(fila por fila con nombres)</pre></div>
+<h4>Qué es</h4><p>json convierte diccionarios a texto y de vuelta; csv lee tablas fila a fila.</p>
+<h4>Por qué funciona así</h4><p>JSON es el idioma entre programas; CSV, el de las hojas de cálculo.</p>
+<h4>Para qué se usa en la vida real</h4><p>APIs, configuración, exportar e importar datos.</p>
+<h4>Error común</h4><div class="err">Guardar un dict con str() y luego no poder leerlo: usa json.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>dumps sale texto, loads entra dato.</b></div>
+<h4>Paso a paso</h4><ol><li>Convierte un dict con json.dumps</li><li>Vuelve con json.loads</li><li>Lee una clave del resultado</li></ol><h4>Reto de comprobación</h4><p>Guarda un perfil en perfil.json y léelo de vuelta imprimiendo un campo.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>*args, **kwargs y lambda</h2><div class="codebox"><pre>def sumar(*numeros):
+    return sum(numeros)
+
+def ficha(**datos):
+    return datos
+
+print(sumar(1, 2, 3), ficha(nombre=&#39;Ana&#39;))
+print(sorted([&#39;bb&#39;, &#39;a&#39;], key=lambda s: len(s)))</pre></div>
+<h4>Qué es</h4><p>*args recoge argumentos en tupla; **kwargs en diccionario; lambda es una función pequeña sin nombre.</p>
+<h4>Por qué funciona así</h4><p>La función acepta cuantas piezas le den sin declarar cada una.</p>
+<h4>Para qué se usa en la vida real</h4><p>Utilidades flexibles, ordenar por una clave y envolver funciones.</p>
+<h4>Error común</h4><div class="err">lambda larga y confusa: si necesita nombre, usa def.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Estrella recoge; lambda ordena.</b></div>
+<h4>Paso a paso</h4><ol><li>Suma varios números con *args</li><li>Recoge datos con **kwargs</li><li>Ordena por largo con lambda</li></ol><h4>Reto de comprobación</h4><p>Ordena productos por precio con sorted y lambda.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Decoradores: envolver funciones</h2><div class="codebox"><pre>def registrar(funcion):
+    def envoltura(*args, **kwargs):
+        print(&#39;Llamando&#39;, funcion.__name__)
+        return funcion(*args, **kwargs)
+    return envoltura
+
+@registrar
+def saludar(nombre):
+    return f&#39;Hola {nombre}&#39;</pre></div>
+<h4>Qué es</h4><p>Un decorador recibe una función y devuelve otra que añade algo antes o después.</p>
+<h4>Por qué funciona así</h4><p>@nombre encima es lo mismo que funcion = decorador(funcion).</p>
+<h4>Para qué se usa en la vida real</h4><p>Registro, permisos, caché y rutas de Flask/FastAPI.</p>
+<h4>Error común</h4><div class="err">Olvidar return en la envoltura: la función devuelve None.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Envuelve, añade, devuelve el original.</b></div>
+<h4>Paso a paso</h4><ol><li>Escribe la envoltura con *args/**kwargs</li><li>Devuelve el resultado original</li><li>Pon @registrar sobre una función</li></ol><h4>Reto de comprobación</h4><p>Decorador que mide cuánto tarda una función con time.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Generadores e iteradores: yield</h2><div class="codebox"><pre>def contar_hasta(n):
+    actual = 1
+    while actual &lt;= n:
+        yield actual
+        actual += 1
+
+print(list(contar_hasta(3)))  # [1, 2, 3]</pre></div>
+<h4>Qué es</h4><p>yield entrega un valor y pausa la función; la siguiente vez sigue donde iba.</p>
+<h4>Por qué funciona así</h4><p>No crea la lista entera: produce bajo demanda, memoria mínima.</p>
+<h4>Para qué se usa en la vida real</h4><p>Archivos enormes, flujos de datos y secuencias infinitas controladas.</p>
+<h4>Error común</h4><div class="err">Creer que yield es return: return termina, yield pausa.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>yield pausa y entrega; return termina.</b></div>
+<h4>Paso a paso</h4><ol><li>Escribe una función con yield en un while</li><li>Recórrela con for</li><li>Conviértela a lista para verla</li></ol><h4>Reto de comprobación</h4><p>Generador de números pares hasta 20 sin crear la lista.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Context managers: el with por dentro</h2><div class="codebox"><pre>from contextlib import contextmanager
+
+@contextmanager
+def temporizador():
+    print(&#39;empieza&#39;)
+    yield
+    print(&#39;termina&#39;)
+
+with temporizador():
+    print(&#39;trabajando&#39;)</pre></div>
+<h4>Qué es</h4><p>Un context manager prepara algo, cede el bloque con yield y limpia al salir, pase lo que pase.</p>
+<h4>Por qué funciona así</h4><p>El with garantiza la limpieza igual que cierra archivos.</p>
+<h4>Para qué se usa en la vida real</h4><p>Conexiones, bloqueos, transacciones y medición de tiempo.</p>
+<h4>Error común</h4><div class="err">Limpiar a mano y olvidar cuando salta un error.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Entra, yield, sale limpiando.</b></div>
+<h4>Paso a paso</h4><ol><li>Decora con @contextmanager</li><li>Pon preparación, yield y limpieza</li><li>Úsalo con with</li></ol><h4>Reto de comprobación</h4><p>Context manager que abre y cierra un registro de mensajes.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Clases y objetos</h2><div class="codebox"><pre>class Perro:
+    def __init__(self, nombre):
+        self.nombre = nombre
+
+    def ladrar(self):
+        return f&#39;{self.nombre} dice guau&#39;
+
+rex = Perro(&#39;Rex&#39;)
+print(rex.ladrar())</pre></div>
+<h4>Qué es</h4><p>Una clase es el molde; cada objeto guarda sus datos en self y usa los métodos del molde.</p>
+<h4>Por qué funciona así</h4><p>__init__ corre al crear y self es «este objeto concreto».</p>
+<h4>Para qué se usa en la vida real</h4><p>Usuarios, productos, cuentas: datos con su comportamiento junto.</p>
+<h4>Error común</h4><div class="err">Olvidar self en los métodos o al guardar atributos.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Molde clase, objeto concreto, self es este.</b></div>
+<h4>Paso a paso</h4><ol><li>Define la clase con __init__</li><li>Guarda el dato en self</li><li>Crea un objeto y llama su método</li></ol><h4>Reto de comprobación</h4><p>Clase Cuenta con saldo, depositar y retirar sin bajar de cero.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Herencia y composición</h2><div class="codebox"><pre>class Animal:
+    def sonido(self):
+        return &#39;...&#39;
+
+class Gato(Animal):
+    def sonido(self):
+        return &#39;miau&#39;
+
+class Casa:
+    def __init__(self):
+        self.mascota = Gato()  # composición</pre></div>
+<h4>Qué es</h4><p>Herencia: Gato es un Animal y reutiliza o cambia métodos. Composición: Casa tiene una mascota.</p>
+<h4>Por qué funciona así</h4><p>«Es un» hereda; «tiene un» compone. Componer suele acoplar menos.</p>
+<h4>Para qué se usa en la vida real</h4><p>Tipos de usuario, vehículos y piezas que se combinan.</p>
+<h4>Error común</h4><div class="err">Herencia profunda para reutilizar dos líneas: compone.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Es un hereda; tiene un compone.</b></div>
+<h4>Paso a paso</h4><ol><li>Crea la clase base con un método</li><li>Hereda y sobrescribe el método</li><li>Compone guardando un objeto dentro</li></ol><h4>Reto de comprobación</h4><p>Clase Empleado y Gerente que hereda, más Equipo que tiene empleados.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Dataclasses: datos sin ceremonia</h2><div class="codebox"><pre>from dataclasses import dataclass
+
+@dataclass
+class Producto:
+    nombre: str
+    precio: float
+    stock: int = 0
+
+print(Producto(&#39;Café&#39;, 9.5))</pre></div>
+<h4>Qué es</h4><p>@dataclass genera __init__, __repr__ y __eq__ desde los campos que declaras.</p>
+<h4>Por qué funciona así</h4><p>Declaras la forma una vez y Python escribe el código repetido.</p>
+<h4>Para qué se usa en la vida real</h4><p>Productos, usuarios, configuración y respuestas de API.</p>
+<h4>Error común</h4><div class="err">Default mutable en un campo: usa field(default_factory=list).</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Campos declarados, clase lista.</b></div>
+<h4>Paso a paso</h4><ol><li>Importa dataclass</li><li>Declara campos con tipos</li><li>Crea e imprime un objeto</li></ol><h4>Reto de comprobación</h4><p>Dataclass Tarea con título, hecha=False y prioridad; crea dos y compáralas.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Typing: anotaciones que ayudan</h2><div class="codebox"><pre>def promedio(notas: list[float]) -&gt; float:
+    return sum(notas) / len(notas)
+
+def buscar(nombre: str) -&gt; str | None:
+    return None  # no encontrado</pre></div>
+<h4>Qué es</h4><p>Las anotaciones dicen qué entra y qué sale; Python no las impone, las herramientas sí avisan.</p>
+<h4>Por qué funciona así</h4><p>El contrato queda escrito donde se lee la función.</p>
+<h4>Para qué se usa en la vida real</h4><p>APIs, librerías y código que otros van a tocar.</p>
+<h4>Error común</h4><div class="err">Creer que el tipo valida en ejecución: no valida nada.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Entra esto, sale aquello, escrito en la firma.</b></div>
+<h4>Paso a paso</h4><ol><li>Anota parámetros y retorno</li><li>Usa list[float] para listas</li><li>Marca lo opcional con | None</li></ol><h4>Reto de comprobación</h4><p>Anota una función que reciba dict[str, int] y devuelva el total.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>venv, pip y estructura de proyecto</h2><div class="codebox"><pre># En la terminal, dentro de tu proyecto:
+# python3 -m venv .venv
+# source .venv/bin/activate
+# pip install requests
+# pip freeze &gt; requirements.txt
+import requests  # ya disponible solo aquí</pre></div>
+<h4>Qué es</h4><p>venv aísla las librerías de cada proyecto; pip instala dentro; requirements.txt anota cuáles.</p>
+<h4>Por qué funciona así</h4><p>Cada proyecto con su caja: versiones distintas sin pelearse.</p>
+<h4>Para qué se usa en la vida real</h4><p>Todo proyecto real con dependencias, de un script a Django.</p>
+<h4>Error común</h4><div class="err">pip install global y romper otro proyecto sin saber.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Caja venv, pip instala dentro, freeze anota.</b></div>
+<h4>Paso a paso</h4><ol><li>Crea el venv con python3 -m venv .venv</li><li>Actívalo antes de instalar</li><li>Guarda dependencias con pip freeze</li></ol><h4>Reto de comprobación</h4><p>Proyecto nuevo: venv, instala requests y deja requirements.txt listo.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Pruebas con pytest</h2><div class="codebox"><pre># test_precios.py
+def total(precio, cantidad):
+    return precio * cantidad
+
+def test_total():
+    assert total(10, 3) == 30
+    assert total(10, 0) == 0
+# Corre: pytest -q</pre></div>
+<h4>Qué es</h4><p>Una prueba llama tu función y afirma el resultado esperado con assert.</p>
+<h4>Por qué funciona así</h4><p>Si el assert falla, pytest muestra qué salió y qué esperabas.</p>
+<h4>Para qué se usa en la vida real</h4><p>Cambiar código sin miedo y cazar regresiones.</p>
+<h4>Error común</h4><div class="err">Probar solo el camino feliz: añade el cero y el error.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Llama, afirma, corre pytest.</b></div>
+<h4>Paso a paso</h4><ol><li>Escribe la función pequeña</li><li>Afirma un caso normal y un borde</li><li>Corre pytest -q</li></ol><h4>Reto de comprobación</h4><p>Pruebas para una función de descuento: 0%, 50% y precio cero.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>APIs con requests/httpx</h2><div class="codebox"><pre>import requests
+
+respuesta = requests.get(&#39;https://ejemplo.com/api/cursos&#39;, timeout=10)
+respuesta.raise_for_status()
+datos = respuesta.json()
+print(datos[0][&#39;titulo&#39;])</pre></div>
+<h4>Qué es</h4><p>Pides una URL, compruebas el estado y conviertes el JSON a diccionarios.</p>
+<h4>Por qué funciona así</h4><p>timeout evita esperar para siempre; raise_for_status convierte 4xx/5xx en error claro.</p>
+<h4>Para qué se usa en la vida real</h4><p>Consumir datos de otros servicios y automatizar consultas.</p>
+<h4>Error común</h4><div class="err">Sin timeout ni revisar estado: cuelgues y errores mudos.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Pide con timeout, revisa estado, lee JSON.</b></div>
+<h4>Paso a paso</h4><ol><li>Haz el get con timeout</li><li>Revisa con raise_for_status</li><li>Lee el JSON como diccionario</li></ol><h4>Reto de comprobación</h4><p>Cliente que pide una lista y maneja el error de red con try.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>SQLite: base de datos en un archivo</h2><div class="codebox"><pre>import sqlite3
+
+conexion = sqlite3.connect(&#39;tareas.db&#39;)
+conexion.execute(&#39;CREATE TABLE IF NOT EXISTS tareas (titulo TEXT)&#39;)
+conexion.execute(&#39;INSERT INTO tareas VALUES (?)&#39;, (&#39;Aprender Python&#39;,))
+conexion.commit()
+print(conexion.execute(&#39;SELECT * FROM tareas&#39;).fetchall())</pre></div>
+<h4>Qué es</h4><p>sqlite3 viene con Python: tablas SQL en un archivo, parámetros con ? siempre.</p>
+<h4>Por qué funciona así</h4><p>El ? separa dato de código: imposible inyectar SQL por ahí.</p>
+<h4>Para qué se usa en la vida real</h4><p>Apps locales, prototipos y datos que deben sobrevivir al cierre.</p>
+<h4>Error común</h4><div class="err">Pegar valores con f-string en el SQL: inyección segura.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>? para datos, commit para guardar.</b></div>
+<h4>Paso a paso</h4><ol><li>Conecta y crea la tabla</li><li>Inserta con parámetro ?</li><li>commit y SELECT para comprobar</li></ol><h4>Reto de comprobación</h4><p>Tabla de gastos: inserta tres y suma con SELECT SUM.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Flask, FastAPI y Django: la web en Python</h2><div class="codebox"><pre># FastAPI mínimo (pip install fastapi uvicorn)
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get(&#39;/hola/{nombre}&#39;)
+def hola(nombre: str):
+    return {&#39;mensaje&#39;: f&#39;Hola {nombre}&#39;}
+# Corre: uvicorn app:app --reload</pre></div>
+<h4>Qué es</h4><p>Flask es mínimo y flexible; FastAPI valida con tipos y documenta solo; Django trae todo incluido (ORM, admin, auth).</p>
+<h4>Por qué funciona así</h4><p>La ruta conecta una URL con tu función; el dict devuelto se vuelve JSON.</p>
+<h4>Para qué se usa en la vida real</h4><p>APIs, paneles, tiendas y productos web completos.</p>
+<h4>Error común</h4><div class="err">Elegir Django para una API de dos rutas o Flask para un producto enorme sin estructura.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Flask mínimo, FastAPI tipado, Django todo incluido.</b></div>
+<h4>Paso a paso</h4><ol><li>Crea la app y una ruta GET</li><li>Devuelve un diccionario</li><li>Corre el servidor y visita la URL</li></ol><h4>Reto de comprobación</h4><p>API de tareas con GET y POST validando el cuerpo.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>OOP avanzado y métodos dunder</h2><div class="codebox"><pre>class Dinero:
+    def __init__(self, centavos):
+        self.centavos = centavos
+    def __repr__(self):
+        return f&#39;Dinero({self.centavos})&#39;
+    def __add__(self, otro):
+        return Dinero(self.centavos + otro.centavos)
+    def __eq__(self, otro):
+        return self.centavos == otro.centavos</pre></div>
+<h4>Qué es</h4><p>Los métodos __x__ conectan tu clase con el lenguaje: repr, +, ==, len, iter.</p>
+<h4>Por qué funciona así</h4><p>Python llama estos métodos por ti cuando usas el operador.</p>
+<h4>Para qué se usa en la vida real</h4><p>Tipos propios que se comportan como los de la librería.</p>
+<h4>Error común</h4><div class="err">__eq__ sin __hash__ rompe usarlo en sets y claves.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Dunder conecta tu clase con la sintaxis.</b></div>
+<h4>Paso a paso</h4><ol><li>Define __repr__ legible</li><li>Añade __add__ y __eq__</li><li>Prueba +, == y print</li></ol><h4>Reto de comprobación</h4><p>Clase Vector con __add__, __len__ y __repr__.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>ABC, Protocol y genéricos</h2><div class="codebox"><pre>from typing import Protocol, TypeVar
+
+class Repositorio(Protocol):
+    def guardar(self, item: str) -&gt; None: ...
+
+T = TypeVar(&#39;T&#39;)
+def primero(xs: list[T]) -&gt; T:
+    return xs[0]</pre></div>
+<h4>Qué es</h4><p>Protocol describe la forma sin heredar; ABC obliga a implementar; TypeVar conecta entrada y salida.</p>
+<h4>Por qué funciona así</h4><p>Si tiene el método con la firma, cumple el protocolo: duck typing con contrato.</p>
+<h4>Para qué se usa en la vida real</h4><p>Cambiar base de datos o proveedor sin tocar la lógica.</p>
+<h4>Error común</h4><div class="err">Protocolos enormes que nadie cumple: pocos métodos, claros.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Forma Protocol, obligación ABC, conexión TypeVar.</b></div>
+<h4>Paso a paso</h4><ol><li>Declara un Protocol pequeño</li><li>Implementa dos clases que lo cumplen</li><li>Usa TypeVar en una función genérica</li></ol><h4>Reto de comprobación</h4><p>Protocol Notificador con enviar() y dos implementaciones: correo y consola.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>async y await</h2><div class="codebox"><pre>import asyncio
+
+async def tarea(nombre, segundos):
+    await asyncio.sleep(segundos)
+    return nombre
+
+async def main():
+    resultados = await asyncio.gather(tarea(&#39;a&#39;, 1), tarea(&#39;b&#39;, 1))
+    print(resultados)
+
+asyncio.run(main())</pre></div>
+<h4>Qué es</h4><p>async def crea corrutinas; await espera sin bloquear; gather corre varias esperas a la vez.</p>
+<h4>Por qué funciona así</h4><p>Mientras una espera red o disco, el bucle atiende a las demás en un solo hilo.</p>
+<h4>Para qué se usa en la vida real</h4><p>Muchas peticiones de red, chats y APIs con espera.</p>
+<h4>Error común</h4><div class="err">Llamar código bloqueante (time.sleep) dentro de async: congela todo.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Esperar sin bloquear: await; varias a la vez: gather.</b></div>
+<h4>Paso a paso</h4><ol><li>Define una corrutina con await sleep</li><li>Junta varias con gather</li><li>Arranca con asyncio.run</li></ol><h4>Reto de comprobación</h4><p>Pide tres URLs falsas con sleep y mide que no suman los tiempos.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Concurrencia: hilos, procesos y el GIL</h2><div class="codebox"><pre>from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
+
+# Red/disco (espera): hilos o async
+# CPU pura (cálculo): procesos, el GIL limita hilos
+with ThreadPoolExecutor(max_workers=8) as pool:
+    resultados = list(pool.map(descargar, urls))</pre></div>
+<h4>Qué es</h4><p>Esperar red va bien con hilos/async; calcular fuerte pide procesos porque el GIL deja ejecutar un hilo Python a la vez.</p>
+<h4>Por qué funciona así</h4><p>El cuello manda: si esperas, concurre; si calculas, paraleliza con procesos.</p>
+<h4>Para qué se usa en la vida real</h4><p>Descargas en lote, APIs y procesamiento de imágenes o datos.</p>
+<h4>Error común</h4><div class="err">Hilos para CPU pura esperando velocidad que el GIL no da.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Espera hilos, cálculo procesos.</b></div>
+<h4>Paso a paso</h4><ol><li>Clasifica tu tarea: espera o cálculo</li><li>Elige ThreadPool o ProcessPool</li><li>Mide antes y después</li></ol><h4>Reto de comprobación</h4><p>Descarga simulada con hilos y cálculo pesado con procesos, midiendo ambos.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Rendimiento, perfilado y caché</h2><div class="codebox"><pre>from functools import lru_cache
+import timeit
+
+@lru_cache(maxsize=None)
+def fib(n):
+    return n if n &lt; 2 else fib(n - 1) + fib(n - 2)
+
+print(timeit.timeit(lambda: fib(30), number=10))</pre></div>
+<h4>Qué es</h4><p>Mide con timeit/cProfile antes de optimizar; lru_cache guarda resultados ya calculados.</p>
+<h4>Por qué funciona así</h4><p>El cuello real suele ser una parte pequeña; la caché convierte repetir en recordar.</p>
+<h4>Para qué se usa en la vida real</h4><p>Funciones caras repetidas, consultas y cálculos recursivos.</p>
+<h4>Error común</h4><div class="err">Optimizar a ojo sin medir: casi siempre el sitio equivocado.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Medir, encontrar, cachear o mejorar.</b></div>
+<h4>Paso a paso</h4><ol><li>Mide con timeit la versión lenta</li><li>Añade lru_cache</li><li>Vuelve a medir y compara</li></ol><h4>Reto de comprobación</h4><p>Perfila un script con cProfile y arregla la función más lenta.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Memoria, mutabilidad y copias</h2><div class="codebox"><pre>import copy
+a = {&#39;notas&#39;: [9, 8]}
+b = a            # mismo objeto
+c = copy.deepcopy(a)  # copia profunda
+b[&#39;notas&#39;].append(10)
+print(a)  # también cambió
+print(c)  # intacto</pre></div>
+<h4>Qué es</h4><p>Asignar pega otro nombre al mismo objeto; copiar de verdad exige copy o deepcopy según anidamiento.</p>
+<h4>Por qué funciona así</h4><p>is pregunta si es el mismo objeto; == si vale lo mismo.</p>
+<h4>Para qué se usa en la vida real</h4><p>Estado compartido, defaults mutables y bugs que «se mueven solos».</p>
+<h4>Error común</h4><div class="err">def f(xs=[]) comparte la lista entre llamadas.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Nombre no es copia; deepcopy sí.</b></div>
+<h4>Paso a paso</h4><ol><li>Asigna b = a y muta b</li><li>Observa que a cambió</li><li>Repite con deepcopy</li></ol><h4>Reto de comprobación</h4><p>Demuestra el bug del default mutable y arréglalo con None.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>functools, itertools y contextlib</h2><div class="codebox"><pre>from itertools import groupby, chain, islice
+from functools import partial, reduce
+
+print(list(islice(chain([1, 2], [3, 4]), 3)))
+doble = partial(lambda x, n: x * n, n=2)
+print(doble(21))</pre></div>
+<h4>Qué es</h4><p>itertools compone flujos sin listas; functools adapta funciones; contextlib crea context managers.</p>
+<h4>Por qué funciona así</h4><p>Piezas pequeñas de la librería estándar que se encadenan como tuberías.</p>
+<h4>Para qué se usa en la vida real</h4><p>Datos grandes, agrupaciones y utilidades sin reinventar.</p>
+<h4>Error común</h4><div class="err">groupby sin ordenar antes: agrupa solo rachas seguidas.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Flujos itertools, funciones functools.</b></div>
+<h4>Paso a paso</h4><ol><li>Encadena listas con chain</li><li>Corta con islice sin materializar</li><li>Fija un argumento con partial</li></ol><h4>Reto de comprobación</h4><p>Agrupa ventas por mes con groupby tras ordenar.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>subprocess y seguridad al ejecutar</h2><div class="codebox"><pre>import subprocess
+
+resultado = subprocess.run(
+    [&#39;git&#39;, &#39;status&#39;, &#39;--short&#39;],
+    capture_output=True, text=True, timeout=10, check=True)
+print(resultado.stdout)</pre></div>
+<h4>Qué es</h4><p>subprocess corre programas externos con lista de argumentos, sin shell, con timeout y check.</p>
+<h4>Por qué funciona así</h4><p>Sin shell, cada argumento es dato: nadie inyecta comandos con ; o $.</p>
+<h4>Para qué se usa en la vida real</h4><p>Automatizar git, ffmpeg, copias y herramientas del sistema.</p>
+<h4>Error común</h4><div class="err">shell=True con texto del usuario: inyección de comandos.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Lista de argumentos, sin shell, con timeout.</b></div>
+<h4>Paso a paso</h4><ol><li>Pasa el comando como lista</li><li>Captura salida con capture_output</li><li>Pon timeout y check</li></ol><h4>Reto de comprobación</h4><p>Corre git log desde Python y maneja el fallo con try.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Logging, configuración y entorno</h2><div class="codebox"><pre>import logging, os
+
+logging.basicConfig(level=logging.INFO,
+    format=&#39;%(asctime)s %(levelname)s %(message)s&#39;)
+clave = os.environ[&#39;API_KEY&#39;]  # fuera del código
+logging.info(&#39;Arrancando servicio&#39;)</pre></div>
+<h4>Qué es</h4><p>logging registra con niveles y formato; los secretos viven en variables de entorno, no en el código.</p>
+<h4>Por qué funciona así</h4><p>print no tiene niveles ni destino; el entorno separa código de configuración.</p>
+<h4>Para qué se usa en la vida real</h4><p>Servicios reales, diagnóstico y despliegues sin filtrar claves.</p>
+<h4>Error común</h4><div class="err">print de depuración en producción o claves pegadas en Git.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Niveles para registrar, entorno para secretos.</b></div>
+<h4>Paso a paso</h4><ol><li>Configura logging con formato</li><li>Lee el secreto de os.environ</li><li>Registra arranque sin secretos</li></ol><h4>Reto de comprobación</h4><p>Logger con nivel por entorno y mensajes info/warning/error.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Packaging con pyproject.toml</h2><div class="codebox"><pre># pyproject.toml
+# [project]
+# name = &#39;mi-paquete&#39;
+# version = &#39;0.1.0&#39;
+# dependencies = [&#39;requests&gt;=2.32&#39;]
+# [project.scripts]
+# mi-comando = &#39;mi_paquete.cli:main&#39;
+# Instalar en desarrollo: pip install -e .</pre></div>
+<h4>Qué es</h4><p>pyproject.toml declara nombre, versión, dependencias y comandos; pip install -e . lo instala editable.</p>
+<h4>Por qué funciona así</h4><p>Un solo archivo estándar que entienden pip, build y las herramientas.</p>
+<h4>Para qué se usa en la vida real</h4><p>Publicar librerías y CLIs que otros instalan con pip.</p>
+<h4>Error común</h4><div class="err">setup.py casero y dependencias sin anotar en ningún sitio.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>pyproject declara; pip instala.</b></div>
+<h4>Paso a paso</h4><ol><li>Declara proyecto y dependencias</li><li>Añade un comando en project.scripts</li><li>Instala editable y pruébalo</li></ol><h4>Reto de comprobación</h4><p>Paquete mínimo con CLI y prueba de instalación limpia en un venv.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Calidad: ruff, formato y mypy</h2><div class="codebox"><pre># En la terminal / CI:
+# ruff check .        # caza errores y estilo
+# ruff format .       # formatea igual siempre
+# mypy src/           # comprueba tipos
+def total(precio: float, n: int) -&gt; float:
+    return precio * n</pre></div>
+<h4>Qué es</h4><p>ruff revisa y formatea en milisegundos; mypy comprueba tus anotaciones antes de correr.</p>
+<h4>Por qué funciona así</h4><p>Las máquinas discuten el estilo; las personas discuten el diseño.</p>
+<h4>Para qué se usa en la vida real</h4><p>Equipos, CI y código que se mantiene años.</p>
+<h4>Error común</h4><div class="err">Formatear a mano distinto cada vez y revisar tipos a ojo.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>ruff estilo, mypy tipos, CI vigila.</b></div>
+<h4>Paso a paso</h4><ol><li>Corre ruff check y lee avisos</li><li>Formatea con ruff format</li><li>Comprueba tipos con mypy</li></ol><h4>Reto de comprobación</h4><p>Deja un módulo limpio: ruff sin avisos y mypy en verde.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Mocks, fixtures y cobertura</h2><div class="codebox"><pre>import pytest
+from unittest.mock import Mock
+
+@pytest.fixture
+def cliente():
+    falso = Mock()
+    falso.get.return_value.json.return_value = {&#39;ok&#39;: True}
+    return falso
+
+def test_cliente(cliente):
+    assert cliente.get(&#39;x&#39;).json()[&#39;ok&#39;]</pre></div>
+<h4>Qué es</h4><p>Una fixture prepara lo que la prueba necesita; un mock finge la dependencia externa; coverage dice qué líneas se probaron.</p>
+<h4>Por qué funciona así</h4><p>Pruebas tu lógica sin red ni base de datos real: rápido y repetible.</p>
+<h4>Para qué se usa en la vida real</h4><p>APIs externas, correo, pagos y reloj en pruebas.</p>
+<h4>Error común</h4><div class="err">Mockear tanto que ya no pruebas nada real.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Fixture prepara, mock finge, coverage cuenta.</b></div>
+<h4>Paso a paso</h4><ol><li>Crea una fixture con un Mock</li><li>Finge la respuesta externa</li><li>Mide cobertura con pytest --cov</li></ol><h4>Reto de comprobación</h4><p>Prueba un cliente de API con mock de éxito y de error 500.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>SQLAlchemy y transacciones</h2><div class="codebox"><pre>from sqlalchemy import create_engine, text
+
+motor = create_engine(&#39;sqlite:///app.db&#39;)
+with motor.begin() as conexion:  # transacción
+    conexion.execute(text(&#39;INSERT INTO tareas VALUES (:t)&#39;), {&#39;t&#39;: &#39;Python&#39;})
+# Si algo falla dentro, todo se deshace</pre></div>
+<h4>Qué es</h4><p>SQLAlchemy conecta con cualquier base; begin abre transacción: todo o nada.</p>
+<h4>Por qué funciona así</h4><p>La transacción protege conjuntos de cambios que deben ir juntos.</p>
+<h4>Para qué se usa en la vida real</h4><p>Apps con Postgres/MySQL, migraciones con Alembic y ORM.</p>
+<h4>Error común</h4><div class="err">Commit a mitad y datos a medias cuando algo falla.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Transacción: todo entra o nada entra.</b></div>
+<h4>Paso a paso</h4><ol><li>Crea el engine con la URL</li><li>Abre transacción con begin</li><li>Inserta con parámetros nombrados</li></ol><h4>Reto de comprobación</h4><p>Transfiere saldo entre dos cuentas en una transacción y fuerza un fallo.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>FastAPI en producción: auth y validación</h2><div class="codebox"><pre>from fastapi import FastAPI, Depends, HTTPException
+from pydantic import BaseModel
+
+class TareaIn(BaseModel):
+    titulo: str
+    prioridad: int = 1
+
+app = FastAPI()
+
+@app.post(&#39;/tareas&#39;, status_code=201)
+def crear(tarea: TareaIn, usuario=Depends(usuario_actual)):
+    return {&#39;titulo&#39;: tarea.titulo, &#39;dueno&#39;: usuario.id}</pre></div>
+<h4>Qué es</h4><p>Pydantic valida el cuerpo con tipos; Depends inyecta el usuario autenticado; cada consulta filtra por dueño.</p>
+<h4>Por qué funciona así</h4><p>La validación y la auth viven en la frontera, no regadas por cada ruta.</p>
+<h4>Para qué se usa en la vida real</h4><p>APIs públicas y privadas con documentación automática.</p>
+<h4>Error común</h4><div class="err">Confiar el dueño que manda el cliente en el cuerpo.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Valida en la puerta, dueño desde la sesión.</b></div>
+<h4>Paso a paso</h4><ol><li>Modela la entrada con BaseModel</li><li>Inyecta el usuario con Depends</li><li>Filtra siempre por dueño</li></ol><h4>Reto de comprobación</h4><p>API con registro, login con hash y tareas privadas probadas como otro usuario.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Django en producción</h2><div class="codebox"><pre># settings.py (producción)
+# DEBUG = False
+# ALLOWED_HOSTS = [&#39;tu-dominio.com&#39;]
+# SECRET_KEY desde el entorno, nunca en Git
+# python manage.py collectstatic
+# gunicorn proyecto.wsgi
+from django.db import models
+
+class Tarea(models.Model):
+    titulo = models.CharField(max_length=200)
+    hecha = models.BooleanField(default=False)</pre></div>
+<h4>Qué es</h4><p>Django trae ORM, admin, auth y formularios; producción exige DEBUG apagado, hosts, estáticos y servidor WSGI.</p>
+<h4>Por qué funciona así</h4><p>El framework decide la estructura para que tú decidas el producto.</p>
+<h4>Para qué se usa en la vida real</h4><p>Productos web completos con panel y usuarios rápido.</p>
+<h4>Error común</h4><div class="err">DEBUG=True en producción filtrando errores y secretos.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Django todo incluido; producción con checklist.</b></div>
+<h4>Paso a paso</h4><ol><li>Modela con el ORM y migra</li><li>Usa el admin para datos reales</li><li>Apaga DEBUG y sirve con gunicorn</li></ol><h4>Reto de comprobación</h4><p>Blog Django desplegado con estáticos, admin y copia de la base.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Web escribiendo solo Python (con límites)</h2><div class="codebox"><pre># Streamlit mínimo: streamlit run app.py
+import streamlit as st
+
+st.title(&#39;Mis datos&#39;)
+nombre = st.text_input(&#39;Tu nombre&#39;)
+if st.button(&#39;Saludar&#39;):
+    st.write(f&#39;Hola {nombre}&#39;)
+# Reflex, NiceGUI, Flet, Anvil y Gradio: misma idea</pre></div>
+<h4>Qué es</h4><p>Reflex, Streamlit, NiceGUI, Flet, Anvil y Gradio dejan crear interfaces escribiendo Python; por debajo generan HTML/CSS/JS.</p>
+<h4>Por qué funciona así</h4><p>El navegador siempre habla HTML/CSS/JS: la herramienta traduce tu Python a eso.</p>
+<h4>Para qué se usa en la vida real</h4><p>Paneles de datos, demos de IA y herramientas internas rápidas.</p>
+<h4>Error común</h4><div class="err">Esperar control total de diseño o SEO fino: ahí manda HTML/CSS/JS directo.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Python escribe, la herramienta traduce, el navegador pinta.</b></div>
+<h4>Paso a paso</h4><ol><li>Crea la app con un título e input</li><li>Reacciona al botón</li><li>Compara con una página HTML equivalente</li></ol><h4>Reto de comprobación</h4><p>Panel Streamlit con gráfico y el mismo dato en Gradio; anota diferencias.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Datos con NumPy y pandas</h2><div class="codebox"><pre>import pandas as pd
+
+ventas = pd.DataFrame({&#39;mes&#39;: [&#39;ene&#39;, &#39;feb&#39;], &#39;total&#39;: [120, 200]})
+print(ventas[&#39;total&#39;].sum())
+print(ventas[ventas[&#39;total&#39;] &gt; 150])</pre></div>
+<h4>Qué es</h4><p>pandas lee tablas (DataFrame) y filtra, agrupa y resume por columnas; NumPy calcula sobre arreglos rápidos.</p>
+<h4>Por qué funciona así</h4><p>Operaciones por columna entera en vez de bucles fila a fila.</p>
+<h4>Para qué se usa en la vida real</h4><p>Reportes, limpieza de CSV y análisis exploratorio.</p>
+<h4>Error común</h4><div class="err">iterrows para todo: lento; vectoriza por columna.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Tabla pandas, columna entera, sin bucles.</b></div>
+<h4>Paso a paso</h4><ol><li>Crea o lee un DataFrame</li><li>Filtra por una columna</li><li>Resume con sum o groupby</li></ol><h4>Reto de comprobación</h4><p>Lee un CSV de ventas y saca el total por mes con groupby.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Automatización y CLI con argparse</h2><div class="codebox"><pre>import argparse
+from pathlib import Path
+
+parser = argparse.ArgumentParser(description=&#39;Respalda una carpeta&#39;)
+parser.add_argument(&#39;origen&#39;)
+parser.add_argument(&#39;--destino&#39;, default=&#39;respaldo&#39;)
+args = parser.parse_args()
+print(Path(args.origen), &#39;-&gt;&#39;, args.destino)</pre></div>
+<h4>Qué es</h4><p>argparse convierte tu script en herramienta con ayuda, opciones y errores claros.</p>
+<h4>Por qué funciona así</h4><p>La terminal es una interfaz: argumentos nombrados en vez de editar el código.</p>
+<h4>Para qué se usa en la vida real</h4><p>Respaldos, renombrar en lote, reportes y tareas repetidas.</p>
+<h4>Error común</h4><div class="err">Rutas y claves pegadas en el código del script.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Script con argumentos es herramienta reutilizable.</b></div>
+<h4>Paso a paso</h4><ol><li>Declara argumentos con argparse</li><li>Lee args y valida rutas</li><li>Añade --help útil y registro</li></ol><h4>Reto de comprobación</h4><p>CLI que renombra fotos por fecha con modo --simular que no toca nada.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Despliegue: Docker, CI y seguridad</h2><div class="codebox"><pre># Dockerfile
+# FROM python:3.12-slim
+# WORKDIR /app
+# COPY requirements.txt .
+# RUN pip install --no-cache-dir -r requirements.txt
+# COPY . .
+# USER nobody
+# CMD [&#39;uvicorn&#39;, &#39;app:app&#39;, &#39;--host&#39;, &#39;0.0.0.0&#39;]
+print(&#39;Imagen reproducible, usuario sin privilegios&#39;)</pre></div>
+<h4>Qué es</h4><p>Docker empaqueta app y dependencias en una imagen igual en todas partes; CI prueba cada cambio antes de desplegar.</p>
+<h4>Por qué funciona así</h4><p>Lo que corre en tu máquina es lo que corre en el servidor: misma imagen.</p>
+<h4>Para qué se usa en la vida real</h4><p>APIs y servicios que deben arrancar igual siempre.</p>
+<h4>Error común</h4><div class="err">Correr como root, secretos en la imagen y sin pruebas en CI.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Imagen igual, usuario mínimo, CI en verde.</b></div>
+<h4>Paso a paso</h4><ol><li>Escribe el Dockerfile por capas</li><li>Corre como usuario sin privilegios</li><li>CI: ruff, mypy y pytest antes de desplegar</li></ol><h4>Reto de comprobación</h4><p>Despliega tu API en Docker con healthcheck y vuelta atrás a la imagen anterior.</p>
+</article>
+<article class="card detail" style="margin:1rem 0">
+<h2>Arquitectura y proyecto final</h2><div class="codebox"><pre># Capas que se hablan por contratos:
+# rutas (HTTP) -&gt; servicios (reglas) -&gt; repositorios (datos)
+class ServicioTareas:
+    def __init__(self, repo):
+        self.repo = repo  # inyectado: fácil de probar
+    def crear(self, titulo, dueno):
+        if not titulo.strip():
+            raise ValueError(&#39;título vacío&#39;)
+        return self.repo.guardar(titulo, dueno)</pre></div>
+<h4>Qué es</h4><p>Separa HTTP, reglas y datos; inyecta dependencias para probar cada capa sin las demás.</p>
+<h4>Por qué funciona así</h4><p>Cada capa cambia por su razón y se prueba con dobles de la vecina.</p>
+<h4>Para qué se usa en la vida real</h4><p>Productos que crecen sin volverse una bola de código.</p>
+<h4>Error común</h4><div class="err">Rutas que hablan SQL directo y reglas regadas por todas partes.</div>
+<h4>Forma rápida de aprenderlo</h4><div class="fast"><b>Frontera valida, servicio decide, repo guarda.</b></div>
+<h4>Paso a paso</h4><ol><li>Dibuja capas y contratos</li><li>Inyecta el repositorio en el servicio</li><li>Prueba el servicio con un repo falso</li></ol><h4>Reto de comprobación</h4><p>Construye el proyecto guiado 5 completo y preséntalo con README y demo.</p>
+</article>
+<h2>Sigue aprendiendo</h2>
+<nav class="row"><a class="pill" href="aprender-html.html">HTML</a><a class="pill" href="aprender-css.html">CSS</a><a class="pill" href="aprender-javascript.html">JavaScript</a><a class="pill" href="aprender-json.html">JSON · .json</a><a class="pill" href="aprender-jsx.html">JSX</a><a class="pill" href="aprender-react.html">React</a><a class="pill" href="aprender-xml.html">XML</a><a class="pill" href="aprender-mjs.html">.mjs</a><a class="pill" href="aprender-supabase.html">Supabase</a><a class="pill" href="aprender-git-github.html">Git · GitHub</a><a class="pill" href="aprender-brevo.html">Brevo</a><a class="pill" href="aprender-typescript.html">TypeScript</a><a class="pill" href="aprender-herramientas-produccion.html">Herramientas · Producción</a><a class="pill" href="aprender-http-apis-seguridad.html">HTTP · APIs · Seguridad</a><a class="pill" href="aprender-sql.html">SQL profundo</a><a class="pill" href="aprender-pruebas.html">Pruebas</a><a class="pill" href="aprender-algoritmos.html">Algoritmos</a><a class="pill" href="aprender-apps-web-reales.html">Apps web reales</a></nav>
+</section></main>
+<footer><div class="wrap"><p>CódigoVivo — gratis, sin cuenta, en español e inglés.</p></div></footer>
+</body></html>
